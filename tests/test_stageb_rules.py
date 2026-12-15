@@ -4,20 +4,26 @@ D79.3; register row TE05; session 131, Step 6(c)).
 Offline. Imports `session87_forward_score.py` and `session86_forward_build.py` unchanged (they are frozen,
 D62.3(a); their SHA-256 is checked by tests/test_frozen_scripts.py) and calls their scoring core, period
 functions and guards on made-up numbers; no real 2026-27 value exists or is read. Then runs the three
-`--guard-check` modes of stage B's scripts as separate processes: each must exit 0.
+`--guard-check` modes of stage B's scripts in-process with the scripts' clock pinned at 2026-11-17, the last
+date the record ran them: each must return 0 (DECISIONS D131.12). Run by hand after 2026-11-17, each prints
+one expected [BAD] case, whose made-up first v17 cycle 2026-11-15 is then rightly allowed. Each guard is also
+called directly at the real date with a first v17 cycle in the future, and must refuse.
 
 Run from the repo root: .venv/bin/python -m unittest discover -s tests
 """
 
+import contextlib
 import csv
 import datetime as dt
+import io
 import math
 import os
-import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.dont_write_bytecode = True
 os.environ.setdefault("MLWX_LIBOMP_PATH_SET", "1")     # skip the frozen scripts' process restart (D93.3)
@@ -29,6 +35,7 @@ sys.path.insert(0, str(SCRIPTS))
 import numpy as np  # noqa: E402
 
 import session86_forward_build as s86  # noqa: E402
+import session87_forward_competitors as s87c  # noqa: E402
 import session87_forward_score as s87  # noqa: E402
 
 NAN = float("nan")
@@ -170,19 +177,67 @@ class RowsFileDates(unittest.TestCase):
             s87.load_rows(path, self.RANGES)
 
 
+PINNED_NOW = dt.datetime(2026, 11, 17, 12, 0, tzinfo=dt.timezone.utc)   # D131.12: the last date the record ran them
+
+
+class PinnedDatetime(dt.datetime):
+    """datetime with only `now` changed: it returns PINNED_NOW."""
+
+    @classmethod
+    def now(cls, tz=None):
+        t = PINNED_NOW.astimezone(tz) if tz is not None else PINNED_NOW.replace(tzinfo=None)
+        return cls(t.year, t.month, t.day, t.hour, t.minute, t.second, t.microsecond, t.tzinfo)
+
+
+def pinned_clock(module):
+    """Patch the clock a script reads its run date from (its `dt.datetime.now`), nothing else: the script's
+    `dt` becomes a copy of the datetime module whose `datetime` is PinnedDatetime."""
+    fake = types.SimpleNamespace(**{k: getattr(dt, k) for k in dir(dt) if not k.startswith("__")})
+    fake.datetime = PinnedDatetime
+    return mock.patch.object(module, "dt", fake)
+
+
+def run_main_in_process(module, argv):
+    """The script's own main() with `argv` as its command line; returns (code, stdout)."""
+    out = io.StringIO()
+    with mock.patch.object(sys, "argv", [module.__file__] + argv), contextlib.redirect_stdout(out):
+        code = module.main()
+    return code, out.getvalue()
+
+
 class GuardChecks(unittest.TestCase):
-    """The three --guard-check modes of stage B's scripts exit 0 (offline; no data file read)."""
+    """The three --guard-check modes of stage B's scripts return 0 with the clock pinned at 2026-11-17
+    (offline; no data file read; D131.12). The guards used by --build, --fetch and --score refuse at the real
+    date when the first v17 cycle is in the future."""
+
+    MODULES = (("session86_forward_build.py", s86), ("session87_forward_competitors.py", s87c),
+               ("session87_forward_score.py", s87))
+
+    @staticmethod
+    def guard_at(script, today, v17):
+        """The guard --build, --fetch or --score uses, called directly with `today` as the run date."""
+        if script == "session86_forward_build.py":
+            return s86.validate_build_request("A", v17, False, "D79", today,
+                                              {st: {"cycle": h} for st, h in CYCLES.items()})[0]
+        if script == "session87_forward_competitors.py":
+            return s87c.validate_request("A", v17, False, "D79", today, CYCLES)[0]
+        return s87.validate_request("A", v17, False, run_date=today, cycles=CYCLES, decision="D79", rows_sha="x",
+                                    points_sha="y", nbm_versions="n", mav_versions="m")[0]
 
     def test_three_guard_checks_exit_0(self):
-        env = {**os.environ, "MLWX_LIBOMP_PATH_SET": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-        for script in ("session86_forward_build.py", "session87_forward_competitors.py",
-                       "session87_forward_score.py"):
+        today = dt.datetime.now(dt.timezone.utc).date()                  # the real date
+        future_v17 = dt.datetime.combine(today + dt.timedelta(days=30), dt.time(0))
+        for script, mod in self.MODULES:
             with self.subTest(script=script):
-                r = subprocess.run([sys.executable, str(SCRIPTS / script), "--guard-check"], cwd=ROOT, env=env,
-                                   capture_output=True, text=True, timeout=300)
-                self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
-                self.assertIn("all cases behaved", r.stdout)
-                self.assertNotIn("[BAD]", r.stdout)
+                with pinned_clock(mod):
+                    code, out = run_main_in_process(mod, ["--guard-check"])
+                self.assertEqual(code, 0, out[-2000:])
+                self.assertIn("run date (UTC): 2026-11-17", out)
+                self.assertIn("all cases behaved", out)
+                self.assertNotIn("[BAD]", out)
+                self.assertIs(mod.dt, dt)                                   # the pin is removed afterwards
+                reasons = self.guard_at(script, today, future_v17)
+                self.assertTrue(any("before the latest last day" in w for w in reasons), reasons)
 
 
 if __name__ == "__main__":

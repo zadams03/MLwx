@@ -65,6 +65,8 @@ folders, deleted after), and finish in under a minute.
 
 `test_session135_aifs.py`: session 135's AIFS draw and pull: the pull's guards (first cycle, last valid time, the 18 airports, the operational folder only), the draw reproduced from its eligibility table, the longitude mapping onto the AIFS grid, and that a gap is never written as a value (D130).
 
+`test_session136_aifs.py`: session 136's AIFS table and screening on made-up values: each column's arithmetic (the pressure change and the sunshine figure over six hours, the dew-point floor, the temperature before the height adjustment), the version label, the monthly training window, the correction's tracker (no look-ahead, no reset at a refit), and that the claim airports are refused (D131).
+
 `test_mosmix_saver.py`: the MOSMIX saver template with a fake DWD server: the listing, the file check, saving once, the manifest, the freshness rule for all stations and for each one, retries, the station list, and the workflow (its commit step run in a temporary repository, with and without `manifest/`) (D122).
 
 ## Notes

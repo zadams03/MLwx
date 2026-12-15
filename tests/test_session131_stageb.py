@@ -5,6 +5,8 @@ Offline. The build check is run on drop logs and GRIB manifests that session 86'
 `write_outputs` write in a temporary folder, with its requests replaced by fakes that fail in each way a
 real request can (no network). The scoring wrapper's constants are checked against both DECISIONS files,
 session 129's wrapper and the committed files; session 87's own model check is run through the wrapper.
+Its --guard-check runs with session 87's clock pinned at 2026-11-17, the last date the record ran it
+(DECISIONS D131.12); session 87's --score guard is also called at the real date with a future first v17 cycle.
 No error is computed.
 
 Run from the repo root: .venv/bin/python -m unittest discover -s tests
@@ -21,6 +23,7 @@ import re
 import shutil
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -238,6 +241,26 @@ class BuildCheck(unittest.TestCase):
 
 # ------------------------------------------------------------------ the scoring wrapper (D125.5(d))
 
+PINNED_NOW = dt.datetime(2026, 11, 17, 12, 0, tzinfo=dt.timezone.utc)   # D131.12: the last date the record ran it
+
+
+class PinnedDatetime(dt.datetime):
+    """datetime with only `now` changed: it returns PINNED_NOW."""
+
+    @classmethod
+    def now(cls, tz=None):
+        t = PINNED_NOW.astimezone(tz) if tz is not None else PINNED_NOW.replace(tzinfo=None)
+        return cls(t.year, t.month, t.day, t.hour, t.minute, t.second, t.microsecond, t.tzinfo)
+
+
+def pinned_clock(module):
+    """Patch the clock a script reads its run date from (its `dt.datetime.now`), nothing else: the script's
+    `dt` becomes a copy of the datetime module whose `datetime` is PinnedDatetime."""
+    fake = types.SimpleNamespace(**{k: getattr(dt, k) for k in dir(dt) if not k.startswith("__")})
+    fake.datetime = PinnedDatetime
+    return mock.patch.object(module, "dt", fake)
+
+
 class ScoreConstants(unittest.TestCase):
     """Each constant equals the record (both DECISIONS files read together), session 129's wrapper and the
     committed files."""
@@ -305,10 +328,21 @@ class ScoreSwap(unittest.TestCase):
             sw.s87.load_frozen_models()
 
     def test_guard_check_passes_through(self):
+        """D131.12: with session 87's clock pinned at 2026-11-17 its --guard-check returns 0; at the real date
+        its --score guard refuses a first v17 cycle in the future."""
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with pinned_clock(sw.s87), contextlib.redirect_stdout(out):
             self.assertEqual(sw.main(["--guard-check"]), 0)
+        self.assertIn("run date (UTC): 2026-11-17", out.getvalue())
         self.assertIn("all cases behaved", out.getvalue())
+        self.assertNotIn("[BAD]", out.getvalue())
+        self.assertIs(sw.s87.dt, dt)
+        today = dt.datetime.now(dt.timezone.utc).date()                  # the real date
+        v17 = dt.datetime.combine(today + dt.timedelta(days=30), dt.time(0))
+        cycles = {"EGLC": 12, "LFPG": 12, "DSM": 18, "YSDU": 0, "RNO": 18, "SFO": 18}
+        reasons, _ = sw.s87.validate_request("A", v17, False, run_date=today, cycles=cycles, decision="D79",
+                                             rows_sha="x", points_sha="y", nbm_versions="n", mav_versions="m")
+        self.assertTrue(any("before the latest last day" in w for w in reasons), reasons)
 
     def test_score_refuses_without_its_arguments(self):
         """--score reaches session 87's own guards (nothing is read or written)."""

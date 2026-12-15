@@ -1,0 +1,42 @@
+Session 136 --check-pull (D131.3, D131.5), run 2026-12-15T17:53:47Z
+pull folder: /Users/zacharyadams/Coding Projects/MLwx-all/MLwx-aifs-pull
+meta script SHA-256: PASS: 93db4bb8f083cac02107ea95233f3e44912af5512eac4f8e5ed76463fa5ad6a9
+(a) folders with done.txt are meta.txt's chunks: PASS: 287 folders with done.txt, 287 chunks in meta.txt (8 months, 279 days)
+    folder without done.txt: 2025-02: plan.csv.gz
+    folder without done.txt: 2025-05: plan.csv.gz
+    folder without done.txt: 2025-06: plan.csv.gz
+    folder without done.txt: 2025-07: empty
+    folder without done.txt: 2025-08: plan.csv.gz
+    folder without done.txt: 2025-09: plan.csv.gz
+    folder without done.txt: 2025-10: empty
+    folder without done.txt: 2025-11: plan.csv.gz
+    folder without done.txt: 2025-12: plan.csv.gz
+    folder without done.txt: 2026-03: plan.csv.gz
+(a) folders without done.txt hold no rows file: PASS: 10 folders: 2025-02 2025-05 2025-06 2025-07 2025-08 2025-09 2025-10 2025-11 2025-12 2026-03; rows files in them: none
+(b) cycles: PASS: 2084 cycles in the manifests, 2084 expected (2025-02-26 00z to 2026-07-31 18z); in more than one chunk: 0; cycle outside its chunk's name: 0
+(c) messages per cycle: PASS: 170564 messages; expected 170564 (cycles by expected count: {10: 1, 19: 1, 28: 1, 37: 1, 46: 1, 55: 1, 64: 1, 73: 1, 82: 2076}; 82 for a full cycle); cycles with another count: 0; (cycle, step, param, level) twice: 0; guard failures: 0
+(e) grid labels: PASS: labels outside ('aifs_344b2a77', 'aifs_d0b88101'): none; position files present: ['positions_aifs_344b2a77.csv', 'positions_aifs_d0b88101.csv']
+(e) the two position files: PASS: ['aifs_344b2a77', 'aifs_d0b88101']
+D131.5 identifier before 2026-05-12 06z is 3 or 4: PASS: cycles 1761; identifiers (cycle count) {'3': 729, '4': 1140}
+D131.5 identifier from 2026-05-12 06z is 5: PASS: cycles 323; identifiers (cycle count) {'5': 323}
+    identifier 3 to 4 (visible, not a rule): last cycle with 3 2025-08-27 00:00:00, first with 4 2025-07-31 06:00:00; 4 from 2025-08-28 00:00:00 on every cycle before v2: True; cycles holding two identifiers: 108
+D131.5 second geometry only in 2026-05-12 06z to 2026-05-13 00z: PASS: cycles on aifs_d0b88101: 2026-05-12T06:00Z, 2026-05-12T12:00Z, 2026-05-12T18:00Z, 2026-05-13T00:00Z; cycles with two labels: 0
+(d) EGLC: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) LFPG: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) KDSM: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) YSDU: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) KRNO: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) KSFO: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) EDDM: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) KORD: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) CYYZ: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) ZGSZ: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) ZUCK: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) NZWN: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) EPWA: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) KATL: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) KDAL: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) RJTT: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) ZUUU: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+(d) SBGR: PASS: rows 170564; key twice 0; msg not in its chunk's manifest 0; key differs from the manifest's 0; non-finite v1 to v4 0; guard or airport failures 0
+CHECK-PULL: PASS

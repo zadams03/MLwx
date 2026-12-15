@@ -1,0 +1,33 @@
+Session 136 --structure (D131.7, D131.8), run 2026-12-15T17:56:17Z. Build-choice scores, never results.
+LGB_PARAMS {'objective': 'regression_l1', 'n_estimators': 300, 'learning_rate': 0.05, 'num_leaves': 15, 'min_child_samples': 40, 'subsample': 1.0, 'colsample_bytree': 1.0, 'reg_alpha': 0.0, 'reg_lambda': 0.0, 'random_state': 42, 'n_jobs': 1, 'deterministic': True, 'force_row_wise': True, 'verbose': -1}
+  EGLC: training rows per incumbent model at the first refit (2025-08) 154 to 156; at the last (2026-07) 487 to 490
+  LFPG: training rows per incumbent model at the first refit (2025-08) 152 to 156; at the last (2026-07) 481 to 490
+  KDSM: training rows per incumbent model at the first refit (2025-08) 154 to 156; at the last (2026-07) 488 to 490
+  YSDU: training rows per incumbent model at the first refit (2025-08) 153 to 156; at the last (2026-07) 479 to 488
+  KRNO: training rows per incumbent model at the first refit (2025-08) 154 to 156; at the last (2026-07) 487 to 490
+  KSFO: training rows per incumbent model at the first refit (2025-08) 154 to 156; at the last (2026-07) 487 to 490
+fits: incumbent 2304, alternative A 576
+Per airport (pooled over the test months, cycle hours and leads 6 to 48), n and MAE:
+  EGLC: n 11628; raw AIFS 1.1033; incumbent 0.7548; alternative A 0.7524
+  LFPG: n 11572; raw AIFS 1.0877; incumbent 0.7927; alternative A 0.8086
+  KDSM: n 11644; raw AIFS 1.0878; incumbent 0.9912; alternative A 0.9929
+  YSDU: n 11492; raw AIFS 1.1558; incumbent 1.0481; alternative A 1.0263
+  KRNO: n 11636; raw AIFS 1.7257; incumbent 1.1172; alternative A 1.1119
+  KSFO: n 11636; raw AIFS 0.9659; incumbent 0.9153; alternative A 1.0004
+D89.6, incumbent (D88.4's structure) against alternative A:
+  headline (unweighted mean of six airport MAEs): incumbent 0.9365764481810844, alt_a 0.9487595826456174; reduction -1.3008 % -> part (a) no (needs more than 1 %)
+  airports where alt_a is lower: 3 of 6 -> part (b) no (needs 4)
+    EGLC: incumbent 0.7548, alt_a 0.7524, lower
+    LFPG: incumbent 0.7927, alt_a 0.8086, not lower
+    KDSM: incumbent 0.9912, alt_a 0.9929, not lower
+    YSDU: incumbent 1.0481, alt_a 1.0263, lower
+    KRNO: incumbent 1.1172, alt_a 1.1119, lower
+    KSFO: incumbent 0.9153, alt_a 1.0004, not lower
+  folds where alt_a is lower: 1 of 3 -> part (c) no (needs 2)
+    2025-08..2025-11: incumbent 0.9281, alt_a 0.9551, not lower
+    2025-12..2026-03: incumbent 0.9981, alt_a 0.9966, lower
+    2026-04..2026-07: incumbent 0.8835, alt_a 0.8944, not lower
+  D89.6: not all three parts hold
+STRUCTURE CHOICE (D131.8): incumbent (a tie or a failed part keeps the incumbent)
+choice: incumbent
+predictions sha256 c07257bc23fa687dca94b3bdd37aaacc87b8cde8e9cd58f725b07a33a41b33e3

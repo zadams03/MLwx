@@ -1,0 +1,180 @@
+Session 136 --table (D131.4, D131.6), run 2026-12-15T17:55:17Z
+  EGLC terrain aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 4.0 m; elevation constant 0.3539 C
+  EGLC terrain aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 4.0 m; elevation constant 0.3539 C
+  EGLC empty columns by reason: none; observation reports: rows 46919, no temperature 10, repeated times 0, ties 0
+  LFPG terrain aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 109.0 m; elevation constant -0.1225 C
+  LFPG terrain aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 109.0 m; elevation constant -0.1225 C
+  LFPG empty columns by reason: none; observation reports: rows 46903, no temperature 1, repeated times 0, ties 0
+  KDSM terrain aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 285.0 m; elevation constant -0.0904 C
+  KDSM terrain aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 285.0 m; elevation constant -0.0904 C
+  KDSM empty columns by reason: none; observation reports: rows 46938, no temperature 1, repeated times 1, ties 0
+  YSDU terrain aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 279.0 m; elevation constant 0.3289 C
+  YSDU terrain aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 279.0 m; elevation constant 0.3289 C
+  YSDU empty columns by reason: none; observation reports: rows 46734, no temperature 2, repeated times 0, ties 0
+  KRNO terrain aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 1344.0 m; elevation constant 2.9897 C
+  KRNO terrain aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 1344.0 m; elevation constant 2.9897 C
+  KRNO empty columns by reason: none; observation reports: rows 46836, no temperature 1, repeated times 0, ties 0
+  KSFO terrain aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 1.0 m; elevation constant 0.7032 C
+  KSFO terrain aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; heights equal to session 113's aifs_terrain.csv in every bit: True; station 1.0 m; elevation constant 0.7032 C
+  KSFO empty columns by reason: none; observation reports: rows 46916, no temperature 3, repeated times 0, ties 0
+Rows per airport and version label: rows, complete-case rows (every G15 column and an observation), rows with an observation, rows with every G15 column
+  EGLC v1: rows 14088, complete case 14072, with an observation 14072, every G15 column 14088
+  EGLC v2: rows 2548, complete case 2548, with an observation 2548, every G15 column 2548
+  EGLC all: rows 16636, complete case 16620, with an observation 16620, every G15 column 16636
+  LFPG v1: rows 14088, complete case 14024, with an observation 14024, every G15 column 14088
+  LFPG v2: rows 2548, complete case 2524, with an observation 2524, every G15 column 2548
+  LFPG all: rows 16636, complete case 16548, with an observation 16548, every G15 column 16636
+  KDSM v1: rows 14088, complete case 14088, with an observation 14088, every G15 column 14088
+  KDSM v2: rows 2548, complete case 2548, with an observation 2548, every G15 column 2548
+  KDSM all: rows 16636, complete case 16636, with an observation 16636, every G15 column 16636
+  YSDU v1: rows 14088, complete case 13944, with an observation 13944, every G15 column 14088
+  YSDU v2: rows 2548, complete case 2524, with an observation 2524, every G15 column 2548
+  YSDU all: rows 16636, complete case 16468, with an observation 16468, every G15 column 16636
+  KRNO v1: rows 14088, complete case 14088, with an observation 14088, every G15 column 14088
+  KRNO v2: rows 2548, complete case 2540, with an observation 2540, every G15 column 2548
+  KRNO all: rows 16636, complete case 16628, with an observation 16628, every G15 column 16636
+  KSFO v1: rows 14088, complete case 14088, with an observation 14088, every G15 column 14088
+  KSFO v2: rows 2548, complete case 2540, with an observation 2540, every G15 column 2548
+  KSFO all: rows 16636, complete case 16628, with an observation 16628, every G15 column 16636
+Gate (a) (D131.6(a)): raw 2t equal to session 113's stored values: PASS
+  (a) EGLC: 16636 (cycle, step) pairs compared, 16636 equal in every bit, 0 not; this pull's 2t steps 6 to 48: 16636; session 113 rows for these cycles: 16636 PASS
+  (a) LFPG: 16636 (cycle, step) pairs compared, 16636 equal in every bit, 0 not; this pull's 2t steps 6 to 48: 16636; session 113 rows for these cycles: 16636 PASS
+  (a) KDSM: 16636 (cycle, step) pairs compared, 16636 equal in every bit, 0 not; this pull's 2t steps 6 to 48: 16636; session 113 rows for these cycles: 16636 PASS
+  (a) YSDU: 16636 (cycle, step) pairs compared, 16636 equal in every bit, 0 not; this pull's 2t steps 6 to 48: 16636; session 113 rows for these cycles: 16636 PASS
+  (a) KRNO: 16636 (cycle, step) pairs compared, 16636 equal in every bit, 0 not; this pull's 2t steps 6 to 48: 16636; session 113 rows for these cycles: 16636 PASS
+  (a) KSFO: 16636 (cycle, step) pairs compared, 16636 equal in every bit, 0 not; this pull's 2t steps 6 to 48: 16636; session 113 rows for these cycles: 16636 PASS
+Gate (b) (D131.6(b)): no committed file holds session 114's elevation-treated AIFS values row by row (session 114's committed AIFS files are MAE, skill and day-count summaries): reported; (a) and (c) stand. Descriptive cross-check against session 114's own computation:
+  (b) EGLC: session 114's computation on session 113's values: 16636 shared (cycle, step), 16636 equal in every bit, largest difference 0.0 C; elevation constant here [0.3539], session 114's [0.3539]
+  (b) LFPG: session 114's computation on session 113's values: 16636 shared (cycle, step), 16636 equal in every bit, largest difference 0.0 C; elevation constant here [-0.1225], session 114's [-0.1225]
+  (b) KDSM: session 114's computation on session 113's values: 16636 shared (cycle, step), 16636 equal in every bit, largest difference 0.0 C; elevation constant here [-0.0904], session 114's [-0.0904]
+  (b) YSDU: session 114's computation on session 113's values: 16636 shared (cycle, step), 16636 equal in every bit, largest difference 0.0 C; elevation constant here [0.3289], session 114's [0.3289]
+  (b) KRNO: session 114's computation on session 113's values: 16636 shared (cycle, step), 16636 equal in every bit, largest difference 0.0 C; elevation constant here [2.9897], session 114's [2.9897]
+  (b) KSFO: session 114's computation on session 113's values: 16636 shared (cycle, step), 16636 equal in every bit, largest difference 0.0 C; elevation constant here [0.7032], session 114's [0.7032]
+Gate (c) (D131.6(c)): D131.4's arithmetic by hand, three rows per airport
+  (c) EGLC cycle 2025-02-26T00:00Z lead 6 (valid 2025-02-26T06:00Z, grid aifs_344b2a77, version v1):
+      weights [0.0, 0.05145200000001182, 0.0, 0.9485479999999882]; terrain z/9.80665 [103.252, 126.501, 51.654, 47.575] m -> 51.636 m; station 4.0 m; constant 7.429 x (51.636 - 4.0) / 1000 = 0.3539
+      2t 275.2002 K -> 2.0502 C + 0.3539 = 2.404; t2m_raw 2.404 - 0.3539 = 2.05
+      2d 274.2541 K: D = max(round(2.05 - 1.1041, 3), 0) = 0.946; t850 270.5698 K: L = 2.05 - -2.5802 = 4.63
+      ssrd step 6 0.0, step 0 0.0 J m-2: R = (0.0 - 0.0) / 21600 = 0.0 W m-2
+      msl step 6 101622.43, step 0 101766.80 Pa: T = 1016.224 - 1017.668 = -1.444 hPa; wind (1.433, 2.895) m/s -> 11.629 km/h; tcc 64.387 %
+      table: temperature_grib_c 2.404, t2m_raw 2.05, dewpoint_depression_t2m_floored 0.946, lapse_rate_t2_t850 4.63, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa -1.444, wind_speed_10m 11.629, cloud_cover 64.387, elevation_c 0.3539; all equal: True
+  (c) EGLC cycle 2025-11-12T18:00Z lead 42 (valid 2025-11-14T12:00Z, grid aifs_344b2a77, version v1):
+      weights [0.0, 0.05145200000001182, 0.0, 0.9485479999999882]; terrain z/9.80665 [103.252, 126.501, 51.654, 47.575] m -> 51.636 m; station 4.0 m; constant 7.429 x (51.636 - 4.0) / 1000 = 0.3539
+      2t 286.6831 K -> 13.5331 C + 0.3539 = 13.887; t2m_raw 13.887 - 0.3539 = 13.533
+      2d 285.9684 K: D = max(round(13.533 - 12.8184, 3), 0) = 0.715; t850 281.4169 K: L = 13.533 - 8.2669 = 5.266
+      ssrd step 42 5032989.7, step 36 4502402.3 J m-2: R = (5032989.7 - 4502402.3) / 21600 = 24.564 W m-2
+      msl step 42 100075.65, step 36 100246.49 Pa: T = 1000.757 - 1002.465 = -1.708 hPa; wind (-4.219, 0.384) m/s -> 15.251 km/h; tcc 100.0 %
+      table: temperature_grib_c 13.887, t2m_raw 13.533, dewpoint_depression_t2m_floored 0.715, lapse_rate_t2_t850 5.266, dswrf_6h_wm2 24.564, pressure_tendency_6h_hpa -1.708, wind_speed_10m 15.251, cloud_cover 100.0, elevation_c 0.3539; all equal: True
+  (c) EGLC cycle 2026-05-12T06:00Z lead 6 (valid 2026-05-12T12:00Z, grid aifs_d0b88101, version v2):
+      weights [0.0, 0.05145200000001182, 0.0, 0.9485479999999882]; terrain z/9.80665 [103.252, 126.501, 51.654, 47.575] m -> 51.636 m; station 4.0 m; constant 7.429 x (51.636 - 4.0) / 1000 = 0.3539
+      2t 288.7260 K -> 15.5760 C + 0.3539 = 15.93; t2m_raw 15.93 - 0.3539 = 15.576
+      2d 275.8519 K: D = max(round(15.576 - 2.7019, 3), 0) = 12.874; t850 273.1876 K: L = 15.576 - 0.0376 = 15.538
+      ssrd step 6 12019169.0, step 0 0.0 J m-2: R = (12019169.0 - 0.0) / 21600 = 556.443 W m-2
+      msl step 6 101335.85, step 0 101634.82 Pa: T = 1013.359 - 1016.348 = -2.989 hPa; wind (5.387, -0.614) m/s -> 19.519 km/h; tcc 70.818 %
+      table: temperature_grib_c 15.93, t2m_raw 15.576, dewpoint_depression_t2m_floored 12.874, lapse_rate_t2_t850 15.538, dswrf_6h_wm2 556.443, pressure_tendency_6h_hpa -2.989, wind_speed_10m 19.519, cloud_cover 70.818, elevation_c 0.3539; all equal: True
+  (c) LFPG cycle 2025-02-26T00:00Z lead 6 (valid 2025-02-26T06:00Z, grid aifs_344b2a77, version v1):
+      weights [0.2787399999999973, 0.6132279999999941, 0.03376000000000268, 0.07427200000000589]; terrain z/9.80665 [97.031, 92.341, 95.91, 75.413] m -> 92.511 m; station 109.0 m; constant 7.429 x (92.511 - 109.0) / 1000 = -0.1225
+      2t 276.6404 K -> 3.4904 C + -0.1225 = 3.368; t2m_raw 3.368 - -0.1225 = 3.49
+      2d 275.9966 K: D = max(round(3.49 - 2.8466, 3), 0) = 0.643; t850 270.0459 K: L = 3.49 - -3.1041 = 6.594
+      ssrd step 6 0.0, step 0 0.0 J m-2: R = (0.0 - 0.0) / 21600 = 0.0 W m-2
+      msl step 6 102123.26, step 0 101932.24 Pa: T = 1021.233 - 1019.322 = 1.911 hPa; wind (2.880, 1.123) m/s -> 11.128 km/h; tcc 10.08 %
+      table: temperature_grib_c 3.368, t2m_raw 3.49, dewpoint_depression_t2m_floored 0.643, lapse_rate_t2_t850 6.594, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa 1.911, wind_speed_10m 11.128, cloud_cover 10.08, elevation_c -0.1225; all equal: True
+  (c) LFPG cycle 2025-11-12T18:00Z lead 42 (valid 2025-11-14T12:00Z, grid aifs_344b2a77, version v1):
+      weights [0.2787399999999973, 0.6132279999999941, 0.03376000000000268, 0.07427200000000589]; terrain z/9.80665 [97.031, 92.341, 95.91, 75.413] m -> 92.511 m; station 109.0 m; constant 7.429 x (92.511 - 109.0) / 1000 = -0.1225
+      2t 290.3695 K -> 17.2195 C + -0.1225 = 17.097; t2m_raw 17.097 - -0.1225 = 17.22
+      2d 284.1968 K: D = max(round(17.22 - 11.0468, 3), 0) = 6.173; t850 283.5180 K: L = 17.22 - 10.3680 = 6.852
+      ssrd step 42 7176755.4, step 36 5660056.8 J m-2: R = (7176755.4 - 5660056.8) / 21600 = 70.218 W m-2
+      msl step 42 100333.05, step 36 100439.28 Pa: T = 1003.33 - 1004.393 = -1.063 hPa; wind (-1.192, 4.215) m/s -> 15.771 km/h; tcc 96.115 %
+      table: temperature_grib_c 17.097, t2m_raw 17.22, dewpoint_depression_t2m_floored 6.173, lapse_rate_t2_t850 6.852, dswrf_6h_wm2 70.218, pressure_tendency_6h_hpa -1.063, wind_speed_10m 15.771, cloud_cover 96.115, elevation_c -0.1225; all equal: True
+  (c) LFPG cycle 2026-05-12T06:00Z lead 6 (valid 2026-05-12T12:00Z, grid aifs_d0b88101, version v2):
+      weights [0.2787399999999973, 0.6132279999999941, 0.03376000000000268, 0.07427200000000589]; terrain z/9.80665 [97.031, 92.341, 95.91, 75.413] m -> 92.511 m; station 109.0 m; constant 7.429 x (92.511 - 109.0) / 1000 = -0.1225
+      2t 286.4473 K -> 13.2973 C + -0.1225 = 13.175; t2m_raw 13.175 - -0.1225 = 13.298
+      2d 276.1633 K: D = max(round(13.298 - 3.0133, 3), 0) = 10.285; t850 271.2898 K: L = 13.298 - -1.8602 = 15.158
+      ssrd step 6 11321510.0, step 0 0.0 J m-2: R = (11321510.0 - 0.0) / 21600 = 524.144 W m-2
+      msl step 6 101745.27, step 0 101826.54 Pa: T = 1017.453 - 1018.265 = -0.812 hPa; wind (2.157, 0.829) m/s -> 8.32 km/h; tcc 91.348 %
+      table: temperature_grib_c 13.175, t2m_raw 13.298, dewpoint_depression_t2m_floored 10.285, lapse_rate_t2_t850 15.158, dswrf_6h_wm2 524.144, pressure_tendency_6h_hpa -0.812, wind_speed_10m 8.32, cloud_cover 91.348, elevation_c -0.1225; all equal: True
+  (c) KDSM cycle 2025-02-26T00:00Z lead 6 (valid 2025-02-26T06:00Z, grid aifs_344b2a77, version v1):
+      weights [0.41354007199998316, 0.4686599280000285, 0.05521992799999157, 0.0625800719999968]; terrain z/9.80665 [260.594, 280.58, 280.274, 289.044] m -> 272.828 m; station 285.0 m; constant 7.429 x (272.828 - 285.0) / 1000 = -0.0904
+      2t 280.1267 K -> 6.9767 C + -0.0904 = 6.886; t2m_raw 6.886 - -0.0904 = 6.976
+      2d 275.2465 K: D = max(round(6.976 - 2.0965, 3), 0) = 4.879; t850 282.5641 K: L = 6.976 - 9.4141 = -2.438
+      ssrd step 6 0.0, step 0 0.0 J m-2: R = (0.0 - 0.0) / 21600 = 0.0 W m-2
+      msl step 6 100603.96, step 0 100732.42 Pa: T = 1006.04 - 1007.324 = -1.284 hPa; wind (-0.632, 3.019) m/s -> 11.105 km/h; tcc 58.53 %
+      table: temperature_grib_c 6.886, t2m_raw 6.976, dewpoint_depression_t2m_floored 4.879, lapse_rate_t2_t850 -2.438, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa -1.284, wind_speed_10m 11.105, cloud_cover 58.53, elevation_c -0.0904; all equal: True
+  (c) KDSM cycle 2025-11-12T18:00Z lead 42 (valid 2025-11-14T12:00Z, grid aifs_344b2a77, version v1):
+      weights [0.41354007199998316, 0.4686599280000285, 0.05521992799999157, 0.0625800719999968]; terrain z/9.80665 [260.594, 280.58, 280.274, 289.044] m -> 272.828 m; station 285.0 m; constant 7.429 x (272.828 - 285.0) / 1000 = -0.0904
+      2t 279.4929 K -> 6.3429 C + -0.0904 = 6.252; t2m_raw 6.252 - -0.0904 = 6.342
+      2d 278.2773 K: D = max(round(6.342 - 5.1273, 3), 0) = 1.215; t850 288.1401 K: L = 6.342 - 14.9901 = -8.648
+      ssrd step 42 15799558.9, step 36 15799558.9 J m-2: R = (15799558.9 - 15799558.9) / 21600 = 0.0 W m-2
+      msl step 42 101169.73, step 36 101293.72 Pa: T = 1011.697 - 1012.937 = -1.24 hPa; wind (1.132, 2.291) m/s -> 9.199 km/h; tcc 2.417 %
+      table: temperature_grib_c 6.252, t2m_raw 6.342, dewpoint_depression_t2m_floored 1.215, lapse_rate_t2_t850 -8.648, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa -1.24, wind_speed_10m 9.199, cloud_cover 2.417, elevation_c -0.0904; all equal: True
+  (c) KDSM cycle 2026-05-12T06:00Z lead 6 (valid 2026-05-12T12:00Z, grid aifs_d0b88101, version v2):
+      weights [0.41354007199998316, 0.4686599280000285, 0.05521992799999157, 0.0625800719999968]; terrain z/9.80665 [260.594, 280.58, 280.274, 289.044] m -> 272.828 m; station 285.0 m; constant 7.429 x (272.828 - 285.0) / 1000 = -0.0904
+      2t 290.8383 K -> 17.6883 C + -0.0904 = 17.598; t2m_raw 17.598 - -0.0904 = 17.688
+      2d 278.2879 K: D = max(round(17.688 - 5.1379, 3), 0) = 12.55; t850 288.1423 K: L = 17.688 - 14.9923 = 2.696
+      ssrd step 6 72866.7, step 0 0.0 J m-2: R = (72866.7 - 0.0) / 21600 = 3.373 W m-2
+      msl step 6 101475.53, step 0 101523.50 Pa: T = 1014.755 - 1015.235 = -0.48 hPa; wind (5.356, 5.004) m/s -> 26.386 km/h; tcc 77.037 %
+      table: temperature_grib_c 17.598, t2m_raw 17.688, dewpoint_depression_t2m_floored 12.55, lapse_rate_t2_t850 2.696, dswrf_6h_wm2 3.373, pressure_tendency_6h_hpa -0.48, wind_speed_10m 26.386, cloud_cover 77.037, elevation_c -0.0904; all equal: True
+  (c) YSDU cycle 2025-02-26T00:00Z lead 6 (valid 2025-02-26T06:00Z, grid aifs_344b2a77, version v1):
+      weights [0.03696449999999629, 0.06160749999999382, 0.3380355000000037, 0.5633925000000062]; terrain z/9.80665 [350.941, 396.522, 346.76, 299.343] m -> 323.266 m; station 279.0 m; constant 7.429 x (323.266 - 279.0) / 1000 = 0.3289
+      2t 307.6375 K -> 34.4875 C + 0.3289 = 34.816; t2m_raw 34.816 - 0.3289 = 34.487
+      2d 288.7173 K: D = max(round(34.487 - 15.5673, 3), 0) = 18.92; t850 294.0246 K: L = 34.487 - 20.8746 = 13.612
+      ssrd step 6 17616411.7, step 0 0.0 J m-2: R = (17616411.7 - 0.0) / 21600 = 815.575 W m-2
+      msl step 6 101476.28, step 0 102095.30 Pa: T = 1014.763 - 1020.953 = -6.19 hPa; wind (2.185, -0.448) m/s -> 8.031 km/h; tcc 27.342 %
+      table: temperature_grib_c 34.816, t2m_raw 34.487, dewpoint_depression_t2m_floored 18.92, lapse_rate_t2_t850 13.612, dswrf_6h_wm2 815.575, pressure_tendency_6h_hpa -6.19, wind_speed_10m 8.031, cloud_cover 27.342, elevation_c 0.3289; all equal: True
+  (c) YSDU cycle 2025-11-12T18:00Z lead 42 (valid 2025-11-14T12:00Z, grid aifs_344b2a77, version v1):
+      weights [0.03696449999999629, 0.06160749999999382, 0.3380355000000037, 0.5633925000000062]; terrain z/9.80665 [350.941, 396.522, 346.76, 299.343] m -> 323.266 m; station 279.0 m; constant 7.429 x (323.266 - 279.0) / 1000 = 0.3289
+      2t 292.3351 K -> 19.1851 C + 0.3289 = 19.514; t2m_raw 19.514 - 0.3289 = 19.185
+      2d 275.7187 K: D = max(round(19.185 - 2.5687, 3), 0) = 16.616; t850 290.2970 K: L = 19.185 - 17.1470 = 2.038
+      ssrd step 42 58341410.0, step 36 56174143.0 J m-2: R = (58341410.0 - 56174143.0) / 21600 = 100.336 W m-2
+      msl step 42 100781.62, step 36 100563.73 Pa: T = 1007.816 - 1005.637 = 2.179 hPa; wind (-1.643, -0.796) m/s -> 6.573 km/h; tcc 9.831 %
+      table: temperature_grib_c 19.514, t2m_raw 19.185, dewpoint_depression_t2m_floored 16.616, lapse_rate_t2_t850 2.038, dswrf_6h_wm2 100.336, pressure_tendency_6h_hpa 2.179, wind_speed_10m 6.573, cloud_cover 9.831, elevation_c 0.3289; all equal: True
+  (c) YSDU cycle 2026-05-12T06:00Z lead 6 (valid 2026-05-12T12:00Z, grid aifs_d0b88101, version v2):
+      weights [0.03696449999999629, 0.06160749999999382, 0.3380355000000037, 0.5633925000000062]; terrain z/9.80665 [350.941, 396.522, 346.76, 299.343] m -> 323.266 m; station 279.0 m; constant 7.429 x (323.266 - 279.0) / 1000 = 0.3289
+      2t 287.6659 K -> 14.5159 C + 0.3289 = 14.845; t2m_raw 14.845 - 0.3289 = 14.516
+      2d 283.7119 K: D = max(round(14.516 - 10.5619, 3), 0) = 3.954; t850 282.4560 K: L = 14.516 - 9.3060 = 5.21
+      ssrd step 6 419387.8, step 0 0.0 J m-2: R = (419387.8 - 0.0) / 21600 = 19.416 W m-2
+      msl step 6 103170.33, step 0 102882.87 Pa: T = 1031.703 - 1028.829 = 2.874 hPa; wind (-5.682, 0.820) m/s -> 20.668 km/h; tcc 10.627 %
+      table: temperature_grib_c 14.845, t2m_raw 14.516, dewpoint_depression_t2m_floored 3.954, lapse_rate_t2_t850 5.21, dswrf_6h_wm2 19.416, pressure_tendency_6h_hpa 2.874, wind_speed_10m 20.668, cloud_cover 10.627, elevation_c 0.3289; all equal: True
+  (c) KRNO cycle 2025-02-26T00:00Z lead 6 (valid 2025-02-26T06:00Z, grid aifs_344b2a77, version v1):
+      weights [0.7953075000000087, 0.05302050000000058, 0.14219249999999128, 0.009479499999999419]; terrain z/9.80665 [1755.09, 1839.522, 1670.759, 1634.253] m -> 1746.430 m; station 1344.0 m; constant 7.429 x (1746.430 - 1344.0) / 1000 = 2.9897
+      2t 277.4655 K -> 4.3155 C + 2.9897 = 7.305; t2m_raw 7.305 - 2.9897 = 4.315
+      2d 266.0259 K: D = max(round(4.315 - -7.1241, 3), 0) = 11.439; t850 281.8775 K: L = 4.315 - 8.7275 = -4.413
+      ssrd step 6 745245.1, step 0 0.0 J m-2: R = (745245.1 - 0.0) / 21600 = 34.502 W m-2
+      msl step 6 102230.22, step 0 101841.81 Pa: T = 1022.302 - 1018.418 = 3.884 hPa; wind (-0.124, -0.240) m/s -> 0.973 km/h; tcc 0.0 %
+      table: temperature_grib_c 7.305, t2m_raw 4.315, dewpoint_depression_t2m_floored 11.439, lapse_rate_t2_t850 -4.413, dswrf_6h_wm2 34.502, pressure_tendency_6h_hpa 3.884, wind_speed_10m 0.973, cloud_cover 0.0, elevation_c 2.9897; all equal: True
+  (c) KRNO cycle 2025-11-12T18:00Z lead 42 (valid 2025-11-14T12:00Z, grid aifs_344b2a77, version v1):
+      weights [0.7953075000000087, 0.05302050000000058, 0.14219249999999128, 0.009479499999999419]; terrain z/9.80665 [1755.09, 1839.522, 1670.759, 1634.253] m -> 1746.430 m; station 1344.0 m; constant 7.429 x (1746.430 - 1344.0) / 1000 = 2.9897
+      2t 278.5930 K -> 5.4430 C + 2.9897 = 8.433; t2m_raw 8.433 - 2.9897 = 5.443
+      2d 276.5461 K: D = max(round(5.443 - 3.3961, 3), 0) = 2.047; t850 280.8053 K: L = 5.443 - 7.6553 = -2.212
+      ssrd step 42 15692770.6, step 36 15692770.6 J m-2: R = (15692770.6 - 15692770.6) / 21600 = 0.0 W m-2
+      msl step 42 101252.65, step 36 101015.03 Pa: T = 1012.526 - 1010.15 = 2.376 hPa; wind (0.932, 0.188) m/s -> 3.424 km/h; tcc 83.866 %
+      table: temperature_grib_c 8.433, t2m_raw 5.443, dewpoint_depression_t2m_floored 2.047, lapse_rate_t2_t850 -2.212, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa 2.376, wind_speed_10m 3.424, cloud_cover 83.866, elevation_c 2.9897; all equal: True
+  (c) KRNO cycle 2026-05-12T06:00Z lead 6 (valid 2026-05-12T12:00Z, grid aifs_d0b88101, version v2):
+      weights [0.7953075000000087, 0.05302050000000058, 0.14219249999999128, 0.009479499999999419]; terrain z/9.80665 [1755.09, 1839.522, 1670.759, 1634.253] m -> 1746.430 m; station 1344.0 m; constant 7.429 x (1746.430 - 1344.0) / 1000 = 2.9897
+      2t 285.4890 K -> 12.3390 C + 2.9897 = 15.329; t2m_raw 15.329 - 2.9897 = 12.339
+      2d 276.0899 K: D = max(round(12.339 - 2.9399, 3), 0) = 9.399; t850 292.7776 K: L = 12.339 - 19.6276 = -7.289
+      ssrd step 6 0.0, step 0 0.0 J m-2: R = (0.0 - 0.0) / 21600 = 0.0 W m-2
+      msl step 6 101592.31, step 0 101547.65 Pa: T = 1015.923 - 1015.476 = 0.447 hPa; wind (0.637, 0.563) m/s -> 3.06 km/h; tcc 32.824 %
+      table: temperature_grib_c 15.329, t2m_raw 12.339, dewpoint_depression_t2m_floored 9.399, lapse_rate_t2_t850 -7.289, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa 0.447, wind_speed_10m 3.06, cloud_cover 32.824, elevation_c 2.9897; all equal: True
+  (c) KSFO cycle 2025-02-26T00:00Z lead 6 (valid 2025-02-26T06:00Z, grid aifs_344b2a77, version v1):
+      weights [0.5090749999999922, 0.3054449999999953, 0.11592500000000783, 0.0695550000000047]; terrain z/9.80665 [120.077, 62.157, 109.268, 41.355] m -> 95.657 m; station 1.0 m; constant 7.429 x (95.657 - 1.0) / 1000 = 0.7032
+      2t 284.0152 K -> 10.8652 C + 0.7032 = 11.568; t2m_raw 11.568 - 0.7032 = 10.865
+      2d 280.8987 K: D = max(round(10.865 - 7.7487, 3), 0) = 3.116; t850 284.8410 K: L = 10.865 - 11.6910 = -0.826
+      ssrd step 6 1009289.5, step 0 0.0 J m-2: R = (1009289.5 - 0.0) / 21600 = 46.726 W m-2
+      msl step 6 101975.71, step 0 101980.94 Pa: T = 1019.757 - 1019.809 = -0.052 hPa; wind (0.754, -0.849) m/s -> 4.086 km/h; tcc 0.0 %
+      table: temperature_grib_c 11.568, t2m_raw 10.865, dewpoint_depression_t2m_floored 3.116, lapse_rate_t2_t850 -0.826, dswrf_6h_wm2 46.726, pressure_tendency_6h_hpa -0.052, wind_speed_10m 4.086, cloud_cover 0.0, elevation_c 0.7032; all equal: True
+  (c) KSFO cycle 2025-11-12T18:00Z lead 42 (valid 2025-11-14T12:00Z, grid aifs_344b2a77, version v1):
+      weights [0.5090749999999922, 0.3054449999999953, 0.11592500000000783, 0.0695550000000047]; terrain z/9.80665 [120.077, 62.157, 109.268, 41.355] m -> 95.657 m; station 1.0 m; constant 7.429 x (95.657 - 1.0) / 1000 = 0.7032
+      2t 285.9416 K -> 12.7916 C + 0.7032 = 13.495; t2m_raw 13.495 - 0.7032 = 12.792
+      2d 284.6154 K: D = max(round(12.792 - 11.4654, 3), 0) = 1.327; t850 277.9215 K: L = 12.792 - 4.7715 = 8.02
+      ssrd step 42 6796650.5, step 36 6796650.5 J m-2: R = (6796650.5 - 6796650.5) / 21600 = 0.0 W m-2
+      msl step 42 101372.80, step 36 101277.62 Pa: T = 1013.728 - 1012.776 = 0.952 hPa; wind (0.245, 0.825) m/s -> 3.099 km/h; tcc 58.95 %
+      table: temperature_grib_c 13.495, t2m_raw 12.792, dewpoint_depression_t2m_floored 1.327, lapse_rate_t2_t850 8.02, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa 0.952, wind_speed_10m 3.099, cloud_cover 58.95, elevation_c 0.7032; all equal: True
+  (c) KSFO cycle 2026-05-12T06:00Z lead 6 (valid 2026-05-12T12:00Z, grid aifs_d0b88101, version v2):
+      weights [0.5090749999999922, 0.3054449999999953, 0.11592500000000783, 0.0695550000000047]; terrain z/9.80665 [120.077, 62.157, 109.268, 41.355] m -> 95.657 m; station 1.0 m; constant 7.429 x (95.657 - 1.0) / 1000 = 0.7032
+      2t 283.8319 K -> 10.6819 C + 0.7032 = 11.385; t2m_raw 11.385 - 0.7032 = 10.682
+      2d 283.5570 K: D = max(round(10.682 - 10.4070, 3), 0) = 0.275; t850 292.5569 K: L = 10.682 - 19.4069 = -8.725
+      ssrd step 6 0.0, step 0 0.0 J m-2: R = (0.0 - 0.0) / 21600 = 0.0 W m-2
+      msl step 6 101409.84, step 0 101519.94 Pa: T = 1014.098 - 1015.199 = -1.101 hPa; wind (1.652, 0.451) m/s -> 6.166 km/h; tcc 99.66 %
+      table: temperature_grib_c 11.385, t2m_raw 10.682, dewpoint_depression_t2m_floored 0.275, lapse_rate_t2_t850 -8.725, dswrf_6h_wm2 0.0, pressure_tendency_6h_hpa -1.101, wind_speed_10m 6.166, cloud_cover 99.66, elevation_c 0.7032; all equal: True
+Gate (c): PASS

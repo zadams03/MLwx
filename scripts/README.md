@@ -154,6 +154,7 @@ re-run must happen in a clean clone (D62.3, D62.6).
   a rule fixed beforehand (`session135_aifs_draw.py`), and the AIFS pull
   for 18 airports, built and gated on a test chunk; the full pull is run
   by hand (`session135_aifs_pull.py`) (D130).
+- **Session 136:** the owner's AIFS pull checked, the AIFS table built at the six development airports, and AIFS's correction screened there (`session136_aifs_screen.py`) (D131).
 - `../src/mlwx/`: the live tool's package (D103.3). It also holds the
   airport onboarding and refit of sessions 110 and 111.
 - `archive_decisions.py`: standing tool. Moves every DECISIONS entry outside the Live index to the archive and checks citations (D93.8). Run at the end of every session.

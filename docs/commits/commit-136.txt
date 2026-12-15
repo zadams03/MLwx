@@ -1,0 +1,13 @@
+Session 136: the AIFS pull checked, the AIFS development table, and stage D's screen passed at the six development airports (D131, F180)
+
+D131 records the owner's AIFS pull (three hand runs into ../MLwx-aifs-pull; the switch from month to day chunks under ECMWF throttling; --verify PASS on 170,564 messages), the owner's rulings on the feature mapping (T as the 6 h pressure tendency, R as the mean shortwave over the 6 h before the valid time) and on the version label (v2 from the 2026-05-12 06z cycle, as ECMWF states, with the process identifier and grid kept on every row), the screening protocol and rules, a named stage H candidate (ranges that widen on uncertain days, from ensemble spread), and stage B's expired guard self-tests.
+
+The first run stopped at its preflight: stage B's --guard-check self-tests pair a made-up first v17 cycle of 2026-11-15 with the real run date, so from 2026-11-18 one case prints [BAD]. The guard used by --build and --score is unchanged and correct. The frozen scripts are not edited; the two test files now pin the scripts' clock at 2026-11-17 in-process and also check the real guard refuses a future case (D131.12).
+
+The pull passed every check across chunks: 2,084 cycles each in one chunk, no message twice, 170,564 rows at each of 18 airports. The identifiers and the second grid geometry agree with the version rule. The development table (16,636 rows per airport) passed its gates; raw 2t is bit-equal to session 113's values. The fitting code reproduced session 104's EGLC 2025-26 fold exactly (552 of 552 cells).
+
+Build choices, never results (SPEC 2.5): the structure stays one model per airport, cycle hour and lead (alternative A failed all three parts of D89.6). The screen passed: the AIFS curve's headline MAE 0.9293 against raw AIFS 1.1877 (21.8 % lower), lower at 6 of 6 airports and in 3 of 3 folds; smallest margin KSFO (0.9002 against 0.9659). No claim airport row was tabled or scored.
+
+For the lock (session 137): persistence has no value on some rows (for example YSDU 11,343 of 11,492 common rows), so the lock must state the rows on which the curve is compared with persistence (SPEC 9.5's "same rows"). It must also state R's rounding (3 decimals, F180.8(2)) and the daily maximum's descriptive method.
+
+Live index after session 136: D93, D103, D105, D118, D130, D131, F180 (F179 archived). Tests 484 run, 1 skipped, 0 failures. DECISIONS.md 51,414 bytes.

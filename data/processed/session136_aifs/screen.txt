@@ -1,0 +1,53 @@
+Session 136 --screen (D131.7, D131.9), run 2026-12-15T17:57:42Z. Build-choice scores, never results.
+the AIFS curve: incumbent (D131.8's choice) plus D131.7's drift correction (w 0.02); 192 trackers
+Per airport (pooled over the test months, cycle hours and leads 6 to 48), common rows (raw AIFS and the curve both exist on every complete-case test row):
+  EGLC: n 11628; raw AIFS 1.1033; baseline 0.7548; curve 0.7581; persistence 2.3746 (n 11612)
+  LFPG: n 11572; raw AIFS 1.0877; baseline 0.7927; curve 0.7922; persistence 2.7274 (n 11500)
+  KDSM: n 11644; raw AIFS 1.0878; baseline 0.9912; curve 0.9895; persistence 4.6490 (n 11644)
+  YSDU: n 11492; raw AIFS 1.1558; baseline 1.0481; curve 1.0368; persistence 3.2573 (n 11343)
+  KRNO: n 11636; raw AIFS 1.7257; baseline 1.1172; curve 1.0989; persistence 2.9319 (n 11628)
+  KSFO: n 11636; raw AIFS 0.9659; baseline 0.9153; curve 0.9002; persistence 1.7198 (n 11628)
+D89.6, raw AIFS (incumbent) against the AIFS curve (challenger):
+  headline (unweighted mean of six airport MAEs): raw_aifs 1.1877092321914742, curve 0.9292903987052825; reduction 21.7578 % -> part (a) yes (needs more than 1 %)
+  airports where curve is lower: 6 of 6 -> part (b) yes (needs 4)
+    EGLC: raw_aifs 1.1033, curve 0.7581, lower
+    LFPG: raw_aifs 1.0877, curve 0.7922, lower
+    KDSM: raw_aifs 1.0878, curve 0.9895, lower
+    YSDU: raw_aifs 1.1558, curve 1.0368, lower
+    KRNO: raw_aifs 1.7257, curve 1.0989, lower
+    KSFO: raw_aifs 0.9659, curve 0.9002, lower
+  folds where curve is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: raw_aifs 1.1907, curve 0.9174, lower
+    2025-12..2026-03: raw_aifs 1.2747, curve 0.9916, lower
+    2026-04..2026-07: raw_aifs 1.0977, curve 0.8789, lower
+  D89.6: all three parts hold
+SCREEN: PASS: the AIFS curve earns its place (D131.9)
+Descriptive (used by no rule): headline per method, and the unweighted mean of six airport MAEs by cut
+  headline raw_aifs: 1.1877
+  headline baseline: 0.9366
+  headline curve: 0.9293
+  headline persistence: 2.9433
+  lead 6: raw_aifs 1.1048; baseline 0.8456; curve 0.8396; persistence 2.4364
+  lead 12: raw_aifs 1.1473; baseline 0.8944; curve 0.8853; persistence 2.4369
+  lead 18: raw_aifs 1.1578; baseline 0.9083; curve 0.8984; persistence 2.4378
+  lead 24: raw_aifs 1.1763; baseline 0.9274; curve 0.9207; persistence 3.1713
+  lead 30: raw_aifs 1.1991; baseline 0.9441; curve 0.9393; persistence 3.1713
+  lead 36: raw_aifs 1.2171; baseline 0.9697; curve 0.9637; persistence 3.1723
+  lead 42: raw_aifs 1.2380; baseline 0.9882; curve 0.9788; persistence 3.1730
+  lead 48: raw_aifs 1.2619; baseline 1.0155; curve 1.0091; persistence 3.5524
+  cycle_hour 0: raw_aifs 1.1891; baseline 0.9394; curve 0.9320; persistence 2.9546
+  cycle_hour 6: raw_aifs 1.1859; baseline 0.9354; curve 0.9290; persistence 2.9318
+  cycle_hour 12: raw_aifs 1.1783; baseline 0.9266; curve 0.9203; persistence 2.9361
+  cycle_hour 18: raw_aifs 1.1976; baseline 0.9449; curve 0.9358; persistence 2.9508
+  fold 2025-08..2025-11: raw_aifs 1.1907; baseline 0.9281; curve 0.9174; persistence 2.7551
+  fold 2025-12..2026-03: raw_aifs 1.2747; baseline 0.9981; curve 0.9916; persistence 3.3229
+  fold 2026-04..2026-07: raw_aifs 1.0977; baseline 0.8835; curve 0.8789; persistence 2.7581
+  version v1: raw_aifs 1.2131; baseline 0.9473; curve 0.9408; persistence 3.0563
+  version v2: raw_aifs 1.0969; baseline 0.8981; curve 0.8882; persistence 2.5415
+  mean error (observation minus forecast) per airport, all test rows:
+    EGLC: raw_aifs +0.5214; baseline +0.0110; curve +0.0008; persistence +0.0196
+    LFPG: raw_aifs +0.7373; baseline +0.0371; curve +0.0193; persistence +0.0161
+    KDSM: raw_aifs +0.2969; baseline +0.0810; curve +0.0097; persistence +0.0169
+    YSDU: raw_aifs +0.3464; baseline +0.0161; curve +0.0145; persistence +0.0188
+    KRNO: raw_aifs -0.5519; baseline -0.0320; curve +0.0294; persistence +0.0166
+    KSFO: raw_aifs -0.1812; baseline -0.0411; curve +0.0345; persistence +0.0024

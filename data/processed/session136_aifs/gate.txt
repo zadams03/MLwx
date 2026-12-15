@@ -1,0 +1,5 @@
+Session 136 --gate, run 2026-12-15T17:55:49Z
+LGB_PARAMS {'objective': 'regression_l1', 'n_estimators': 300, 'learning_rate': 0.05, 'num_leaves': 15, 'min_child_samples': 40, 'subsample': 1.0, 'colsample_bytree': 1.0, 'reg_alpha': 0.0, 'reg_lambda': 0.0, 'random_state': 42, 'n_jobs': 1, 'deterministic': True, 'force_row_wise': True, 'verbose': -1}; w 0.02
+1. session 104's 2025-26 fold at EGLC (GFS, leads 3 to 48): cells equal in n and MAE (raw_gfs, baseline, curve) 552 of 552; session 104's file has 552: PASS
+2. monthly windowing on the AIFS table (6 airports, 12 months): training rows valid at or after their month's start 0; test rows outside their month 0; tracker rows 69608 in 192 cells, using an error valid at or after the forecast's cycle 0; errors-used count never falls (no reset at a refit): True: PASS
+GATE: PASS (21 s)
