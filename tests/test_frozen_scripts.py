@@ -1,6 +1,6 @@
 """The frozen scripts' SHA-256 (DECISIONS D116.4; F163.4, register rows S02 to S04;
 the two session 129 scripts added by D125.4, register row TE02).
-Offline; reads only the ten frozen scripts.
+Offline; reads only the eleven frozen scripts.
 
 The scripts are never edited (D62.3(a), D70.6, D80.1); this test shows they
 have not changed. Each value is held as a constant (D98.2), with where it is
@@ -49,14 +49,17 @@ FROZEN_SHA256 = {
     # F172.7 (D123.5, D125.4)
     "session129_stageb_gate.py":
         "9b9d636fa4b7321f6936e1a27febe26abdf5b4cd5576f544b3c483c454801f94",
+    # D132.9(e): stage D's look on AIFS; --look runs in session 138 only if the script equals this value
+    "session137_aifs_look.py":
+        "8d19aa89c4645f2f526581bc8b67b183a8910784c3d7759b3c1358f9b78906c8",
 }
 
 
 class FrozenScripts(unittest.TestCase):
     """Each frozen script's SHA-256 equals its recorded value."""
 
-    def test_ten_frozen_scripts(self):
-        self.assertEqual(len(FROZEN_SHA256), 10)
+    def test_eleven_frozen_scripts(self):
+        self.assertEqual(len(FROZEN_SHA256), 11)
 
     def test_sha256_unchanged(self):
         for name, want in FROZEN_SHA256.items():

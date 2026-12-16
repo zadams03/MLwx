@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session. It is not an
 accumulating log. History of every earlier STATUS.md is in git._
 
-_Last updated: 15 December 2026, after session 136._
+_Last updated: 15 December 2026, after session 137._
 
 ---
 
@@ -189,34 +189,39 @@ daily maximum; version 1 is live and public (D103.9).
   (`scripts/session136_aifs_screen.py`), a test
   (`tests/test_session136_aifs.py`), `data/processed/session136_aifs/`
   (about 7.6 MB: six tables 4.1 MB, predictions 1.9 MB, scores 1.4 MB),
-  about 6 KB to the archive and about 11 KB to DECISIONS.md.
-- **Stage D: opened on ECMWF AIFS (D130, D131, F180).** AIFS is
-  corrected on its own fields; GFS is not an input. Its claim is one look
-  at six new airports over 2025-08-01 to 2026-07-31, refit monthly on all
-  earlier data (D130.4, D130.5): the hourly curve at 6-hourly steps (leads
-  6 to 48) against raw AIFS and persistence; the daily maximum descriptive
-  only. **The claim airports (D130.7): EPWA, KATL, KDAL, RJTT, ZUUU,
-  SBGR.** They are not scored before the lock.
-  **The pull (D131.2, D131.3): done and checked.** The owner's pull in
-  `../MLwx-aifs-pull` (8 month and 279 day chunks; 170,564 messages;
-  `--verify` PASS) passed every check across chunks (F180.2): 2,084
-  cycles, each in one chunk; no message twice; 170,564 rows at each of the
-  18 airports. **The feature mapping (D131.4)** is ruled: `T` is the 6 h
-  pressure change and `R` the mean shortwave over the 6 h before the valid
-  time. **The version label (D131.5):** `v2` from the 2026-05-12 06z
-  cycle, `v1` before; it describes and splits nothing. The archive
-  agrees. **The development table (D131.6, F180.3):** 16,636 rows at each
-  development airport in `data/processed/session136_aifs/`, gates (a) and
-  (c) PASS. **The structure (D131.8, F180.5):** the incumbent stays (one
-  model per airport, cycle hour and lead); alternative A failed all three
-  parts of D89.6. **The screen (D131.9, F180.6): PASS.** The AIFS curve
-  (the incumbent plus the drift correction) beat raw AIFS on all three
-  parts: headline 0.9293 against 1.1877 (21.8 % lower), at 6 of 6
-  airports and in 3 of 3 folds. Build-choice scores, never results
-  (D131.10). **Next: session 137, the lock** (D131.13), then 138, the
-  look, run once.
-- **The session order (D130.10, D129.11, D131.13).** Stage D's AIFS
-  sessions 137 (the lock) and 138 (the look), then stage E (D121.2);
+  about 6 KB to the archive and about 11 KB to DECISIONS.md. Session 137
+  adds a script (`scripts/session137_aifs_look.py`, 57 KB), a test
+  (`tests/test_session137_aifs_lock.py`, 11 KB),
+  `data/processed/session137_aifs/` (about 4.5 MB: six claim tables
+  4.0 MB, their meta 0.2 MB, gate files 0.3 MB), SPEC section 10 (about
+  5 KB), about 13 KB to the archive and about 2 KB to DECISIONS.md.
+- **Stage D: locked on ECMWF AIFS (D132, F181).** AIFS is corrected on
+  its own fields; GFS is not an input. The frozen method (D132.3, SPEC
+  section 10): one model per airport, cycle hour and lead (6 to 48 every
+  6 hours), refit at the start of each month 2025-08 to 2026-07 on all
+  earlier complete-case rows, plus the drift correction (w 0.02, never
+  reset). **The claim (D132.4 to D132.7):** one look at the six claim
+  airports (EPWA, KATL, KDAL, RJTT, ZUUU, SBGR), cycles 2025-08-01 00z to
+  2026-07-31 18z; per airport the curve's MAE at leads 6 to 48 must be
+  strictly lower than raw AIFS and than persistence (on its subset); PASS
+  needs both; the claim is "passes at N of 6 new airports for AIFS".
+  Expected: all six pass. The daily maximum at 6-hourly steps is
+  descriptive only. **Built and checked in session 137:** the builder
+  reproduces session 136's six tables byte for byte; the six claim tables
+  are in `data/processed/session137_aifs/`, their SHA-256 held as
+  constants in the look script (F181.3); the pipeline check before
+  2025-08-01 found no gross value; the look's code path reproduces
+  session 136's screen scores in 9,216 of 9,216 cells; every refusal was
+  shown. **The look script:** `scripts/session137_aifs_look.py`, SHA-256
+  `8d19aa89c4645f2f526581bc8b67b183a8910784c3d7759b3c1358f9b78906c8`, held
+  by `tests/test_frozen_scripts.py`. **The look is session 138, run once**
+  (D132.4, D132.12): `--look --confirm-look 138`, which runs only when the
+  script is committed and unchanged, the six tables equal their constants
+  and no `data/processed/session138_*` exists. No claim airport row from
+  2025-08-01 has been scored. The pull (D131.2) stays in
+  `../MLwx-aifs-pull`, read only.
+- **The session order (D132.12, D129.11).** Stage D's AIFS look in
+  session 138, run once, then stage E (D121.2);
   WeatherNext stays deferred (D107.4). The range test's scoring script
   comes in a later session, possibly with the GFS v17 session. Later, a
   named stage H candidate (D131.11; named, not opened): ranges that widen
@@ -247,21 +252,14 @@ daily maximum; version 1 is live and public (D103.9).
 
 ## Open questions (live)
 
-- **Readings from session 136 (F180.8).** (1) In 108 cycles (2025-07-31
-  06z to 2025-08-27 00z) one cycle's messages carry both process
-  identifiers 3 and 4 (step 0's `ssrd` and `tcc` already 4); the table's
-  `gpi` column holds every identifier of a row's own messages ("3+4" on
-  108 rows per airport). (2) D131.4 does not state `R`'s rounding; it is
-  rounded to 3 decimals like every other feature and like GFS's `R`. (3)
-  AIFS's own terrain gives elevation constants unlike GFS's (KRNO +2.99
-  against +2.04 C). (4) v2's lower raw MAE covers only May to July, so it
-  is not separated from the season. (5) The drift correction lowered the
-  baseline's MAE at 5 of 6 airports (not EGLC: 0.7548 to 0.7581); the
-  smallest margin over raw AIFS is KSFO's, 6.8 %. (6) No committed file
-  holds session 114's elevation-treated AIFS values row by row, so gate
-  (b) was reported; session 114's own code agrees with the table in every
-  bit. (7) The citation test fails between a session's D entry and its
-  F entry when the D entry names the F entry ahead (as F179.9).
+- **Readings from session 137 (F181.8).** (3) Descriptive at the
+  development airports: the AIFS curve's daily maximum from four steps
+  runs low (mean error +0.91 to +1.32 C), and its MAE is above raw AIFS's
+  at EGLC, KDSM and KSFO, as D130.5 foresaw. (4) Each airport has 364 look
+  days: a day belongs to its cycle's look, so 2025-08-01 or 2026-07-31
+  drops by airport. (7) Session 138's `--look` runs only after session 137 is
+  committed, and writes `data/processed/session138_aifs/` (about 3 MB).
+  Session 136's readings were accepted with F180 (D132.1).
 - **Readings from session 134 (F178.8, F178.9).** (1) The page says
   "8-in-10 range", not "80 % range" (owner's ruling in the session). (2)
   The live README had no section on the page; a short one was added. (3)
@@ -318,17 +316,18 @@ daily maximum; version 1 is live and public (D103.9).
 - **lightgbm (D93.3).** New scripts may import lightgbm directly.
 - **Frozen scripts (D62.3(a), D93.8; also D70.6, D80.1)** are never
   edited. Their SHA-256 are checked by `tests/test_frozen_scripts.py`
-  (D116.4), ten scripts with session 129's two (D125.4).
+  (D116.4), eleven scripts with session 129's two (D125.4) and session
+  137's look script (D132.9(e)).
 - **Recorded values in scripts (D98.2)** and **recorded fingerprints
   (D116.10)**: both now stated in CLAUDE.md.
 - **The planning chat's repo access (D118.11).** Through the linked
   computer; writes only into `docs/sessions/` and `docs/commits/`.
 - **Tests (D116.2).** `.venv/bin/python -m unittest discover -s tests`;
-  484 tests, about 60 s (one skipped when no YAML parser is installed).
+  513 tests, about 60 s (one skipped when no YAML parser is installed).
 - **Laptop sleep (D86.5)**: unchanged.
 
 ---
 
 ## Next
 
-**Next planning session:** Review session 136 and commit. If the screen passed (D131.9), plan session 137, the lock; if not, the owner rules on AIFS.
+**Next planning session:** Review session 137 and commit. Then plan session 138, the look on AIFS at the six claim airports, run once (D132.4, D132.12).

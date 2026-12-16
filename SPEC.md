@@ -779,7 +779,11 @@ side, because both are time-critical.
   D82.7, in both held-out years (DECISIONS F150, D102). Its design and
   result are section 9.
 - **Stage D — correct each other weather model on its own,** on the
-  full curve, screening each at a few hours first.
+  full curve, screening each at a few hours first. It was opened on
+  ECMWF AIFS, with its claim on six new airports (DECISIONS D130). The
+  AIFS curve passed its screen at the six development airports
+  (DECISIONS D131, F180). Stage D on AIFS is locked (DECISIONS D132);
+  its design is section 10. The look is run once, in session 138.
 - **Stage E — blend and stack.** Combine the corrected models, with NBM
   as an input where it exists. This chooses which inputs go forward.
 - **Stage F — upgrade policy.** What happens when any weather model
@@ -806,8 +810,8 @@ The former stages 3 to 6 are replaced (DECISIONS D72.10): former stage
 blend) is stages D and E; former stage 5 (widen the target, and the
 48-hour lead) is stage C; former stage 6 (live product) is stage G.
 
-*(Of the roadmap stages, only stage C has a section of its own (9),
-written at its lock (DECISIONS D82.5, D100). Stage G has none: its
+*(Of the roadmap stages, stages C and D have sections of their own (9 and 10),
+each written at its lock (DECISIONS D82.5, D100, D132.11). Stage G has none: its
 design stays in DECISIONS (D103, D105, D112.6, D117; DECISIONS D118.6).
 The others will not have one until the owner opens them. Stage 2 needs no section of its own,
 however many airports it comes to hold: the sections above are written
@@ -1276,3 +1280,67 @@ the curve's -0.05, and the correction gave about a third of the gain
 question, and stage G's (DECISIONS D103.10). Three claim airports have sea in their grid box (CYYZ, ZGSZ,
 NZWN). The MAE of an hourly curve or of a daily maximum is not comparable
 with sections 3 to 8's one-hour results.
+
+---
+
+## 10. Stage D: AIFS corrected on its own (locked)
+
+This section is stage D's design for ECMWF AIFS, written at its lock
+(DECISIONS D130, D131, D132). Stage D corrects one weather model from its
+own fields; GFS is not an input (DECISIONS D130.3).
+
+**10.1 What it forecasts.** From every AIFS cycle (00, 06, 12 and 18 UTC), a
+corrected 2 m temperature at AIFS's own 6-hourly steps, 6 to 48 hours ahead.
+The daily maximum from the four steps inside a local day is described, never
+claimed: taken from four steps it runs low (DECISIONS D130.5, D132.8).
+
+**10.2 Data and the feature mapping.** ECMWF's open AIFS Single archive at
+0.25 degrees, from 2025-02-26 00z, pulled once by the owner and checked
+(DECISIONS D130.9, D131.2, D131.3). Each airport keeps the four grid points
+and weights of its GFS table (DECISIONS D130.8). Temperature gets GFS's
+elevation treatment (5.2) from AIFS's own terrain: 7.429 degrees C per km
+times terrain minus station elevation, one constant per grid label, held at
+4 decimals, never refit (DECISIONS D108.3, D132.3(b)). The features are
+section 8's columns in G15's order, from AIFS's own fields, with two changes
+for its 6-hour steps: the pressure change is over 6 hours, and the radiation
+is the mean over the 6 hours before the valid time, rounded to 3 decimals
+(DECISIONS D131.4, D132.1). Cycles from the 2026-05-12 06z run are labelled
+v2, earlier ones v1; the label splits nothing (DECISIONS D131.5). The
+observation is as in 9.2 (DECISIONS D88.7).
+
+**10.3 The method.** One LightGBM model per airport, cycle hour and lead (32
+per airport), with section 8's settings, refit at the start of every month
+on all complete-case rows valid before it, from 2025-02-26 on; plus 9.3's
+correction for drifting bias (weight 0.02, only errors observed before the
+run starts), never reset at a refit (DECISIONS D131.7, D131.8, D132.3(c),
+(d)).
+
+**10.4 How it was chosen.** By rehearsing the claim's procedure on the six
+development airports (EGLC, LFPG, DSM, YSDU, RNO, KSFO), test months 2025-08
+to 2026-07 in three folds, with 9.4's rule (DECISIONS D131.7). One model per
+lead over all cycle hours was not adopted (DECISIONS D131.8, F180.5). The
+curve beat raw AIFS on all three parts of the rule, so AIFS went to the lock
+(DECISIONS D131.9, F180.6). These are build choices on spent data, never
+results (2.5, DECISIONS D131.10).
+
+**10.5 The claim test (pre-registered, DECISIONS D132.4 to D132.7).** On six
+new airports drawn by DECISIONS D130.7 (EPWA, KATL, KDAL, RJTT, ZUUU, SBGR),
+never used for any build choice. One look, run once: cycles 2025-08-01 00z
+to 2026-07-31 18z, nothing valid after 2026-07-31T23:00 UTC. At each airport
+the curve's MAE at leads 6 to 48, pooled over cycle hours, must be lower
+than raw AIFS on the scored rows, and lower than persistence (9.5's hourly
+rule) on the rows where it has a value. A tie fails, and so does a half with
+no rows; PASS needs both halves. The claim is stated as "the AIFS curve
+passes at N of 6 new airports for AIFS, 2025-08-01 to 2026-07-31"; nothing
+is averaged across airports. Expected: all six pass.
+
+**10.6 Caveats (DECISIONS D132.10).** The first refits train on about 155
+rows per model. v2 covers only 2026-05-12 to 2026-07-31, so its lower error
+is not separated from the season. In 108 cycles a row's messages carry the
+mixed process identifier "3+4". AIFS's own terrain gives elevation constants
+unlike GFS's. RJTT has sea in its grid box. Positions are GFS's grid points
+and weights. The claim airports' observations to 2026-07-31 were used to fit
+the GFS product models, so a result is labelled "new airports for AIFS"
+(DECISIONS D130.6). Build choices were made on six other airports. One year
+and one look. The MAE at 6-hourly steps is not comparable with stage C's at
+leads 3 to 48.

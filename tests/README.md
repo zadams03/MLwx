@@ -67,6 +67,8 @@ folders, deleted after), and finish in under a minute.
 
 `test_session136_aifs.py`: session 136's AIFS table and screening on made-up values: each column's arithmetic (the pressure change and the sunshine figure over six hours, the dew-point floor, the temperature before the height adjustment), the version label, the monthly training window, the correction's tracker (no look-ahead, no reset at a refit), and that the claim airports are refused (D131).
 
+`test_session137_aifs_lock.py`: session 137's lock on AIFS on made-up values: which day's observation persistence uses at each lead, when a half of the bar passes (a tie or no rows fails), the verdict and margin, the daily maximum from four steps, the sunshine figure's rounding, the pre-look check's cutoff, the airport guards, the tracker on rows with no observation, and every refusal of the look (D132).
+
 `test_mosmix_saver.py`: the MOSMIX saver template with a fake DWD server: the listing, the file check, saving once, the manifest, the freshness rule for all stations and for each one, retries, the station list, and the workflow (its commit step run in a temporary repository, with and without `manifest/`) (D122).
 
 ## Notes

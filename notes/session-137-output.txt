@@ -1,0 +1,143 @@
+SESSION 137 SUMMARY (stage D locked on AIFS, D132; finding F181)
+- Done: D132 recorded first (sed, byte-equal, 0 em-dashes); the claim tables built; the look script written, gated, refusals shown, frozen; tests; SPEC section 10 and stage D's bullet; F181; end steps. --look not run with its flag.
+- Preflight: PASS (HEAD 53c7b4e, 484 tests OK, SPEC 3.4 span unchanged, session 136 tables equal their meta).
+- Step 2 builder gate (D132.9(a)): PASS, six development tables rebuilt byte for byte.
+- Step 3 claim tables (D132.9(b)): 16,636 rows each, one height set per grid label; constants EPWA -0.0201, KATL -0.2412, KDAL +0.1157, RJTT +0.0481, ZUUU +0.0021, SBGR +0.4322 C. Complete case from 2025-08-01: 11,624 to 11,680. Counts only; no value printed. SHA-256 held in the script (F181.3).
+- Step 4 pipeline check (rows before 2025-08-01): PASS, no gross value; raw AIFS MAE 0.91 to 1.31 C, mean error -0.02 to +0.97 C.
+- Step 5 gate (D132.9(d)): PASS, 9,216 of 9,216 screen_scores cells exact; tracker equals session 103's in 192 of 192 cells. Smoke test (spent data, descriptive): bar passes at 6 of 6 development airports, smallest margin KSFO raw half +6.800 %.
+- Step 6 refusals (D132.9(e)): PASS, every case refused for its own reason, control not refused; flagless --look refused (exit 2), read and wrote nothing.
+- Step 7 tests: 29 new; whole suite 513 run, 1 skipped, 0 failures (after F181).
+- Step 8 SPEC: section 10 added (61 lines), stage D bullet updated; SPEC 3.4 span unchanged.
+- Step 9: look script SHA-256 8d19aa89c4645f2f526581bc8b67b183a8910784c3d7759b3c1358f9b78906c8 in tests/test_frozen_scripts.py (eleven scripts).
+- Archive: D130 and F180 moved; Live index D93, D103, D105, D118, D131, D132, F181; citations 239 resolved, 0 unresolved; DECISIONS.md 53,566 bytes (under 80,000).
+- Scope: no breach. Pull folder untouched.
+- Readings: (1) frozen test's count changed 10 to 11; its name and docstring still say "ten". (2) SPEC 6's closing note still says only stage C has a section. (3) development airports, descriptive: the curve's 6-hourly daily maximum runs low and is above raw AIFS's MAE at EGLC, KDSM, KSFO. (4) 364 look days per airport by the cycle rule. (5) first --guard-check run hit a Python error, fixed and rerun. (6) the citation test failed from Step 1 until F181, as expected (D132.1).
+- Open: session 138 runs --look --confirm-look 138 once, after this session is committed.
+- Not done: no look, no claim row from 2025-08-01 scored, no RESULTS/ANALYSIS/README change, no network call, no commit.
+
+CHECKPOINTS AND DETAIL
+
+Session 137 output (checkpoints; the summary is added at the top at the end)
+
+Step 0 | preflight: HEAD 53c7b4e; git status shows only ?? docs/sessions/session-137.md; tests 484 run, 1 skipped, 0 failures (59.8 s); SPEC 3.4's span (lines 256 to 287) 2,050 bytes, SHA-256 a02cbe9e...9ef9 (unchanged); no D132 or F181 in either DECISIONS file; no session137_* file; the six session 136 tables equal table.meta.txt's SHA-256; ../MLwx-aifs-pull/meta.txt and verify.txt exist | files changed: none | PASS
+Step 1 | D132 appended to DECISIONS.md with sed (session-137.md lines 66 to 92, after one blank line); the appended bytes equal the block by diff and cmp (9,347 bytes); 0 em-dashes | files changed: DECISIONS.md, notes/session-137-output.txt (new) | PASS
+Step 2 | scripts/session137_aifs_look.py (new) --build-check (17 s): this script's builder (airport, observation code, station elevation and weights as arguments; session 136's features, terrain, persistence_valid, version_label and load_manifest_meta imported unchanged; session 136's script SHA-256 checked equal to its table.meta.txt's) rebuilt the six development tables into a temporary folder: EGLC, LFPG, KDSM, YSDU, KRNO, KSFO each 16,636 rows and byte for byte equal to session 136's file (SHA-256 49a4c6ba..., 75dba2fa..., b7d1e957..., 353cb1a5..., 86b07b5f..., 3bfa5c18..., each equal to its table.meta.txt value); the temporary folder removed | files changed: scripts/session137_aifs_look.py (new) | PASS
+Step 3 | --build-claim (17 s): six tables data/processed/session137_aifs/aifs_claim_<ICAO>.csv.gz, 16,636 rows each, and table.meta.txt (every input's and output's SHA-256: the scripts, the pull's meta.txt, verify.txt, both position files, every chunk's manifest and the claim airports' rows files, session 91's and session 90's tables, draw.csv and the 36 observation files). Session 90's and session 91's grid points and weights agree at every claim airport. Station elevation (session90_airports.csv elevation_m) and elevation constant (one per grid label; distinct height sets per label: 1 on both labels at every airport; the two labels give the same constant): EPWA 107.0 m, -0.0201 C; KATL 315.0 m, -0.2412 C; KDAL 148.0 m, +0.1157 C; RJTT 8.0 m, +0.0481 C; ZUUU 508.0 m, +0.0021 C; SBGR 750.0 m, +0.4322 C. Empty columns: none. Counts (rows, complete case, with an observation, with persistence): v1 valid before 2025-08-01: 4,956 rows at every airport; complete case 4,956 (KATL 4,948); v1 valid from 2025-08-01: 9,132 rows; complete case EPWA 9,132, KATL 9,116, KDAL 9,100, RJTT 9,132, ZUUU 9,132, SBGR 9,132; v2 (all valid from 2025-08-01): 2,548 rows; complete case EPWA 2,548, KATL 2,540, KDAL 2,524, RJTT 2,548, ZUUU 2,548, SBGR 2,548; at every airport and part, rows with persistence equal rows with an observation, and every row has every G15 column. No value printed. SHA-256 held as constants in the script (D98.2): EPWA 6ddfdea3a281910f97c2135c3a94dc8d210b350d483f616567043281cd384ca2, KATL f558198d0cfe636694547fe05d1048611c877d06b0829e0dde304483a95abda8, KDAL 7ca7337978cf052cea25bab8c964dedb4921a150fb4562424b73b8af1051d7ed, RJTT 03d989c135c9e78e29dffd336757fbf4b771058d7836ce719e8a320d2e7bd55e, ZUUU 13fa1ca28318d3b90bfbc7fed5228d400997e9a048d1890d76dc341db4631cdd, SBGR 60d0c17d8ddd972f27bd05eeffd342adda6ae5ff958de2f0c6d093caf4e0329b; table.meta.txt 93b0ff9b1dd9b1ae3d26fd96fb859c9831f6fd3de7e82dc377b9d009067af805 (also held). Each constant checked equal to the file and to table.meta.txt | files changed: data/processed/session137_aifs/{aifs_claim_*.csv.gz, table.meta.txt} (new), scripts/session137_aifs_look.py | PASS
+Step 4 | --pipeline-check: claim tables read after their SHA-256 check, rows valid on or after 2025-08-01T00:00 skipped on their valid time before any other column is read, and the statistic refuses any such row (latest valid time read 2025-07-31T18:00Z at every airport). Raw AIFS at leads 6 to 24, complete-case rows, mean error (observation minus forecast) and MAE: EPWA n 2,486, +0.3035, 0.9703; KATL n 2,482, +0.9681, 1.3127; KDAL n 2,486, +0.1666, 1.1450; RJTT n 2,486, +0.5329, 0.9066; ZUUU n 2,486, -0.0199, 1.1777; SBGR n 2,486, +0.2139, 0.9824. No gross value (none above 8 C in size). Nothing chosen or changed | files changed: none | PASS
+Step 5 | --gate (46 s; development airports only; build-choice scores on spent data, never results): the look's code path (12 monthly refits of one model per cycle hour and lead on complete-case rows valid before the month's start; predictions on every row with all G15 columns whose cycle is in the month; the tracker per cycle hour and lead from 2025-08-01, never reset; the bar sets) on session 136's six tables (SHA-256 checked): 1. screen_scores.csv (SHA-256 3e066c7a..., held as a constant) reproduced: 9,216 of 9,216 cells equal in n, MAE and mean error at full precision (exact string equality of repr); 2. the script's tracker (which also corrects rows with no observation without queuing their error, D98.7) equals session 103's track on the scored rows of 192 of 192 cells. 3. Smoke test, descriptive only: the bar of D132.5 at each development airport PASS on both halves; smallest of the 12 margins KSFO raw AIFS half +6.800 % (+0.0657 C) (curve against raw AIFS and n equal to F180.6); persistence half margins +47.6 % (KSFO) to +78.7 % (KDSM). Daily maximum at 6-hourly steps (D132.8(a)): 364 look days per airport, all with 4 steps; common days 359 to 364; curve MAE 1.13 to 1.56 C against raw AIFS 0.96 to 1.55 C (the curve's MAE is above raw AIFS's at EGLC, KDSM and KSFO; every maximum runs low, mean errors +0.67 to +1.47 C), persistence 2.54 to 5.29 C. Full figures in the gate's printed text (below) and gate_bar.csv (1,343 bytes), gate_days.csv (269,119 bytes), gate_descriptive.csv (35,949 bytes) | files changed: data/processed/session137_aifs/{gate_bar.csv, gate_days.csv, gate_descriptive.csv} (new) | PASS
+Step 6 | --guard-check (exit 0): every case refused for its own reason before any claim table is read: (1) without --confirm-look; (2) --confirm-look 137; (3) --confirm-look 138 with a development airport (KDSM); (4) --confirm-look 138 with the six claim airports on the real files: "scripts/session137_aifs_look.py is not committed" (as expected in session 137); then on a synthetic set-up (a throwaway git repository in a temporary folder with a committed stand-in script, its frozen value, six stand-in tables with their constants, an empty processed folder): (5) a table whose SHA-256 differs from its constant; (6) uncommitted changes to the script; (7) a script SHA-256 not equal to the frozen value; (8) an existing session138_* output; and a control with nothing changed, not refused. No date is compared with the real date. Temporary folder removed; no session138_* exists. Fix during the step: the first --guard-check run stopped with a Python error (the synthetic repository's parent folder was not created: mkdir without parents); fixed, run again, PASS. Then --look without the flag: "REFUSED: --look needs --confirm-look 138", exit 2; run in-process with sha256_file and read_table wrapped, no claim table was hashed or read; no file in the repo was created or changed (find -newer). --look with the flag was not run | files changed: scripts/session137_aifs_look.py | PASS
+Step 7 | tests/test_session137_aifs_lock.py (new), 29 tests on made-up values, all pass (4.1 s): persistence's k at every lead 6 to 48 and every cycle hour (1 at 6 to 18, 2 at 24 to 42, 3 at 48; equal to session 136's persistence_valid) and no older value used; a half passes only if strictly lower, a tie fails, a half with no rows fails and is written "no rows"; PASS only if both halves pass; the margin (+25 % and a negative failing margin); the bar's common set and persistence subset; the daily maximum from four 6-hourly steps, a missing step giving no value; R rounded to 3 decimals (0.572); the pipeline check refusing a row valid at 2025-08-01T00:00; the airport guards (--gate refuses the claim and other record airports; the builder refuses the other record airports before any file is read); the six constants held; the tracker correcting a row with no observation without queuing it, and equal to session 103's when every row is scored; each refusal of --look on a synthetic set-up in a temporary folder (control passes; without the flag; a development airport; not all six; an existing session138_* output; uncommitted changes; a SHA-256 not the frozen value; a table constant differing; a table changed on disk) and main(["--look"]) reading no table. Whole suite: 513 run, 1 skipped, 1 failure: test_record.ArchiveTool.test_citations_real_files_resolve, "unresolved: F181" (D132 names F181 ahead; expected within a session, D132.1, as F179.9 and F180.8(5)); it is run again after F181 | files changed: tests/test_session137_aifs_lock.py (new) | PASS (the one failure expected until Step 9)
+Step 8 | SPEC: section 10 "Stage D: AIFS corrected on its own (locked)" appended after section 9 (a --- separator, the heading, an opening paragraph and 10.1 to 10.6; 61 lines of text after the separator), in section 9's style, restating D130.3 to D130.8, D131.4 to D131.9 and D132.1 to D132.10 by number, no result; stage D's bullet in SPEC 6 gets four status sentences (opened on AIFS, D130; screened, D131, F180; locked, D132, design in section 10; the look run once in session 138), its first line and em-dash unchanged. Diff: 69 lines added, 1 changed; 0 em-dashes in changed lines. SPEC 3.4's span (lines 256 to 287) SHA-256 a02cbe9e...9ef9, unchanged | files changed: SPEC.md | PASS
+Step 9 | the look script final (SHA-256 8d19aa89c4645f2f526581bc8b67b183a8910784c3d7759b3c1358f9b78906c8; before freezing, a scratch smoke test ran the look-only writer (cell scores, predictions, look.txt in ASCII) on KSFO into a temporary folder, removed, and checked the claim meta's SHA-256 and the 36 observation files against it: all equal). tests/test_frozen_scripts.py: one entry added with a comment citing D132.9(e), and its count assertion changed from 10 to 11 (needed for the entry; reading); --guard-check rerun with the frozen value present: PASS (the real-file case still refused: not committed). Suite before F181: 513 run, 1 skipped, 1 failure (the expected F181 citation). F181 appended to DECISIONS.md (0 em-dashes). Suite after F181: 513 run, 1 skipped, 0 failures | files changed: tests/test_frozen_scripts.py, DECISIONS.md | PASS
+End | tests 513 run, 1 skipped, 0 failures (60.3 s); Live index per D132.13 (D130 and F180 removed; D132 and F181 added: D93, D103, D105, D118, D131, D132, F181); archive_decisions.py --apply --session 137: 2 spans moved (D130, F180; 13,079 bytes), checks 1 to 4 PASS; --citations: 239 resolved, 0 unresolved, 0 in both files, 0 duplicated opening lines, 0 dated headings out of order; DECISIONS.md 53,566 bytes (under 80,000); DECISIONS-archive.md 1,707,548 bytes; SPEC 3.4's span unchanged; pull folder: 0 files newer than the session prompt; STATUS overwritten; scripts/README.md and tests/README.md one entry each | files changed: DECISIONS.md, DECISIONS-archive.md, STATUS.md, scripts/README.md, tests/README.md | PASS
+Scope check | git status --porcelain: M DECISIONS-archive.md, DECISIONS.md, SPEC.md, STATUS.md, scripts/README.md, tests/README.md, tests/test_frozen_scripts.py; ?? data/processed/session137_aifs/ (aifs_claim_*.csv.gz x 6, table.meta.txt, gate_bar.csv, gate_days.csv, gate_descriptive.csv), docs/sessions/session-137.md (the prompt, there at the start), notes/session-137-output.txt, scripts/session137_aifs_look.py, tests/test_session137_aifs_lock.py. Every one is on the scope list; no breach. tests/test_frozen_scripts.py changed by one entry plus its count assertion (10 to 11), see reading (1).
+Consistency check (only what this session changed) | (a) SPEC section 6's closing note ("Of the roadmap stages, only stage C has a section of its own (9)") now disagrees with section 10; not edited (outside the scope: SPEC edits limited to section 10 and stage D's bullet). (b) tests/test_frozen_scripts.py's method name test_ten_frozen_scripts and its docstring ("the ten frozen scripts") now disagree with its eleven entries. (c) SPEC 10, STATUS's stage D bullet, D132 and F181 agree on the airports, the window, the bar, the script name and its SHA-256, and the six table SHA-256 (STATUS cites F181.3 for them). No other disagreement found.
+
+--- --build-claim printed output ---
+SESSION 137 --build-claim (offline; counts only for rows valid on or after 2025-08-01), start 2026-12-15T19:29:39Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+EPWA (observations EPWA, time zone Europe/Warsaw): station elevation 107.0 m (session90_airports.csv elevation_m); 16636 rows; written in 3 s
+  grid label aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; elevation constant -0.0201 C
+  grid label aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; elevation constant -0.0201 C
+  empty columns by reason: none
+  v1, valid before 2025-08-01: rows 4956, complete case 4956, with an observation 4956, with persistence 4956, every G15 column 4956
+  v1, valid from 2025-08-01: rows 9132, complete case 9132, with an observation 9132, with persistence 9132, every G15 column 9132
+  v2, valid from 2025-08-01: rows 2548, complete case 2548, with an observation 2548, with persistence 2548, every G15 column 2548
+KATL (observations ATL, time zone America/New_York): station elevation 315.0 m (session90_airports.csv elevation_m); 16636 rows; written in 2 s
+  grid label aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; elevation constant -0.2412 C
+  grid label aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; elevation constant -0.2412 C
+  empty columns by reason: none
+  v1, valid before 2025-08-01: rows 4956, complete case 4948, with an observation 4948, with persistence 4948, every G15 column 4956
+  v1, valid from 2025-08-01: rows 9132, complete case 9116, with an observation 9116, with persistence 9116, every G15 column 9132
+  v2, valid from 2025-08-01: rows 2548, complete case 2540, with an observation 2540, with persistence 2540, every G15 column 2548
+KDAL (observations DAL, time zone America/Chicago): station elevation 148.0 m (session90_airports.csv elevation_m); 16636 rows; written in 2 s
+  grid label aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; elevation constant +0.1157 C
+  grid label aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; elevation constant +0.1157 C
+  empty columns by reason: none
+  v1, valid before 2025-08-01: rows 4956, complete case 4956, with an observation 4956, with persistence 4956, every G15 column 4956
+  v1, valid from 2025-08-01: rows 9132, complete case 9100, with an observation 9100, with persistence 9100, every G15 column 9132
+  v2, valid from 2025-08-01: rows 2548, complete case 2524, with an observation 2524, with persistence 2524, every G15 column 2548
+RJTT (observations RJTT, time zone Asia/Tokyo): station elevation 8.0 m (session90_airports.csv elevation_m); 16636 rows; written in 3 s
+  grid label aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; elevation constant +0.0481 C
+  grid label aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; elevation constant +0.0481 C
+  empty columns by reason: none
+  v1, valid before 2025-08-01: rows 4956, complete case 4956, with an observation 4956, with persistence 4956, every G15 column 4956
+  v1, valid from 2025-08-01: rows 9132, complete case 9132, with an observation 9132, with persistence 9132, every G15 column 9132
+  v2, valid from 2025-08-01: rows 2548, complete case 2548, with an observation 2548, with persistence 2548, every G15 column 2548
+ZUUU (observations ZUUU, time zone Asia/Chongqing): station elevation 508.0 m (session90_airports.csv elevation_m); 16636 rows; written in 2 s
+  grid label aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; elevation constant +0.0021 C
+  grid label aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; elevation constant +0.0021 C
+  empty columns by reason: none
+  v1, valid before 2025-08-01: rows 4956, complete case 4956, with an observation 4956, with persistence 4956, every G15 column 4956
+  v1, valid from 2025-08-01: rows 9132, complete case 9132, with an observation 9132, with persistence 9132, every G15 column 9132
+  v2, valid from 2025-08-01: rows 2548, complete case 2548, with an observation 2548, with persistence 2548, every G15 column 2548
+SBGR (observations SBGR, time zone America/Sao_Paulo): station elevation 750.0 m (session90_airports.csv elevation_m); 16636 rows; written in 3 s
+  grid label aifs_344b2a77: 2080 step-0 z messages, distinct height sets 1; elevation constant +0.4322 C
+  grid label aifs_d0b88101: 4 step-0 z messages, distinct height sets 1; elevation constant +0.4322 C
+  empty columns by reason: none
+  v1, valid before 2025-08-01: rows 4956, complete case 4956, with an observation 4956, with persistence 4956, every G15 column 4956
+  v1, valid from 2025-08-01: rows 9132, complete case 9132, with an observation 9132, with persistence 9132, every G15 column 9132
+  v2, valid from 2025-08-01: rows 2548, complete case 2548, with an observation 2548, with persistence 2548, every G15 column 2548
+SHA-256 of the six claim tables (to be held as constants, D98.2):
+  EPWA 6ddfdea3a281910f97c2135c3a94dc8d210b350d483f616567043281cd384ca2
+  KATL f558198d0cfe636694547fe05d1048611c877d06b0829e0dde304483a95abda8
+  KDAL 7ca7337978cf052cea25bab8c964dedb4921a150fb4562424b73b8af1051d7ed
+  RJTT 03d989c135c9e78e29dffd336757fbf4b771058d7836ce719e8a320d2e7bd55e
+  ZUUU 13fa1ca28318d3b90bfbc7fed5228d400997e9a048d1890d76dc341db4631cdd
+  SBGR 60d0c17d8ddd972f27bd05eeffd342adda6ae5ff958de2f0c6d093caf4e0329b
+  table.meta.txt 93b0ff9b1dd9b1ae3d26fd96fb859c9831f6fd3de7e82dc377b9d009067af805
+BUILD-CLAIM done (17 s)
+
+--- --gate printed output ---
+SESSION 137 --gate (offline), start 2026-12-15T19:30:26Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0. BUILD-CHOICE SCORES ON SPENT DATA, NEVER RESULTS (SPEC 2.5, D131.10).
+  EGLC: 11644 predicted rows, 11628 scored; 364 days (7 s)
+  LFPG: 11644 predicted rows, 11572 scored; 364 days (7 s)
+  KDSM: 11644 predicted rows, 11644 scored; 364 days (7 s)
+  YSDU: 11644 predicted rows, 11492 scored; 364 days (7 s)
+  KRNO: 11644 predicted rows, 11636 scored; 364 days (7 s)
+  KSFO: 11644 predicted rows, 11636 scored; 364 days (7 s)
+1. screen_scores.csv reproduced: 9216 of 9216 cells equal in n, MAE and mean error at full precision; session 136's file has 9216 cells: PASS
+2. this script's tracker equals session 103's track on the scored rows of 192 cells (it also corrects rows with no observation without queuing them): PASS
+3. Smoke test on spent data, descriptive only (development airports, 2025-08 to 2026-07): the bar of D132.5
+  EGLC: PASS; raw_aifs: n 11628, curve 0.7581 against 1.1033, margin +31.285 % (+0.3452 C), pass; persistence: n 11612, curve 0.7582 against 2.3746, margin +68.070 % (+1.6164 C), pass
+  LFPG: PASS; raw_aifs: n 11572, curve 0.7922 against 1.0877, margin +27.167 % (+0.2955 C), pass; persistence: n 11500, curve 0.7934 against 2.7274, margin +70.911 % (+1.9340 C), pass
+  KDSM: PASS; raw_aifs: n 11644, curve 0.9895 against 1.0878, margin +9.036 % (+0.0983 C), pass; persistence: n 11644, curve 0.9895 against 4.6490, margin +78.715 % (+3.6594 C), pass
+  YSDU: PASS; raw_aifs: n 11492, curve 1.0368 against 1.1558, margin +10.303 % (+0.1191 C), pass; persistence: n 11343, curve 1.0362 against 3.2573, margin +68.188 % (+2.2211 C), pass
+  KRNO: PASS; raw_aifs: n 11636, curve 1.0989 against 1.7257, margin +36.321 % (+0.6268 C), pass; persistence: n 11628, curve 1.0993 against 2.9319, margin +62.505 % (+1.8325 C), pass
+  KSFO: PASS; raw_aifs: n 11636, curve 0.9002 against 0.9659, margin +6.800 % (+0.0657 C), pass; persistence: n 11628, curve 0.9006 against 1.7198, margin +47.637 % (+0.8193 C), pass
+  smallest of the 12 margins: KSFO, raw_aifs half, +6.800 % (+0.0657 C)
+  the AIFS curve passes at 6 of 6 airports
+Descriptive (D132.8; no bar, no verdict). Per airport: hourly MAE (mean error, observation minus forecast) for raw AIFS, the baseline without b and the curve; the daily maximum at 6-hourly steps.
+  EGLC: hourly raw 1.1033 (+0.5214, n 11628); baseline 0.7548 (+0.0110, n 11628); curve 0.7581 (+0.0008, n 11628)
+    leads 6-24 curve 0.7267 (-0.0055, n 5822), raw 1.0647 (+0.4881, n 5822); leads 30-48 curve 0.7897 (+0.0071, n 5806), raw 1.1420 (+0.5548, n 5806)
+    daily maximum (6-hourly steps), common days: curve 1.1329 (+0.9087, n 364); raw AIFS 0.9569 (+0.6667, n 364); persistence subset: persistence 2.5495 (+0.0275, n 364), curve 1.1329 (+0.9087, n 364)
+    training rows per model: first refit 154 to 156, last 487 to 490; rows: {'predicted, not scored: no observation': 16, 'rows in the look': 11644, 'scored (complete case)': 11628, 'scored, no persistence': 16}
+    days: {'common days': 364, 'days with 4 steps': 364, 'dropped: cycle outside the look': 1, 'persistence subset days': 364}
+  LFPG: hourly raw 1.0877 (+0.7373, n 11572); baseline 0.7927 (+0.0371, n 11572); curve 0.7922 (+0.0193, n 11572)
+    leads 6-24 curve 0.7529 (+0.0153, n 5794), raw 1.0593 (+0.7452, n 5794); leads 30-48 curve 0.8316 (+0.0234, n 5778), raw 1.1161 (+0.7293, n 5778)
+    daily maximum (6-hourly steps), common days: curve 1.3712 (+1.2959, n 363); raw AIFS 1.5020 (+1.4685, n 363); persistence subset: persistence 2.9199 (+0.0470, n 362), curve 1.3724 (+1.2969, n 362)
+    training rows per model: first refit 152 to 156, last 481 to 490; rows: {'predicted, not scored: no observation': 72, 'rows in the look': 11644, 'scored (complete case)': 11572, 'scored, no persistence': 72}
+    days: {'common days': 363, 'days with 4 steps': 364, 'days with no persistence maximum': 1, 'days with no usable observed maximum': 1, 'dropped: cycle outside the look': 1, 'persistence subset days': 362}
+  KDSM: hourly raw 1.0878 (+0.2969, n 11644); baseline 0.9912 (+0.0810, n 11644); curve 0.9895 (+0.0097, n 11644)
+    leads 6-24 curve 0.9183 (-0.0006, n 5830), raw 1.0222 (+0.2784, n 5830); leads 30-48 curve 1.0610 (+0.0200, n 5814), raw 1.1537 (+0.3155, n 5814)
+    daily maximum (6-hourly steps), common days: curve 1.5638 (+1.3225, n 364); raw AIFS 1.4478 (+1.2081, n 364); persistence subset: persistence 5.2885 (+0.0198, n 364), curve 1.5638 (+1.3225, n 364)
+    training rows per model: first refit 154 to 156, last 488 to 490; rows: {'rows in the look': 11644, 'scored (complete case)': 11644}
+    days: {'common days': 364, 'days with 4 steps': 364, 'dropped: last hour after 2026-07-31T23:00': 1, 'persistence subset days': 364}
+  YSDU: hourly raw 1.1558 (+0.3464, n 11492); baseline 1.0481 (+0.0161, n 11492); curve 1.0368 (+0.0145, n 11492)
+    leads 6-24 curve 1.0008 (+0.0157, n 5754), raw 1.1279 (+0.3670, n 5754); leads 30-48 curve 1.0728 (+0.0133, n 5738), raw 1.1839 (+0.3258, n 5738)
+    daily maximum (6-hourly steps), common days: curve 1.2367 (+0.9902, n 359); raw AIFS 1.5520 (+1.4386, n 359); persistence subset: persistence 3.4944 (+0.0028, n 354), curve 1.2440 (+0.9969, n 354)
+    training rows per model: first refit 153 to 156, last 479 to 488; rows: {'predicted, not scored: no observation': 152, 'rows in the look': 11644, 'scored (complete case)': 11492, 'scored, no persistence': 149}
+    days: {'common days': 359, 'days with 4 steps': 364, 'days with no persistence maximum': 5, 'days with no usable observed maximum': 5, 'dropped: cycle outside the look': 1, 'persistence subset days': 354}
+  KRNO: hourly raw 1.7257 (-0.5519, n 11636); baseline 1.1172 (-0.0320, n 11636); curve 1.0989 (+0.0294, n 11636)
+    leads 6-24 curve 1.0531 (+0.0215, n 5826), raw 1.6730 (-0.4758, n 5826); leads 30-48 curve 1.1449 (+0.0374, n 5810), raw 1.7787 (-0.6282, n 5810)
+    daily maximum (6-hourly steps), common days: curve 1.2526 (+0.9263, n 363); raw AIFS 1.4753 (+1.2935, n 363); persistence subset: persistence 3.4905 (+0.0031, n 362), curve 1.2552 (+0.9297, n 362)
+    training rows per model: first refit 154 to 156, last 487 to 490; rows: {'predicted, not scored: no observation': 8, 'rows in the look': 11644, 'scored (complete case)': 11636, 'scored, no persistence': 8}
+    days: {'common days': 363, 'days with 4 steps': 364, 'days with no persistence maximum': 1, 'days with no usable observed maximum': 1, 'dropped: last hour after 2026-07-31T23:00': 1, 'persistence subset days': 362}
+  KSFO: hourly raw 0.9659 (-0.1812, n 11636); baseline 0.9153 (-0.0411, n 11636); curve 0.9002 (+0.0345, n 11636)
+    leads 6-24 curve 0.8642 (+0.0326, n 5826), raw 0.9322 (-0.1543, n 5826); leads 30-48 curve 0.9363 (+0.0364, n 5810), raw 0.9997 (-0.2081, n 5810)
+    daily maximum (6-hourly steps), common days: curve 1.5122 (+1.2551, n 363); raw AIFS 1.4323 (+0.8661, n 363); persistence subset: persistence 2.5352 (-0.0215, n 362), curve 1.5065 (+1.2487, n 362)
+    training rows per model: first refit 154 to 156, last 487 to 490; rows: {'predicted, not scored: no observation': 8, 'rows in the look': 11644, 'scored (complete case)': 11636, 'scored, no persistence': 8}
+    days: {'common days': 363, 'days with 4 steps': 364, 'days with no persistence maximum': 1, 'days with no usable observed maximum': 1, 'dropped: last hour after 2026-07-31T23:00': 1, 'persistence subset days': 362}
+wrote data/processed/session137_aifs/gate_bar.csv: SHA-256 34d0a3d95ef022e803722155c36fee510f18dad718d0fd7fb8e98eedace0bec6
+wrote data/processed/session137_aifs/gate_days.csv: SHA-256 9d5a57ce7cdab7960dfb9c4b0d8003bbd6427cb04680b19ae88e9d20556f8d8b
+wrote data/processed/session137_aifs/gate_descriptive.csv: SHA-256 6db90bbfc146f7a7f4f01f41b5a6179c5f9ebb15d1d6b0271472f10170ee8212
+GATE: PASS (46 s)
