@@ -1,0 +1,49 @@
+SHA-256 of the claim tables: PASS, 6 files
+EPWA: 11644 predictions rows, 0 with no observation
+  1 rows: PASS, 11644 rows compared
+  2 persistence: PASS, 11644 rows compared
+  3 curve: PASS, 11644 rows compared
+KATL: 11644 predictions rows, 24 with no observation
+  1 rows: PASS, 11644 rows compared
+  2 persistence: PASS, 11644 rows compared
+  3 curve: PASS, 11644 rows compared
+KDAL: 11644 predictions rows, 56 with no observation
+  1 rows: PASS, 11644 rows compared
+  2 persistence: PASS, 11644 rows compared
+  3 curve: PASS, 11644 rows compared
+RJTT: 11644 predictions rows, 0 with no observation
+  1 rows: PASS, 11644 rows compared
+  2 persistence: PASS, 11644 rows compared
+  3 curve: PASS, 11644 rows compared
+ZUUU: 11644 predictions rows, 0 with no observation
+  1 rows: PASS, 11644 rows compared
+  2 persistence: PASS, 11644 rows compared
+  3 curve: PASS, 11644 rows compared
+SBGR: 11644 predictions rows, 0 with no observation
+  1 rows: PASS, 11644 rows compared
+  2 persistence: PASS, 11644 rows compared
+  3 curve: PASS, 11644 rows compared
+Own results (margin in %, difference in degrees C)
+  icao half             n curve_mae other_mae   margin    diff half verdict
+  EPWA raw_aifs     11644  0.936328  1.006388   +6.962 +0.0701 pass PASS
+  EPWA persistence  11644  0.936328  3.146943  +70.246 +2.2106 pass PASS
+  KATL raw_aifs     11620  0.914134  1.519199  +39.828 +0.6051 pass PASS
+  KATL persistence  11596  0.914399  3.425698  +73.308 +2.5113 pass PASS
+  KDAL raw_aifs     11588  0.925613  1.180261  +21.576 +0.2546 pass PASS
+  KDAL persistence  11532  0.926250  3.662342  +74.709 +2.7361 pass PASS
+  RJTT raw_aifs     11644  0.825914  0.957657  +13.757 +0.1317 pass PASS
+  RJTT persistence  11644  0.825914  2.384919  +65.369 +1.5590 pass PASS
+  ZUUU raw_aifs     11644  1.018117  1.126121   +9.591 +0.1080 pass PASS
+  ZUUU persistence  11644  1.018117  2.372037  +57.078 +1.3539 pass PASS
+  SBGR raw_aifs     11644  1.031991  1.089868   +5.310 +0.0579 pass PASS
+  SBGR persistence  11644  1.031991  2.657420  +61.166 +1.6254 pass PASS
+  smallest margin: +5.310 % (SBGR, raw_aifs)
+  passes at 6 of 6 airports
+Check 4, against look_bar.csv
+  4 bar EPWA: PASS, 2 halves compared, n 11644
+  4 bar KATL: PASS, 2 halves compared, n 11620
+  4 bar KDAL: PASS, 2 halves compared, n 11588
+  4 bar RJTT: PASS, 2 halves compared, n 11644
+  4 bar ZUUU: PASS, 2 halves compared, n 11644
+  4 bar SBGR: PASS, 2 halves compared, n 11644
+OVERALL: PASS

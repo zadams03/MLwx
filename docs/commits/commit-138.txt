@@ -1,0 +1,11 @@
+Session 138: stage D's look on AIFS, run once: the curve passes at 6 of 6 new airports (D133, F182)
+
+D133 was recorded before the look: F181 accepted with one correction (363 local days at SBGR, not 364), the rules for running, stopping and reporting the look, an independent check, the owner's workflow rules of 2026-12-26, and the plan for sessions 139 and 140.
+
+F182: the smallest of the 12 margins is +5.310 % (+0.0579 C), at SBGR against raw AIFS. The AIFS curve passes at 6 of 6 new airports for AIFS, cycles 2025-08-01 to 2026-07-31, leads 6 to 48 at 6-hourly steps. Margins against raw AIFS: EPWA 6.962 %, KATL 39.828 %, KDAL 21.576 %, RJTT 13.757 %, ZUUU 9.591 %, SBGR 5.310 %; against persistence, 57.078 % to 74.709 %. The expectation stated before the look (all six pass) was met. The look script was unchanged and run once; the look is spent and is not run again.
+
+Independent check: a fresh agent wrote scripts/session138_independent_check.py before the look, from D132's text, and proved it on the development airports' spent data. After the look it re-derived the inputs, persistence, the drift correction, the 12 margins and the 6 verdicts, and agrees. It fits no model, so it does not test the monthly fits.
+
+Descriptive, no verdict: the daily maximum read from four 6-hourly steps runs low at all six airports, and its MAE is worse than raw AIFS's at EPWA and KDAL. The drift correction leaves the hourly MAE very slightly higher at EPWA, ZUUU and SBGR. D132.10's caveats apply: one year, one look, and first refits on about 155 rows per model.
+
+Owner-approved correction after the first review: one missing newline added at the end of DECISIONS-archive.md. No text was lost or changed. Suite: 525 run, 1 skipped, 0 failures. SPEC, RESULTS and README do not hold the result yet; session 139 folds it in.

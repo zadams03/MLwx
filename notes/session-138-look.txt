@@ -1,0 +1,57 @@
+SESSION 138 --look (offline), start 2026-12-26T14:52:12Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+STAGE D'S CLAIM LOOK ON AIFS (DECISIONS D132), RUN ONCE.
+  EPWA: 11644 predicted rows, 11644 scored; 364 days (8 s)
+  KATL: 11644 predicted rows, 11620 scored; 364 days (8 s)
+  KDAL: 11644 predicted rows, 11588 scored; 364 days (8 s)
+  RJTT: 11644 predicted rows, 11644 scored; 364 days (8 s)
+  ZUUU: 11644 predicted rows, 11644 scored; 364 days (8 s)
+  SBGR: 11644 predicted rows, 11644 scored; 363 days (8 s)
+STAGE D LOOK ON AIFS (D132.5, D132.6): the hourly curve at leads 6 to 48 against raw AIFS and persistence, per airport, cycles 2025-08-01T00 to 2026-07-31T18.
+  EPWA: PASS; raw_aifs: n 11644, curve 0.9363 against 1.0064, margin +6.962 % (+0.0701 C), pass; persistence: n 11644, curve 0.9363 against 3.1469, margin +70.246 % (+2.2106 C), pass
+  KATL: PASS; raw_aifs: n 11620, curve 0.9141 against 1.5192, margin +39.828 % (+0.6051 C), pass; persistence: n 11596, curve 0.9144 against 3.4257, margin +73.308 % (+2.5113 C), pass
+  KDAL: PASS; raw_aifs: n 11588, curve 0.9256 against 1.1803, margin +21.576 % (+0.2546 C), pass; persistence: n 11532, curve 0.9263 against 3.6623, margin +74.709 % (+2.7361 C), pass
+  RJTT: PASS; raw_aifs: n 11644, curve 0.8259 against 0.9577, margin +13.757 % (+0.1317 C), pass; persistence: n 11644, curve 0.8259 against 2.3849, margin +65.369 % (+1.5590 C), pass
+  ZUUU: PASS; raw_aifs: n 11644, curve 1.0181 against 1.1261, margin +9.591 % (+0.1080 C), pass; persistence: n 11644, curve 1.0181 against 2.3720, margin +57.078 % (+1.3539 C), pass
+  SBGR: PASS; raw_aifs: n 11644, curve 1.0320 against 1.0899, margin +5.310 % (+0.0579 C), pass; persistence: n 11644, curve 1.0320 against 2.6574, margin +61.166 % (+1.6254 C), pass
+  smallest of the 12 margins: SBGR, raw_aifs half, +5.310 % (+0.0579 C)
+  the AIFS curve passes at 6 of 6 airports
+CLAIM (D132.6): the AIFS curve passes at 6 of 6 new airports for AIFS, 2025-08-01 to 2026-07-31
+EXPECTATION (D132.7, all six pass): met
+Descriptive (D132.8; no bar, no verdict). Per airport: hourly MAE (mean error, observation minus forecast) for raw AIFS, the baseline without b and the curve; the daily maximum at 6-hourly steps.
+  EPWA: hourly raw 1.0064 (+0.4181, n 11644); baseline 0.9339 (+0.0025, n 11644); curve 0.9363 (-0.0042, n 11644)
+    leads 6-24 curve 0.8823 (-0.0071, n 5830), raw 0.9718 (+0.4432, n 5830); leads 30-48 curve 0.9905 (-0.0013, n 5814), raw 1.0411 (+0.3929, n 5814)
+    daily maximum (6-hourly steps), common days: curve 0.9636 (+0.7126, n 363); raw AIFS 0.9123 (+0.7266, n 363); persistence subset: persistence 3.4972 (+0.0442, n 362), curve 0.9592 (+0.7076, n 362)
+    training rows per model: first refit 154 to 156, last 488 to 490; rows: {'rows in the look': 11644, 'scored (complete case)': 11644}
+    days: {'common days': 363, 'days with 4 steps': 364, 'days with no persistence maximum': 1, 'days with no usable observed maximum': 1, 'dropped: cycle outside the look': 1, 'persistence subset days': 362}
+  KATL: hourly raw 1.5192 (+1.2585, n 11620); baseline 0.9296 (+0.0935, n 11620); curve 0.9141 (+0.0168, n 11620)
+    leads 6-24 curve 0.8664 (+0.0206, n 5818), raw 1.5221 (+1.3034, n 5818); leads 30-48 curve 0.9620 (+0.0130, n 5802), raw 1.5163 (+1.2134, n 5802)
+    daily maximum (6-hourly steps), common days: curve 1.5484 (+1.4058, n 363); raw AIFS 2.0653 (+2.0112, n 363); persistence subset: persistence 3.5296 (+0.0062, n 362), curve 1.5484 (+1.4055, n 362)
+    training rows per model: first refit 153 to 156, last 487 to 489; rows: {'predicted, not scored: no observation': 24, 'rows in the look': 11644, 'scored (complete case)': 11620, 'scored, no persistence': 24}
+    days: {'common days': 363, 'days with 4 steps': 364, 'days with no persistence maximum': 1, 'days with no usable observed maximum': 1, 'dropped: last hour after 2026-07-31T23:00': 1, 'persistence subset days': 362}
+  KDAL: hourly raw 1.1803 (+0.5464, n 11588); baseline 0.9583 (+0.2191, n 11588); curve 0.9256 (+0.0800, n 11588)
+    leads 6-24 curve 0.8780 (+0.0764, n 5802), raw 1.1666 (+0.5850, n 5802); leads 30-48 curve 0.9733 (+0.0835, n 5786), raw 1.1940 (+0.5076, n 5786)
+    daily maximum (6-hourly steps), common days: curve 1.6745 (+1.5115, n 363); raw AIFS 1.5332 (+1.4069, n 363); persistence subset: persistence 3.8593 (+0.0138, n 362), curve 1.6746 (+1.5111, n 362)
+    training rows per model: first refit 154 to 156, last 486 to 489; rows: {'predicted, not scored: no observation': 56, 'rows in the look': 11644, 'scored (complete case)': 11588, 'scored, no persistence': 56}
+    days: {'common days': 363, 'days with 4 steps': 364, 'days with no persistence maximum': 1, 'days with no usable observed maximum': 1, 'dropped: last hour after 2026-07-31T23:00': 1, 'persistence subset days': 362}
+  RJTT: hourly raw 0.9577 (+0.4632, n 11644); baseline 0.8265 (-0.0321, n 11644); curve 0.8259 (-0.0088, n 11644)
+    leads 6-24 curve 0.7881 (-0.0157, n 5830), raw 0.9372 (+0.4792, n 5830); leads 30-48 curve 0.8638 (-0.0020, n 5814), raw 0.9782 (+0.4472, n 5814)
+    daily maximum (6-hourly steps), common days: curve 1.0594 (+0.7403, n 364); raw AIFS 1.1399 (+0.7363, n 364); persistence subset: persistence 2.8159 (+0.0247, n 364), curve 1.0594 (+0.7403, n 364)
+    training rows per model: first refit 154 to 156, last 488 to 490; rows: {'rows in the look': 11644, 'scored (complete case)': 11644}
+    days: {'common days': 364, 'days with 4 steps': 364, 'dropped: cycle outside the look': 1, 'persistence subset days': 364}
+  ZUUU: hourly raw 1.1261 (+0.4064, n 11644); baseline 1.0174 (+0.0585, n 11644); curve 1.0181 (-0.0088, n 11644)
+    leads 6-24 curve 0.9726 (-0.0063, n 5830), raw 1.1025 (+0.4299, n 5830); leads 30-48 curve 1.0637 (-0.0113, n 5814), raw 1.1498 (+0.3829, n 5814)
+    daily maximum (6-hourly steps), common days: curve 1.3735 (+1.0413, n 364); raw AIFS 1.5428 (+1.2023, n 364); persistence subset: persistence 3.2995 (-0.0577, n 364), curve 1.3735 (+1.0413, n 364)
+    training rows per model: first refit 154 to 156, last 488 to 490; rows: {'rows in the look': 11644, 'scored (complete case)': 11644}
+    days: {'common days': 364, 'days with 4 steps': 364, 'dropped: cycle outside the look': 1, 'persistence subset days': 364}
+  SBGR: hourly raw 1.0899 (+0.2275, n 11644); baseline 1.0315 (-0.0453, n 11644); curve 1.0320 (-0.0035, n 11644)
+    leads 6-24 curve 1.0021 (-0.0008, n 5830), raw 1.0682 (+0.2490, n 5830); leads 30-48 curve 1.0620 (-0.0062, n 5814), raw 1.1116 (+0.2060, n 5814)
+    daily maximum (6-hourly steps), common days: curve 1.3652 (+0.9368, n 363); raw AIFS 1.6973 (+1.4511, n 363); persistence subset: persistence 3.8292 (+0.0275, n 363), curve 1.3652 (+0.9368, n 363)
+    training rows per model: first refit 154 to 156, last 488 to 490; rows: {'rows in the look': 11644, 'scored (complete case)': 11644}
+    days: {'common days': 363, 'days with 4 steps': 363, 'dropped: cycle outside the look': 1, 'dropped: last hour after 2026-07-31T23:00': 1, 'persistence subset days': 363}
+wrote data/processed/session138_aifs/look_bar.csv: SHA-256 481a9f9da843623befee39685b87a9bf4b2ce788798d81b850420e06c5f6b322
+wrote data/processed/session138_aifs/look_days.csv: SHA-256 e03e9ca3e62cc44180f47fcff32f7c504745475ee8ed51323b57747dee86d0cc
+wrote data/processed/session138_aifs/look_descriptive.csv: SHA-256 3a9fceee236b2fcf9af77065ba5437499d51fa315a50ff9eb557c9f649b7bde7
+wrote data/processed/session138_aifs/look_scores.csv: SHA-256 ac20ae58ef15ae775b57dd8d64b07b498fbc0bf231ae1d9bbc958711b713f7f8
+wrote data/processed/session138_aifs/look_predictions.csv.gz: SHA-256 642517e46983dce2b9710bb616b455866aebec8d62cdf3dbb7ecc861f3dd608f
+wrote data/processed/session138_aifs/look.txt: SHA-256 8183ec1b8c5aa1f17b64e0ec2d7ea917edf699b205eb1d3e7d4c3d60bd633124
+end 2026-12-26T14:53:06Z; run time 54 s

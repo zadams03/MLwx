@@ -1,0 +1,68 @@
+SESSION 138 OUTPUT: the look on AIFS at the six claim airports, run once (2026-12-26)
+
+SUMMARY
+RESULT: smallest of the 12 margins +5.310 % (+0.0579 C), SBGR against raw AIFS. The AIFS curve passes at 6 of 6 new
+airports for AIFS, 2025-08-01 to 2026-07-31. D132.7's expectation (all six pass): met.
+ONE CHECK FAILED AT THE END (record upkeep, not the look) and was cured by an owner-approved correction: see item 1.
+Margins in % against raw AIFS / persistence: EPWA 6.962 / 70.246; KATL 39.828 / 73.308; KDAL 21.576 / 74.709;
+  RJTT 13.757 / 65.369; ZUUU 9.591 / 57.078; SBGR 5.310 / 61.166. Counts as expected (11,644 rows; 364 days, SBGR 363).
+Checks:
+  Step 0 preflight: PASS (513 tests, 1 skipped, 0 failures; all SHA-256 and versions as given)
+  Step 1 D133 byte-equal, 0 em-dashes: PASS
+  Step 2 checker --rehearse at 6 of 6, --claim refuses, its 12 tests: PASS
+  Step 3 the look, once: exit 0, 54 s, six files, expected counts: PASS
+  Step 4 independent check --claim: PASS on its first run (inputs, persistence, curve, 12 margins, 6 verdicts)
+  Step 5 F182: 125 figures and hashes checked against their files, 0 wrong: PASS
+  Archive step: checks 1 to 4 PASS; moved F181 only. Citations: 241 cited, 0 unresolved, 0 duplicates, 0 out of order
+  Tests at the end: 525 run, 1 skipped, 0 failures, after the correction (1 failure before it): PASS
+  Scope list: PASS (no file outside it changed; the session prompt was untracked at the start)
+  Size: DECISIONS.md 58,306 bytes (limit 80,000): PASS
+Readings for the owner:
+  (1) Descriptive: the curve's daily maximum (6-hourly steps) is worse than raw AIFS's at EPWA and KDAL (F182.4).
+  (2) Descriptive: the curve's hourly MAE is slightly above the baseline's without the drift correction at EPWA (0.9363,
+      0.9339), ZUUU (1.0181, 1.0174) and SBGR (1.0320, 1.0315). Both are below raw AIFS there. No cause claimed.
+Open items:
+  1. CLOSED: the archive's missing last newline, added by an owner-approved correction (detail, "Correction").
+  2. STATUS.md is above D133.7(f)'s cap of about 10 KB; its trim is session 139's (D133.8).
+
+CHECKPOINTS
+Step 0. Preflight: PASS. HEAD d7025b1; only docs/sessions/session-138.md untracked; 513 tests, 1 skipped, 0 failures (67.6 s); no D133 or F182 line; no session138 file; look script, six claim tables and table.meta.txt equal F181's SHA-256; 36 of 36 raw iem_asos files equal table.meta.txt's; Python 3.12.2, numpy 2.5.2, lightgbm 4.7.0. Files changed: none.
+Step 1. D133 appended to DECISIONS.md with sed: byte-equal by diff and cmp, 0 em-dashes. PASS. Files changed: DECISIONS.md, notes/session-138-output.txt.
+Step 2. Independent checker written by a fresh agent (given Step 2's text, D132.3(d) to (f), D132.5, D132.6, F181.3's hashes for the constants, and this session's ground rules): --rehearse PASS at 6 of 6 development airports, exit 0, on its first run (rerun by the main session: same); --claim refuses, exit 2, nothing created; 12 tests OK. The agent reports it opened no look script, session 136 script, their tests or claim table. Checker SHA-256 d0b4d5c782c1f4cacf2ebd82f71fc551a25d77c6c7618a73971ba52fae9f8d32. Agent ended. PASS. Files changed: scripts/session138_independent_check.py, tests/test_session138_check.py, notes/session-138-output.txt.
+Step 3. The look run once, --look --confirm-look 138, script unchanged: exit 0, 54 s, six files, 11,644 predicted rows per airport, 364 days (363 at SBGR), all as expected. PASS at 6 of 6; smallest margin SBGR against raw AIFS, +5.310 % (+0.0579 C). look.txt printed. PASS. Files changed: data/processed/session138_aifs/ (six files, by the look), notes/session-138-look.txt, notes/session-138-output.txt.
+Step 4. Independent check: checker SHA-256 equal to Step 2's (d0b4d5c7...8d32); --claim exit 0, OVERALL PASS on its first run, no fix: rows, persistence and curve equal on 11,644 rows at each airport; n, MAEs, margins, passes and verdicts equal look_bar.csv at 6 of 6. PASS. Files changed: notes/session-138-check.txt, notes/session-138-output.txt.
+Step 5. F182 appended (32 lines, written by a script from look_bar.csv and look_descriptive.csv); every figure checked against its file by a second script, 0 wrong. PASS. Files changed: DECISIONS.md, scripts/README.md, tests/README.md, STATUS.md, notes/session-138-output.txt.
+End steps. STATUS overwritten; Live index: F181 out, D133 and F182 in; archive step applied, checks PASS; citations PASS; scope PASS; tests 525 run, 1 skipped, 1 failure (test_apply_rebuilds_original), reported and not fixed. Files changed: STATUS.md, DECISIONS.md, DECISIONS-archive.md (by the script), notes/session-138-output.txt.
+
+DETAIL
+A. The failing test (open item 1)
+  Cause: Step 1 copied the D133 block exactly, straight after F181's last line. The block opens with '---' and no blank
+  line, so F181's span ended without one. When the archive step moved F181, DECISIONS-archive.md was left with no
+  newline at its end. The step's own four checks passed, and no text is lost or changed. But the next apply would stop
+  at its check 2 (line counts) and write nothing; the test simulates exactly that.
+  Shown on temporary copies: as is, a later --apply exits 1; with one newline added at the end of
+  DECISIONS-archive.md, it exits 0.
+  Not done: the archive may be edited only by the archive script in this session, and a failed check is reported, not
+  worked around (CLAUDE.md, D133.7(d)).
+  To avoid it later: the marker block in a session prompt should begin with an empty line.
+B. Consistency check of what this session changed
+  No disagreement found with the rest of the record, apart from what D133 leaves for session 139: SPEC 6 and 10,
+  RESULTS and README do not hold the result, and CLAUDE.md and docs/PROJECT-INSTRUCTIONS.md do not hold D133.7.
+C. First test run of Step 5, before F182 was appended: 525 run, 1 failure, the expected citation failure on D133's
+  forward citation of F182. It passes now.
+D. The script that checked F182's figures stopped once on a fault in its own pattern (a full stop read as part of a
+  number). The Step 5 checkpoint line was already written; the script was corrected, then gave 125 checked, 0 wrong.
+  F182's text was not changed. These two helper scripts were temporary and are not in the repository.
+E. Step 2's agent was also given F181.3's six SHA-256 values and this session's limits (do not open the claim tables,
+  do not create a session138 folder), beyond the texts Step 2 names. Its choices where the text was open: b = 0.98 b +
+  0.02 x error; raw AIFS is the column temp; the look's cycles run up to, not including, 2026-08-01T00Z.
+F. Full output: notes/session-138-look.txt (the look), notes/session-138-check.txt (the check). SHA-256 in F182.7.
+Correction (owner-approved, after the session's first report)
+  What: exactly one newline byte was added at the end of DECISIONS-archive.md: 1,713,667 to 1,713,668 bytes, every
+  earlier byte equal. SHA-256 now afaecf59ded8f1f8820a383afb4d9369676a6923190a6f1477e5731e65d6f4ad.
+  Why: the archive step had left the file without its last newline (A above), so test_apply_rebuilds_original failed
+  and the archive tool would have stopped in the next session.
+  Tests after it: 525 run, 1 skipped, 0 failures. The checkpoints and A above are left as written at the time.
+  Also changed: the matching open question in STATUS.md, and this file. The look script was not run in any mode.
+  From session 139 the D block in a session prompt begins with an empty line.
+

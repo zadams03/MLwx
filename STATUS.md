@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session. It is not an
 accumulating log. History of every earlier STATUS.md is in git._
 
-_Last updated: 15 December 2026, after session 137._
+_Last updated: 26 December 2026, after session 138._
 
 ---
 
@@ -195,49 +195,46 @@ daily maximum; version 1 is live and public (D103.9).
   `data/processed/session137_aifs/` (about 4.5 MB: six claim tables
   4.0 MB, their meta 0.2 MB, gate files 0.3 MB), SPEC section 10 (about
   5 KB), about 13 KB to the archive and about 2 KB to DECISIONS.md.
-- **Stage D: locked on ECMWF AIFS (D132, F181).** AIFS is corrected on
-  its own fields; GFS is not an input. The frozen method (D132.3, SPEC
-  section 10): one model per airport, cycle hour and lead (6 to 48 every
-  6 hours), refit at the start of each month 2025-08 to 2026-07 on all
-  earlier complete-case rows, plus the drift correction (w 0.02, never
-  reset). **The claim (D132.4 to D132.7):** one look at the six claim
-  airports (EPWA, KATL, KDAL, RJTT, ZUUU, SBGR), cycles 2025-08-01 00z to
-  2026-07-31 18z; per airport the curve's MAE at leads 6 to 48 must be
-  strictly lower than raw AIFS and than persistence (on its subset); PASS
-  needs both; the claim is "passes at N of 6 new airports for AIFS".
-  Expected: all six pass. The daily maximum at 6-hourly steps is
-  descriptive only. **Built and checked in session 137:** the builder
-  reproduces session 136's six tables byte for byte; the six claim tables
-  are in `data/processed/session137_aifs/`, their SHA-256 held as
-  constants in the look script (F181.3); the pipeline check before
-  2025-08-01 found no gross value; the look's code path reproduces
-  session 136's screen scores in 9,216 of 9,216 cells; every refusal was
-  shown. **The look script:** `scripts/session137_aifs_look.py`, SHA-256
-  `8d19aa89c4645f2f526581bc8b67b183a8910784c3d7759b3c1358f9b78906c8`, held
-  by `tests/test_frozen_scripts.py`. **The look is session 138, run once**
-  (D132.4, D132.12): `--look --confirm-look 138`, which runs only when the
-  script is committed and unchanged, the six tables equal their constants
-  and no `data/processed/session138_*` exists. No claim airport row from
-  2025-08-01 has been scored. The pull (D131.2) stays in
+- **Stage D: the look on ECMWF AIFS is done (D132, D133, F182).** The
+  smallest of the 12 margins is +5.310 % (+0.0579 C), at SBGR against raw
+  AIFS: **the AIFS curve passes at 6 of 6 new airports for AIFS, 2025-08-01
+  to 2026-07-31.** All six were expected to pass (D132.7), so the
+  expectation was met. The look was run once, in session 138, with
+  `scripts/session137_aifs_look.py` unchanged (SHA-256 `8d19aa89...06c8`,
+  held by `tests/test_frozen_scripts.py`). **It is spent and is not run
+  again** (D132.4), and no method, bar, rule, script or table changes after
+  it (D133.4). An independent checker, written before the look by a fresh
+  agent (`scripts/session138_independent_check.py`), re-derived the 12
+  margins and 6 verdicts and agrees (F182.3); it does not test the monthly
+  fits. The look's files are in `data/processed/session138_aifs/`. The
+  method (D132.3, SPEC section 10): AIFS corrected on its own fields, one
+  model per airport, cycle hour and lead (6 to 48 every 6 hours), refit
+  monthly, plus the drift correction. Any use of the result carries
+  D132.10's caveats (F182.6). **SPEC, RESULTS and README do not hold the
+  result yet: session 139.** The pull (D131.2) stays in
   `../MLwx-aifs-pull`, read only.
-- **The session order (D132.12, D129.11).** Stage D's AIFS look in
-  session 138, run once, then stage E (D121.2);
-  WeatherNext stays deferred (D107.4). The range test's scoring script
-  comes in a later session, possibly with the GFS v17 session. Later, a
-  named stage H candidate (D131.11; named, not opened): ranges that widen
-  on uncertain days, with ensemble spread (GEFS, or AIFS-ENS, archived
-  from 2025-07-02) as an input, as a challenger to D129's frozen ranges,
-  opened by its own entry with its own pre-registered test (on 2026-27,
-  registered before any 2026-27 row is scored). A GFS v17 Service Change
-  Notice goes ahead of all of these. Stage B, the live test and the range
-  test are scored only when their periods end (D73.8, D105.5, D129.9).
+- **The session order (D133.8).** Session 139: the AIFS result folded into
+  SPEC, RESULTS and README; the range test's scoring script written and
+  gated (D129.9); D133.7's workflow rules put into
+  `docs/PROJECT-INSTRUCTIONS.md` and `CLAUDE.md`; this file trimmed to about
+  10 KB (D133.7(f)); then stage E's first step built, screened and locked
+  (D121.2), with the owner's rulings collected beforehand. Session 140:
+  stage E's look. A GFS v17 Service Change Notice goes ahead of these.
+  WeatherNext stays deferred (D107.4). Later, a named stage H candidate
+  (D131.11; named, not opened): ranges that widen on uncertain days, with
+  ensemble spread (GEFS, or AIFS-ENS, archived from 2025-07-02) as an input,
+  as a challenger to D129's frozen ranges, opened by its own entry with its
+  own pre-registered test (on 2026-27, registered before any 2026-27 row is
+  scored). Stage B, the live test and the range test are scored only when
+  their periods end (D73.8, D105.5, D129.9).
 - **Rulings on ANALYSIS.md's Part 3 (D121.3).** Candidate 6 (station
   guidance where it exists) is parked to stage E; any use first needs an
   owner's ruling on the same-at-every-airport rule (SPEC 2.5). Candidate 7:
   the daily maximum's target (D82.8) is not changed; an official-figure
   maximum at US airports may be added later only as a separate, labelled
   output, by its own entry.
-- Stages E and F follow; stage D and stage H are open.
+- Stages E and F follow. Stage D's look is done and its write-up is session
+  139's; stage H is open.
 - **MOSMIX saver (D81.2 to D81.5, D122, F171): live (D124.2).** Deployed by
   the owner on 2026-11-14 to the private repository `zadams03/MLwx-mosmix`
   (38 stations; every three hours at :50; one tar per issue as an asset of
@@ -252,14 +249,22 @@ daily maximum; version 1 is live and public (D103.9).
 
 ## Open questions (live)
 
-- **Readings from session 137 (F181.8).** (3) Descriptive at the
-  development airports: the AIFS curve's daily maximum from four steps
-  runs low (mean error +0.91 to +1.32 C), and its MAE is above raw AIFS's
-  at EGLC, KDSM and KSFO, as D130.5 foresaw. (4) Each airport has 364 look
-  days: a day belongs to its cycle's look, so 2025-08-01 or 2026-07-31
-  drops by airport. (7) Session 138's `--look` runs only after session 137 is
-  committed, and writes `data/processed/session138_aifs/` (about 3 MB).
-  Session 136's readings were accepted with F180 (D132.1).
+- **The archive's last newline (session 138).** The missing newline at the
+  end of `DECISIONS-archive.md` was added by an owner-approved correction.
+  From session 139 the D block in a session prompt begins with an empty line.
+- **Readings from session 138 (F182.8).** (1) The look's counts were as
+  expected (11,644 predicted rows per airport; 364 days, 363 at SBGR). (2)
+  The look is spent. (3) D132.3(d) cites the rule for updating the drift
+  correction and does not write it out; the independent checker's reading
+  of it agrees with the look. (4) The citation test failed from Step 1
+  until F182 was written, as in earlier sessions.
+- **The AIFS curve's daily maximum from four steps ("6-hourly steps"),
+  descriptive, no verdict (F181.8(3), F182.4).** It runs low. At the
+  development airports: mean error +0.91 to +1.32 C, and its MAE is above
+  raw AIFS's at EGLC, KDSM and KSFO, as D130.5 foresaw. At the claim
+  airports: mean error +0.71 to +1.51 C, and its MAE is above raw AIFS's at
+  EPWA (0.9636 against 0.9123) and KDAL (1.6745 against 1.5332), below it at
+  the other four.
 - **Readings from session 134 (F178.8, F178.9).** (1) The page says
   "8-in-10 range", not "80 % range" (owner's ruling in the session). (2)
   The live README had no section on the page; a short one was added. (3)
@@ -323,11 +328,11 @@ daily maximum; version 1 is live and public (D103.9).
 - **The planning chat's repo access (D118.11).** Through the linked
   computer; writes only into `docs/sessions/` and `docs/commits/`.
 - **Tests (D116.2).** `.venv/bin/python -m unittest discover -s tests`;
-  513 tests, about 60 s (one skipped when no YAML parser is installed).
+  525 tests, about 70 s (one skipped when no YAML parser is installed).
 - **Laptop sleep (D86.5)**: unchanged.
 
 ---
 
 ## Next
 
-**Next planning session:** Review session 137 and commit. Then plan session 138, the look on AIFS at the six claim airports, run once (D132.4, D132.12).
+**Next planning session:** Review session 138 and commit. Then plan session 139 (D133.8), collecting the owner's rulings for stage E's first step in one round.

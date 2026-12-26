@@ -156,6 +156,7 @@ re-run must happen in a clean clone (D62.3, D62.6).
   by hand (`session135_aifs_pull.py`) (D130).
 - **Session 136:** the owner's AIFS pull checked, the AIFS table built at the six development airports, and AIFS's correction screened there (`session136_aifs_screen.py`) (D131).
 - **Session 137:** stage D locked on AIFS: the six claim airports' AIFS tables built, and the look script written, gated at the development airports and frozen; its look runs once, later (`session137_aifs_look.py`) (D132).
+- **Session 138:** stage D's look on AIFS, run once with session 137's script, and an independent check of it: the inputs, persistence, the drift correction, the margins and the verdicts worked out again by code written without sight of the look script (`session138_independent_check.py`) (D133).
 - `../src/mlwx/`: the live tool's package (D103.3). It also holds the
   airport onboarding and refit of sessions 110 and 111.
 - `archive_decisions.py`: standing tool. Moves every DECISIONS entry outside the Live index to the archive and checks citations (D93.8). Run at the end of every session.
