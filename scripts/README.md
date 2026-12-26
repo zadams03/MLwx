@@ -53,6 +53,10 @@ recorded fingerprint). Renaming or editing a script would break that chain.
 | `session86_forward_build.py` | the 2026-27 forward test's data build (F128) | D91.2 |
 | `session87_forward_competitors.py` | the 2026-27 NBM and MOS fetch (F129) | D80.1, D91.2 |
 | `session87_forward_score.py` | the 2026-27 scoring script (F129) | D80.1, D91.2 |
+| `session129_live_score.py` | the live test's scoring script (F172); not yet run on live forecasts | D123.2, D125.4 |
+| `session129_stageb_gate.py` | the wrapper that runs session 86's gate again (F172.7) | D123.5, D125.4 |
+| `session137_aifs_look.py` | stage D's look on AIFS, run once in session 138 (F182) | D132.9 |
+| `session139_range_score.py` | the 8-in-10 range test's scoring script (F183); not yet run on live forecasts | D129.9, D134.7 |
 
 Some frozen scripts write to fixed, already-committed output files, so any
 re-run must happen in a clean clone (D62.3, D62.6).
@@ -157,6 +161,7 @@ re-run must happen in a clean clone (D62.3, D62.6).
 - **Session 136:** the owner's AIFS pull checked, the AIFS table built at the six development airports, and AIFS's correction screened there (`session136_aifs_screen.py`) (D131).
 - **Session 137:** stage D locked on AIFS: the six claim airports' AIFS tables built, and the look script written, gated at the development airports and frozen; its look runs once, later (`session137_aifs_look.py`) (D132).
 - **Session 138:** stage D's look on AIFS, run once with session 137's script, and an independent check of it: the inputs, persistence, the drift correction, the margins and the verdicts worked out again by code written without sight of the look script (`session138_independent_check.py`) (D133).
+- **Session 139:** the range test's scoring script, written, gated on spent data and frozen; its looks run later (`session139_range_score.py`); stage E's six claim airports drawn by a rule fixed beforehand (`session139_stage_e_draw.py`); and a second AIFS pull, for the 31 other live airports, built and tested on two days, with the full pull run by hand (`session139_aifs_pull.py`) (D134).
 - `../src/mlwx/`: the live tool's package (D103.3). It also holds the
   airport onboarding and refit of sessions 110 and 111.
 - `archive_decisions.py`: standing tool. Moves every DECISIONS entry outside the Live index to the archive and checks citations (D93.8). Run at the end of every session.

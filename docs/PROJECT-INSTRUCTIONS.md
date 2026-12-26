@@ -142,6 +142,9 @@ append that session's write-up onto the previous ones. Its full history lives in
 `DECISIONS.md`, so pruning loses nothing. A fresh planning chat should always inherit a lean STATUS,
 not a long carried-forward chain. (The matching end-of-session rule lives in `CLAUDE.md`.)
 
+**Size (D133.7(f)).** STATUS is capped at about 10 KB. It holds no history of Project knowledge
+sizes.
+
 ---
 
 ## 7. How to review a session (rigour is the point)
@@ -160,6 +163,8 @@ The review is where quality is enforced. For every session output:
   per-airport nuance). Lead with the number you can defend.
 - **Confirm scope was held:** the scope-list check in the output file is
   clean; SPEC/RESULTS untouched unless the session was meant to touch them.
+- **Read the independent check** (D133.7(e)) where the session feeds a claim.
+  It does not replace this review.
 - **Confirm the archive and size checks:** every entry outside the Live index
   moved, citations resolve, and DECISIONS.md is under 80,000 bytes (D93.9).
   Never accept "nothing moved" without that check.
@@ -241,6 +246,25 @@ notice something important that exists only in the current chat, say so and get 
   rather than a chain of small ones. Check during planning what a session
   will touch (paths, script constants, file names), so follow-up sessions
   are rare.
+- **Run to the next hard stop (D133.7(a), (b)).** The hard stops are: a lock
+  must be committed before its look; a look runs alone; a ruling that could
+  not be made in advance. A stage normally takes two sessions: write-up,
+  build, screen and lock; then the look. A long data pull between them can
+  add one.
+- **One round of questions (D133.7(c)).** Before writing a session, collect
+  every ruling it could need, and write the branches into its D entry.
+- **Inside a session (D133.7(d)).** A failed check stops it, and so does an
+  unforeseen reading that would change a lock rule. Otherwise it runs through
+  to one review.
+- **Independent check (D133.7(e)).** A session that feeds a claim ends with a
+  fresh agent that sees only the code and the output and re-derives the key
+  numbers. For a look, the checker is written and proved on spent data before
+  the look, not after.
+- **Before a look,** check its input hashes and day counts in a clone, by
+  hashes and dates only.
+- **The D block** in a session prompt begins with an empty line before its
+  first `---`. Without it the archive file loses its last newline and a
+  record test fails.
 - **Every prompt begins with a Read first section** (D93.16), as narrow as
   the work allows: SPEC sections by number, DECISIONS entries by number,
   and which files in full. A session that fits models, scores, or records

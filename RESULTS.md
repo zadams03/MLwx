@@ -73,7 +73,8 @@ one's, and an earlier pass does not excuse a later failure.
 
 ### The story in one page
 
-There are three methods at one hour a day, and then the hourly curve.
+There are three methods at one hour a day, then the hourly curve, and then the same idea on a second
+weather model.
 
 1. **The minimal method** (section 2): three inputs. It passes at four of five airports
    and fails at Reno. That failure is itself a finding.
@@ -85,10 +86,15 @@ There are three methods at one hour a day, and then the hourly curve.
 4. **The hourly curve and the daily maximum** (section 7): the same recipe widened to
    every GFS run and every hour from 3 to 48 hours ahead. It passed its pre-registered
    test at six new airports, in two held-out years.
+5. **The same idea on a second weather model, AIFS** (section 7.6): the European weather
+   centre's machine-learning model, corrected from its own fields every 6 hours, 6 to 48
+   hours ahead. It passed its pre-registered test at six more airports, in one year. The
+   smallest margin over raw AIFS was 5.3%.
 
 All of these results are real, and none erases another. Read together, they tell a story
 about what the minimal method's ceiling was, what first addressed it, what a disciplined
-search for more inputs added, and what happens when the recipe is widened.
+search for more inputs added, and what happens when the recipe is widened or moved to
+another weather model.
 
 ---
 
@@ -801,6 +807,51 @@ Chicago's raw GFS daily-maximum MAE is the lowest of the six in both looks (1.17
 - The MAE of an hourly curve or of a daily maximum is not comparable with the one-hour results in sections
   2 to 5.
 
+### 7.6 The same idea on a second weather model: AIFS
+
+**AIFS** is the European weather centre's (ECMWF's) machine-learning weather model. It is a different model from GFS, made by
+a different centre. The question was whether the same idea, learning a model's repeated errors at an airport and removing them,
+also works on it.
+
+**What was corrected.** AIFS's own temperature forecast, from its own fields; GFS is not used. AIFS gives a value every 6 hours,
+so the corrected forecast is for 6 to 48 hours ahead, every 6 hours, from all four runs a day. It is not an hourly curve.
+"Raw AIFS" is AIFS's own forecast, adjusted for the airport's height as raw GFS is.
+
+**How it was tested.** On six new airports, drawn at random by a rule written down in advance: Warsaw (EPWA), Atlanta (KATL),
+Dallas Love Field (KDAL), Tokyo Haneda (RJTT), Chengdu (ZUUU) and Sao Paulo Guarulhos (SBGR). The method and the pass rule were
+fixed in writing first. There was one look, at one year of runs: 1 August 2025 to 31 July 2026. The models were refitted at the
+start of each month, on earlier data only, and the running correction for drifting bias was added as in section 7.1. At each
+airport the corrected forecast's MAE had to be lower than raw AIFS's and lower than persistence's. The expectation, written down
+first, was that all six airports would pass.
+
+**The result. The smallest margin is at Sao Paulo, against raw AIFS: the error is 5.310% (0.0579 degrees C) lower. The corrected
+forecast passes at 6 of 6 airports that are new for AIFS, as expected.** A separate check, written before the look by a fresh AI
+agent that had not read the scoring code, worked out the 12 margins and the 6 verdicts again and agreed. It did not test the
+monthly fitting of the models.
+
+The margins, in per cent:
+
+| airport | verdict | over raw AIFS | over persistence |
+|---|---|---|---|
+| Warsaw (EPWA) | PASS | 6.96 | 70.25 |
+| Atlanta (KATL) | PASS | 39.83 | 73.31 |
+| Dallas Love Field (KDAL) | PASS | 21.58 | 74.71 |
+| Tokyo Haneda (RJTT) | PASS | 13.76 | 65.37 |
+| Chengdu (ZUUU) | PASS | 9.59 | 57.08 |
+| Sao Paulo Guarulhos (SBGR) | PASS | 5.31 | 61.17 |
+
+**Caveats that go with this result.**
+
+- It is one year and one look.
+- The archive starts in February 2025, so the first months' models had only about 155 examples each to learn from.
+- AIFS changed version on 12 May 2026, inside the test year. The new version covers only the last weeks of the test, so its effect
+  cannot be told apart from the season's.
+- Tokyo has sea in its grid box.
+- These airports' observations had already been used to fit the live tool's GFS models. So the airports are new for AIFS only.
+- The day's highest value, taken from four values a day, runs low at all six airports, and nothing is claimed for it. At Warsaw and
+  Dallas it is worse than AIFS's own.
+- The errors cannot be compared with those in section 7.3, which cover every hour from 3 to 48.
+
 ---
 
 ## 8. How the curve compares with other forecasts
@@ -952,7 +1003,7 @@ development airports by the project's usual rule before it could touch the produ
 
 ---
 
-## 10. The live tool, and the two tests still to come
+## 10. The live tool, and the three tests still to come
 
 **The live tool.** Version 1 applies the same method to every GFS run. For each run it publishes a corrected hourly curve at
 leads 3 to 48 and, for each local day that falls wholly inside those leads, its maximum read off the curve, by the same
@@ -979,6 +1030,13 @@ project's test airports. None is stated for the other 37 airports.
 **Test two: the 2026-27 forward test of the one-hour models.** It was pre-registered earlier, and its models are frozen. It has
 not been scored. Each period is scored only after it has ended. Neither test's result changes the other.
 
+**Test three: the 8-in-10 ranges, pre-registered.** At the 12 airports of the project's tests, the page also shows a range around each
+corrected value and each day's maximum, meant to hold the real temperature 8 times in 10. The ranges are labelled "not yet verified".
+Their test covers every forecast in the log for these airports, and each output must pass two parts at each airport. The first is honest
+odds: the share of real temperatures inside the range, with its 95% range for luck, must be consistent with 75% to 85%. The second is
+usefulness: the ranges must score better than ranges built the same way from raw GFS's own errors, on a score that rewards narrow
+ranges and penalises misses. The periods are the same as test one's, and each is judged once, after it ends.
+
 ---
 
 ## 11. Limitations
@@ -1001,6 +1059,8 @@ These are the current honest edges of the work, not failures.
   elevation handling. Reno is the one airport where this matters in practice. At the other four the two baselines are close
   enough that the caveat is a formality. The selected method's margins add a second reason for care: they are measured on a
   different year.
+- **The AIFS result rests on one year.** It comes from one look at one year of runs, at six airports, and that year has now been used
+  (section 7.6).
 - **GFS version 16 only.** All the data is from version 16. When GFS moves to version 17, the live tool keeps running under a
   narrow rule (a fetch may change only if the physical quantity is identical), the models are not retrained, and the page marks
   those forecasts as not validated.
@@ -1008,24 +1068,25 @@ These are the current honest edges of the work, not failures.
 
 ## 12. What comes next
 
-The owner has set this order for the longer-term plan. A GFS version 17 announcement goes ahead of everything else: one session for
-the live tool's version 17 handling and for preparing the scoring of the forward test.
+A GFS version 17 announcement goes ahead of everything else: one session for the live tool's version 17 handling and for preparing the
+scoring of the forward test.
 
-1. A saver for the German weather service's station forecasts (MOSMIX), so that a later comparison is possible. Days before it
-   starts are lost, which is accepted.
-2. One session for three small items: two remaining checks of the live tool's code; rows at the airports' own positions for AIFS
-   and the NBM grid at the development airports (descriptive); and one question, whether the curve's correction for an hour
-   predicts how raw GFS revises that hour in its next run. Its rows, pairing and statistics are fixed in writing before any value
-   is computed.
-3. Forecasts as ranges with stated odds, starting on GFS, with its build choices made on the development airports. Whether to
-   pre-register a test of them on 2026-27 is decided early, while no 2026-27 value has been scored.
-4. Correcting other weather models on their own, starting with AIFS, then blending the corrected models. Whether raw AIFS should
-   go straight into the GFS model as an input, instead of being corrected first, is decided when that work is planned. A plan for
-   how to handle a weather model changing version belongs to this stage.
-5. Google's WeatherNext stays on hold until access is granted.
+**Done since the plan was set:**
 
-Pooling (one model shared across airports) is conditional. The 2026-27 forward test and the live test are scored only when their
-periods end.
+- The saver for the German weather service's station forecasts (MOSMIX) has been running since 14 November 2026, so that a later
+  comparison is possible. Days before it started are lost, which is accepted.
+- The three small items: the last checks of the live tool's code; AIFS and the NBM grid read at the airports' own positions; and the
+  question of whether the curve's correction for an hour predicts how raw GFS revises that hour in its next run.
+- Forecasts as ranges with stated odds, on GFS. They are on the page at 12 airports, not yet verified (section 10).
+- AIFS corrected on its own (section 7.6).
+
+**Next, in this order:**
+
+1. Combining corrected GFS and corrected AIFS into one forecast, tested at six new airports.
+2. A plan for how to handle a weather model that changes version.
+
+Google's WeatherNext stays on hold until access is granted. Pooling (one model shared across airports) is conditional. The 2026-27
+forward test, the live test and the range test are scored only when their periods end.
 
 ---
 
@@ -1077,6 +1138,11 @@ carry record numbers in their own text. The new ones, in `figures/readme/`, do n
 | Section 7.3: all margins and counts | F150 (F150.1, F150.2); SPEC 9.5; `data/processed/session107_claim_verdicts.csv` |
 | Section 7.4: the running correction's effect; Chicago's three MAEs; raw GFS daily-maximum MAEs at Chicago | D100.8, D102.2, F150.6; SPEC 9.5 |
 | Section 7.5: caveats | D100.10, F132.3, SPEC 9.6 |
+| Section 7.6: what AIFS is, what was corrected, the method, the airports and their draw | D130.3, D130.7, D131.4, D131.7, D132.3; SPEC 10.1 to 10.4 |
+| Section 7.6: the test's rules and the expectation | D132.4 to D132.7; SPEC 10.5 |
+| Section 7.6: the smallest margin (5.310%, 0.0579 degrees C), the 12 margins and the verdicts | F182, F182.1, F182.2; SPEC 10.7; `data/processed/session138_aifs/look_bar.csv` |
+| Section 7.6: the separate check | D133.6, F182.3 |
+| Section 7.6: caveats (about 155 examples, the version change, Tokyo, the observations already used, the daily maximum) | F182.4, F182.6, D131.5, D130.6, D130.9, D132.10; SPEC 10.6 |
 | Section 8.1: the one-hour comparison, mixed, 1 of 4 | F127, D78.1 |
 | Section 8.2: the rules and the sources; counts by formal test | D107.2, D107.3, D107.9, D108; ANALYSIS.md Part 1 item 4 (Tables 2a, 2b); F157.3, F157.4; F160.9 |
 | IFS reads cold; no fault found | F160.4, F162.8, ANALYSIS.md Part 1 item 4 |
@@ -1089,6 +1155,7 @@ carry record numbers in their own text. The new ones, in `figures/readme/`, do n
 | The pre-registered test of the live forecasts | D105.5 |
 | No accuracy figure for the live tool | D103.2, D105.6 |
 | The 2026-27 forward test | D73, D73.8, D77.6, D79, F122, F128, F129 |
-| Section 11: limitations | D52, D57, D58, D72.9, D59.5, D71.1, D103.10, D59.3(c), SPEC 5.2 |
-| Section 12: what comes next | D121.2, D121.3, D72.2(b), D81.2 to D81.5, D107.4, D115.6 |
+| The 8-in-10 ranges at 12 airports, and their pre-registered test (75% to 85%; the two parts) | D129.2 to D129.10, D130.2 |
+| Section 11: limitations | F182.6, D52, D57, D58, D72.9, D59.5, D71.1, D103.10, D59.3(c), SPEC 5.2 |
+| Section 12: what comes next | D121.2, D121.3, D124.2, F176, D129, F182, D134.2, D134.3, D107.4; SPEC 6 |
 

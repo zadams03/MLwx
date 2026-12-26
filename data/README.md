@@ -37,6 +37,10 @@ session hold one piece of work's outputs:
 - `session113/`: the comparison forecasts and official daily maximums on spent years,
   credited in the root README's data credits section.
 - `session120_audit/` and `session121_audit/`: the health check.
+- `session139_gate/`: the code check of the range test's scoring script, on data already used. Its
+  figures are never results.
+- `session139_draw/`: which airports could be drawn for the combined GFS and AIFS forecast's test, and
+  the six drawn.
 
 ## models/
 
@@ -90,3 +94,4 @@ The data's sources and terms are in the root README's data credits section,
 | `MLwx-stagec/` and its SHA-256 file | D88.8, F138 |
 | `MLwx-pull-f025-048/` | D98, F147 |
 | The claim airports' tables | D100, F149 |
+| The range script's code check; the six airports for the combined forecast's test | D129.9, D134.5, F183 |

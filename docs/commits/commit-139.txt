@@ -1,0 +1,40 @@
+Session 139: the AIFS write-up, the range test's scoring script, stage E opened with its claim airports drawn, and the second AIFS pull's script (D134, F183)
+
+D134 records the owner's decisions of 2026-12-26: F182 accepted; stage E
+opened on corrected GFS and corrected AIFS, with five rulings (screen a
+plain average, learned weights and raw AIFS as extra inputs; carry the
+6-hourly shift onto the hourly GFS curve; six new airports; two verdicts;
+three sessions); the readings the range test left open; and the next
+sessions.
+
+Write-up. Stage D's result is now in SPEC (new 10.7), RESULTS (new 7.6)
+and README: the AIFS curve passes at 6 of 6 new airports for AIFS,
+2025-08-01 to 2026-07-31. The smallest margin is +5.310 % (+0.0579 C), at
+SBGR against raw AIFS. RESULTS also describes the pre-registered range
+test, with no coverage figure or score.
+
+Range test. scripts/session139_range_score.py is written, gated and
+frozen before any 2026-27 value is scored (D129.9). Gate (a) reproduces
+session 133's coverage table, 384 of 384 cells. Gate (b) runs the whole
+path on synthetic logs, 168 of 168 cells equal to a direct computation. A
+fresh agent that opened no project script agrees at 24 of 24 cells. The
+gate's figures are a code check, never a result. --score has not been run.
+
+Stage E. The claim airports were drawn once by D134.5's rule, seed
+20261226, from 27 eligible of 30: EHAM, KMIA, KSEA, OEJN, WSSS and SAEZ.
+FACT and RCSS fail the observation rule; OPKC has 8 of 184 cells below
+1,200 training rows. Only counts were read. Nothing has been scored.
+
+Second AIFS pull. scripts/session139_aifs_pull.py keeps the 31 other live
+airports and EGLC as a control, with its plans taken from the first pull.
+Its test chunk of two days passes: 656 of 656 messages and control rows
+equal the first pull's. The full pull is the owner's, from this commit.
+
+Workflow. D133.7's rules are in docs/PROJECT-INSTRUCTIONS.md and
+CLAUDE.md. STATUS is cut from 21.5 KB to 6.4 KB; the output file lists
+where each dropped item is held. D131, D133 and F182 are archived;
+DECISIONS.md is 49,101 bytes.
+
+Tests: 562 run, 1 skipped, 0 failures. No existing script was edited, no
+model was fitted, and nothing valid after 2026-07-31T23:00Z was read or
+scored.

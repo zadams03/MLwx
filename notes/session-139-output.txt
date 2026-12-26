@@ -1,0 +1,77 @@
+SESSION 139 OUTPUT: the AIFS write-up, the range test's scoring script, the workflow rules, stage E's claim airports, the second AIFS pull's script (2026-12-26)
+
+SUMMARY
+Done: D134 and F183 recorded; SPEC 10.7, RESULTS 7.6 and README hold the AIFS result; D133.7's rules are in the two rule
+files; the range script is gated and frozen; six airports drawn; the second pull's script tested on two days; STATUS trimmed.
+Checks:
+  Step 0 preflight: PASS (525 tests, 1 skipped, 0 failures; all SHA-256 as given)
+  Step 1 D134 byte-equal, 0 em-dashes: PASS
+  Step 2 SPEC 10.7 against the look's files; section 3.4's span: PASS
+  Step 3 RESULTS and README: numbers sourced, links resolve, credits diff is the addition only: PASS
+  Step 4 rule files, additions only: PASS
+  Step 5 gate (a) 384 of 384 cells, gate (b) 168 of 168 cells: PASS; independent check 24 of 24 cells, within 1.8e-15: AGREES
+  Step 6 pool 30, eligible 27, drawn EHAM, KMIA, KSEA, OEJN, WSSS, SAEZ, none of the 18: PASS (one slip, detail B)
+  Step 7 test chunk 656 of 656 messages and EGLC rows equal the first pull's; --verify --partial: PASS
+  Archive step: checks 1 to 4 PASS; moved D131, D133, F182. Citations: 234 cited, 0 unresolved, 0 duplicates, 0 out of order
+  Tests at the end: 562 run, 1 skipped, 0 failures: PASS
+  Scope list: PASS (every changed or new file is on it; the session prompt was untracked at the start)
+  Size: DECISIONS.md 49,101 bytes (limit 80,000): PASS. STATUS.md 6,419 bytes (limit 11,000): PASS
+Readings for the owner:
+  (1) ECMWF throttled the test chunk (HTTP 503): 39 minutes for two days. The full pull is about 11 h at best, a day or more
+      if this lasts (F183.8). (2) South had one eligible airport, so SAEZ was certain. (3) README's and RESULTS' limitations
+      still say "All the data is from version 16", true of GFS only; not on the prompt's list, so not changed.
+Open items: the owner's pull (command in STATUS and F183.7); F183.9's readings. Nothing committed.
+
+CHECKPOINTS
+Step 0. Preflight: PASS. HEAD 0a02548; only docs/sessions/session-139.md untracked; 525 tests, 1 skipped, 0 failures (59.9 s); no D134 or F183 line; no session139 file; the seven SHA-256 and SPEC lines 256 to 287 (2,050 bytes) as given.
+Step 1. D134 appended to DECISIONS.md with sed: byte-equal by diff and cmp, 0 em-dashes. PASS. Files changed: DECISIONS.md, notes/session-139-output.txt.
+Step 2. SPEC sections 1, 6 (stages D and E) and new 10.7: 12 margins, smallest margin and the descriptive statements equal look_bar.csv and look_descriptive.csv; section 3.4 span (now lines 259 to 290, moved by the 3 lines added in section 1) 2,050 bytes, same SHA-256. PASS. Files changed: SPEC.md.
+Step 3. RESULTS (one-page story, new 7.6, sections 10, 11, 12 and the sources table) and README (AIFS subsection, ranges bullet, what comes next, sources table, ECMWF credit): numbers traced to F182 or the entry in the table, no D, F or SPEC number in new running text, 0 broken relative links, credits diff is the addition only, 0 em-dashes. PASS. Files changed: RESULTS.md, README.md.
+Step 4. The workflow rules put into docs/PROJECT-INSTRUCTIONS.md (sections 6, 7, 11) and CLAUDE.md (four additions): git diff shows additions only. PASS. Files changed: docs/PROJECT-INSTRUCTIONS.md, CLAUDE.md.
+Step 5. scripts/session139_range_score.py written (SHA-256 e87392b0...acc3, frozen after its gate; twelve frozen scripts in the test). Gate (a) PASS: 24 rows, 384 of 384 cells, byte-equal; gate (b) PASS: 24 rows, 168 of 168 cells equal at full precision. 19 tests OK. Independent check (a fresh agent, no script opened): AGREE, n equal in 24 of 24 cells, largest difference 1.8e-15. PASS. Files changed: the script, tests/test_session139_range_score.py, tests/test_frozen_scripts.py, data/processed/session139_gate/.
+Step 6. scripts/session139_stage_e_draw.py: --eligible and --draw each run once. Pool 30; 27 eligible (FACT, OPKC, RCSS left out); drawn EHAM, KMIA, KSEA, OEJN, WSSS, SAEZ, none among the 18. OPKC's and EHAM's counts agree with a separate awk recount. PASS, with one slip: a test of the judging rule errored just before the run and the command chain did not stop on it (detail B). Files changed: the script, tests/test_session139_draw.py, data/processed/session139_draw/.
+Step 7. scripts/session139_aifs_pull.py written (SHA-256 ef2919e4...5393). Test chunk 2025-03-01 and 2026-05-12, 4 workers: one run of the command, 2,340 s, with HTTP 503 throttling (day 1 succeeded at its third attempt, day 2 at its second, all inside the script); 8 cycles, 656 messages, 0 gaps, 20,992 rows. --verify --partial: PASS (656 SHA-256 and 656 EGLC rows equal the first pull's); --verify without --partial: FAIL, as it must on 8 of 2,084 cycles. 13 tests OK. PASS. Files changed: the script, tests/test_session139_pull.py; README rows in scripts/, tests/ and data/.
+End steps. STATUS overwritten; Live index as D134.10; archive step applied, checks PASS; citations PASS; scope PASS; 562 tests, 1 skipped, 0 failures.
+
+DETAIL
+A. What STATUS no longer holds, and where each item is held (every entry named was found in DECISIONS.md or its archive)
+  Accepted readings and finished work:
+  - The documents' two audiences and exceptions: D121.4, F170; the new figures: scripts/session127_readme_figures.py
+  - Stage A, stage C: SPEC 6 and 9; D101.2 (stage C's look is not run again)
+  - Stage B's rehearsal figures and rules tests: F174; the gate wrapper: D123.5, F172.7
+  - Descriptive analysis closed, and the years it spent: ANALYSIS.md; D113, F162; D107.3, D108.5, D111.6
+  - Observation plausibility check, no cleaning rule, a live guard later: D109, D110, F158, F159, D111.2
+  - Stage H's method choice, freeze and widths: D128, D129, F177, F178; readings: F178.8, F178.9
+  - The range test's rules: D129.5 to D129.9, D134.7
+  - Session 132's three items: D128, F176, ANALYSIS.md Part 4
+  - The deployed runner's review fixes, the retry rules, code_commit changes: D125, D125.8, D130.2, F173, F174
+  - The models' private repository, token and cache key: D126, D127.2
+  - The scheduler's figures to F173.6: F173.6 (the reopening rule is kept)
+  - The project health check and fix groups: D120.3 and the entries it closes
+  - The live test script's modes, gates and readings: D123, D124.1, D125.4, D125.5, F172, F172.3
+  - Stage D's look, script hashes and independent checker: F182, F182.3, SPEC 10, D133.4
+  - ANALYSIS.md Part 3, candidate 7: D121.3 (candidate 6 is kept as an open question)
+  - MOSMIX saver's setup: D122, F171, D124.2, D127.3; the GRIB cache: D102.3
+  - The archive's missing newline: notes/session-138-output.txt; the rule for prompts is in the two rule files
+  - Readings: F182.8; F181.8 and F182.4 (daily maximum from four steps); F174.11; F172.8; F163.11, F165.11, F168.6; F170.8;
+    F171.9; F159.8 (MMMX)
+  - F174.11(5), the frozen table's missing rows: done in this session (scripts/README.md)
+  Carried items: lightgbm D93.3; recorded values and fingerprints CLAUDE.md (D98.2, D116.10); the planning chat's repo access
+    D118.11; laptop sleep D86.5
+  Project knowledge: the route and size rule D118.8 and D115.2, docs/PROJECT-INSTRUCTIONS.md section 5; its size history is
+    dropped by D133.7(f) and is in git
+  Nothing was found to be held only in STATUS. One wrong citation there: the later live guard is in D111.2, not D110.7.
+B. The slip in Step 6. A test of the judging rule had a fault in the test itself (a dictionary built with a non-text keyword).
+  It errored in the command that then ran --eligible and --draw, because the chain read the exit code of "tail", not of the
+  tests. The script was right: only the test was corrected, nothing was run twice, and an awk count outside the script gives
+  the same smallest cell and cells below 1,200 at EHAM (1,580; 0) and OPKC (1,096; 8).
+C. The independent check's own remarks: rows with status "scored" and days with common true; exact sums; 8 to 30 hourly
+  reference rows per cell lie exactly on an end in decimals, so rounding decides them (at most about 0.00005 of the
+  reference's coverage); no such row for the range or the daily maximum; it reproduced the 24 frozen pairs at the claim
+  airports from the same rows; the looks' valid times overlap by about two days by design (a row belongs to its cycle's look).
+  Its scripts were temporary and are not in the repository. It says it opened only the brief and the listed inputs;
+  CLAUDE.md and a git status listing were loaded for it automatically.
+D. Consistency check of what this session changed. No disagreement found beyond F183.9(4) and (5).
+E. tests/test_stagec.py fails when run alone (an old script restarts Python on import unless MLWX_LIBOMP_PATH_SET is set,
+  which other test files set first). It passes in the full run, which is the project's command. Seen, not changed.
+F. The pull's test folder is in $TMPDIR/session139_pull_test, outside the repo; nothing in it is needed.

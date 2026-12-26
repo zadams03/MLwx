@@ -48,7 +48,10 @@ The airports so far:
 
 Stage C's claim was run at six further airports: Munich (EDDM), Chicago
 O'Hare (KORD), Toronto Pearson (CYYZ), Shenzhen (ZGSZ), Chongqing (ZUCK)
-and Wellington (NZWN) (section 9.5; DECISIONS D100, F150). The live
+and Wellington (NZWN) (section 9.5; DECISIONS D100, F150). Stage D's claim
+on ECMWF AIFS was run at six more: Warsaw (EPWA), Atlanta (KATL), Dallas
+Love Field (KDAL), Tokyo Haneda (RJTT), Chengdu (ZUUU) and Sao Paulo
+Guarulhos (SBGR) (section 10.7; DECISIONS D132, F182). The live
 product (stage G) runs at 49 airports (DECISIONS D103.4, D105.2).
 
 **The list is open-ended and more airports may follow.** Each airport's own
@@ -782,10 +785,13 @@ side, because both are time-critical.
   full curve, screening each at a few hours first. It was opened on
   ECMWF AIFS, with its claim on six new airports (DECISIONS D130). The
   AIFS curve passed its screen at the six development airports
-  (DECISIONS D131, F180). Stage D on AIFS is locked (DECISIONS D132);
-  its design is section 10. The look is run once, in session 138.
+  (DECISIONS D131, F180). Stage D on AIFS was locked (DECISIONS D132)
+  and its claim passed: the AIFS curve passes at 6 of 6 new airports for
+  AIFS (DECISIONS F182). Its design and result are section 10.
 - **Stage E — blend and stack.** Combine the corrected models, with NBM
   as an input where it exists. This chooses which inputs go forward.
+  Opened in DECISIONS D134, with corrected GFS and corrected AIFS only;
+  NBM is not in its first step. It gets a section of its own at its lock.
 - **Stage F — upgrade policy.** What happens when any weather model
   changes version, starting with GFS v17.
 - **Stage G — live product, version 1.** For every GFS cycle (four a
@@ -1344,3 +1350,17 @@ the GFS product models, so a result is labelled "new airports for AIFS"
 (DECISIONS D130.6). Build choices were made on six other airports. One year
 and one look. The MAE at 6-hourly steps is not comparable with stage C's at
 leads 3 to 48.
+
+**10.7 The result (DECISIONS F182).** The look was run once, in session 138,
+and is spent. The AIFS curve passes at 6 of 6 new airports for AIFS,
+2025-08-01 to 2026-07-31, as expected. The smallest of the 12 margins is
++5.310 % (+0.0579 degrees C), at SBGR against raw AIFS. Margins in percent,
+against raw AIFS and against persistence: EPWA +6.962 and +70.246; KATL
++39.828 and +73.308; KDAL +21.576 and +74.709; RJTT +13.757 and +65.369;
+ZUUU +9.591 and +57.078; SBGR +5.310 and +61.166. An independent checker,
+written before the look, re-derived the 12 margins and 6 verdicts; it does
+not test the monthly fits (DECISIONS F182.3). Described only, not part of
+the bar: the daily maximum read from the four 6-hourly steps runs low at all
+six airports, and its MAE is higher than raw AIFS's at EPWA and KDAL
+(DECISIONS F182.4); the drift correction leaves the hourly MAE very slightly
+higher than the baseline's at EPWA, ZUUU and SBGR.

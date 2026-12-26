@@ -1,0 +1,15 @@
+eligibility.csv: D134.5(b) for stage E's 30 pool airports (D134.5(a)). Counts only.
+written 2026-12-26T15:48:55Z by scripts/session139_stage_e_draw.py --eligible
+sha256 f8be4cb3dd622745d5e3a79f20ed1493fb33e5173b36dace7fcfe59b44e5ccbd
+rows 30
+python 3.12.2
+script sha256 a836ece22c59be4ccbb625ff596241fb9fb2d8946db61a535eab65f2f2e1092b
+session 135 draw script (imported) sha256 600c80f9741c3a8a9c983605b492933894fd112d2d696ef5c79e0e4e79fe924b
+input data/processed/session135_draw/eligibility.csv sha256 44f3115aa45a67540790e3a6922c762c9fcb0e35a4729c71ce8bbaf14d45743c
+input data/processed/session135_draw/draw.csv sha256 4db7d1743b2375b2dc5a3629b0f565d73c2ceb17737a7e0a3019cac56b863f13
+input data/processed/session111_new_tables.csv sha256 a8d3d1f6ca6842d170c4bd42fd88ece5d9a63b015d90c003c834322981423933
+input ../MLwx-live-build/tables/: 60 files, each equal to its sha256 in that list
+columns used of each table: cycle_hour, lead, valid_utc, complete_case
+eligible: pct_window >= 90 and pct_year >= 90 and each of 184 cells >= 1200 complete-case rows valid before 2025-08-01T00:00Z
+airports off AIFS's grid in session 135's check: none
+eligible per stratum: Europe 7, North America 7, Asia 12, South 1

@@ -71,6 +71,12 @@ folders, deleted after), and finish in under a minute.
 
 `test_session138_check.py`: session 138's independent check on made-up values: a row with no observation is corrected but does not update the correction, an error valid at the cycle time itself is not used, a tie or no rows fails, which day's observation persistence uses, each kind of planted error is found, and the refusal when there is no look (D133).
 
+`test_session139_range_score.py`: the range test's scoring script on made-up logs and observations: a value on a limit, the penalty on each side, the two parts at their edges, a tie, no rows, few days, the order of the random draws, its six refusals, and the saved observations read back unchanged (D129.9, D134.7).
+
+`test_session139_draw.py`: stage E's claim airports: which rows are counted, the eligibility rule, and the committed draw reproduced from its eligibility table (D134.5).
+
+`test_session139_pull.py`: the second AIFS pull, offline: its 32 airports, the plan split that loses and repeats nothing, no web address outside the guard, and a changed message or control value found by the check (D134.6).
+
 `test_mosmix_saver.py`: the MOSMIX saver template with a fake DWD server: the listing, the file check, saving once, the manifest, the freshness rule for all stations and for each one, retries, the station list, and the workflow (its commit step run in a temporary repository, with and without `manifest/`) (D122).
 
 ## Notes

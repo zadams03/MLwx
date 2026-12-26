@@ -83,9 +83,14 @@ fix it: report it in the output file as an open question. The owner decides.
 - **Stop on failure.** If a check fails, or the prompt disagrees with SPEC
   or a DECISIONS entry, stop and report. Do not work around it, and do not
   retry with a changed method unless the prompt allows it.
+  Also stop at an unforeseen reading that would change a lock rule
+  (D133.7(d)). Otherwise run through to the end-of-session steps.
 - **After a compaction.** If the conversation is compacted (summarised)
   mid-session, re-read CLAUDE.md, the session prompt and the checkpoints
   before going on. Re-read other files only if the next step needs them.
+- **Independent check (D133.7(e)).** Where the prompt asks for one, start a
+  fresh agent, give it only what the prompt names, and report its result as
+  it stands. Never edit its numbers. A disagreement stops the session.
 
 ## Keeping context small (D93.12)
 
@@ -132,7 +137,8 @@ fix it: report it in the output file as an open question. The owner decides.
 ## Writing DECISIONS entries (D93.10)
 
 - A **decision (D) entry** is copied from the session prompt exactly, with
-  `sed`, and checked byte-equal.
+  `sed`, and checked byte-equal. The block's first line is empty and is
+  copied too.
 - A **finding (F) entry** is at most about 40 lines: what was done, the
   numbers a decision needs, readings for the owner, what was not done, and a
   pointer to the output file. Full tables, lists and logs stay in
@@ -156,6 +162,7 @@ history without a person looking first.
 2. **Overwrite STATUS.md** as a current-only snapshot: present state, the
    immediate next action, and live open questions. Never append this
    session's write-up to a log. It ends with a "Next planning session" line.
+   Keep it to about 10 KB (D133.7(f)).
 3. **Archive step (D93.8).** Add this session's own new entries to the Live
    index, and make any index change the session's D entry gives. Then run
    `python3 scripts/archive_decisions.py --apply --session NN`. Every entry

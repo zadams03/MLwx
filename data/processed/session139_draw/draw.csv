@@ -1,0 +1,7 @@
+order,icao,stratum,how
+1,EHAM,Europe,stratum
+2,KMIA,North America,stratum
+3,KSEA,North America,stratum
+4,OEJN,Asia,stratum
+5,WSSS,Asia,stratum
+6,SAEZ,South,stratum

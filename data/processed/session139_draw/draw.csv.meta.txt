@@ -1,0 +1,19 @@
+draw.csv: stage E's six claim airports (D134.5(c), (d)).
+written 2026-12-26T15:48:55Z by scripts/session139_stage_e_draw.py --draw
+sha256 3f454e61a322046837c6666439068d313a90c1ff8ff659955bf2c2081d36f6da
+python 3.12.2
+random.Random(20261226), one generator; strata [('Europe', 1), ('North America', 2), ('Asia', 2), ('South', 1)]; session 135's draw function, unchanged
+script sha256 a836ece22c59be4ccbb625ff596241fb9fb2d8946db61a535eab65f2f2e1092b
+session 135 draw script (imported) sha256 600c80f9741c3a8a9c983605b492933894fd112d2d696ef5c79e0e4e79fe924b
+input data/processed/session139_draw/eligibility.csv sha256 f8be4cb3dd622745d5e3a79f20ed1493fb33e5173b36dace7fcfe59b44e5ccbd
+the draw as printed:
+  python 3.12.2, random.Random(20261226)
+  stratum Europe (size 1): 7 eligible, sorted: ['EFHK', 'EHAM', 'LEMD', 'LIMC', 'LTAC', 'LTFM', 'UUWW']
+    sample(7 eligible, 1) returned ['EHAM']
+  stratum North America (size 2): 7 eligible, sorted: ['KAUS', 'KBKF', 'KHOU', 'KLAX', 'KLGA', 'KMIA', 'KSEA']
+    sample(7 eligible, 2) returned ['KMIA', 'KSEA']
+  stratum Asia (size 2): 12 eligible, sorted: ['LLBG', 'OEJN', 'RKPK', 'RKSI', 'RPLL', 'WMKK', 'WSSS', 'ZBAA', 'ZGGG', 'ZHHH', 'ZSPD', 'ZSQD']
+    sample(12 eligible, 2) returned ['OEJN', 'WSSS']
+  stratum South (size 1): 1 eligible, sorted: ['SAEZ']
+    sample(1 eligible, 1) returned ['SAEZ']
+  STAGE E'S CLAIM AIRPORTS (6): ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']

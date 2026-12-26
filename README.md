@@ -68,6 +68,21 @@ for that hour of the day).
   correction for drifting bias helps when GFS's bias shifts, and is roughly neutral
   otherwise. This is a description, not part of the test.
 
+### The same idea on a second weather model: AIFS
+
+AIFS is the European weather centre's machine-learning weather model. The project
+corrected AIFS from its own fields, every 6 hours from 6 to 48 hours ahead, and tested
+it once, on one year (1 August 2025 to 31 July 2026), at six more airports drawn by a
+fixed rule: Warsaw, Atlanta, Dallas Love Field, Tokyo Haneda, Chengdu and Sao Paulo
+Guarulhos.
+
+- **It passed at 6 of 6 airports.** The error had to be lower than both raw AIFS's and
+  persistence's.
+- **The smallest margin is at Sao Paulo: the error is 5.3% lower than raw AIFS's.** Across
+  the six airports it is 5.3% to 39.8% lower.
+- This is one year and one look, and AIFS changed version inside that year.
+  [RESULTS.md](RESULTS.md) has the table and every caveat.
+
 ### The earlier results, at one hour a day
 
 Before the hourly curve, the project corrected GFS at one hour a day, local solar noon,
@@ -197,6 +212,9 @@ https://zadams03.github.io/MLwx-live/.
 - Every forecast is written once to a log that is never edited. The log's history shows
   what was issued, and when.
 - The models are frozen. The live tool does not retrain.
+- At the 12 test airports the page also shows an "8-in-10 range" around each forecast,
+  labelled "not yet verified". A pre-registered test will check these ranges after each
+  period ends.
 - **No accuracy figure is shown for the live tool, and none has been computed.** Its
   forecasts are under a pre-registered test, which will be scored once, after each of its
   periods has ended. The test runs to 31 July 2027.
@@ -225,25 +243,23 @@ https://zadams03.github.io/MLwx-live/.
 
 ## What comes next
 
-The owner has set this order for the longer-term plan. Whichever comes first, a GFS
-version 17 announcement goes ahead of everything else: handling it in the live tool, and
-preparing the scoring of the forward test.
+A GFS version 17 announcement goes ahead of everything else: handling it in the live
+tool, and preparing the scoring of the forward test.
 
-1. Start saving the German weather service's own station forecasts (MOSMIX), so that a
-   later comparison is possible.
-2. One session for three small items: finish two remaining checks of the live tool's
-   code; compare AIFS and the NBM grid at the airports' own positions, not at GFS's grid
-   point; and test one question, whether the curve's correction for an hour predicts how
-   GFS revises that hour in its next run.
-3. Forecasts as ranges with stated odds (probabilistic forecasts), starting on GFS. Whether
-   to pre-register a test of them on 2026-27 is decided early, before any 2026-27 value
-   has been scored.
-4. Correcting other weather models on their own, starting with AIFS, then blending the
-   corrected models. Whether raw AIFS should instead go straight into the GFS model as an
-   input is decided when that work is planned.
-5. Google's WeatherNext stays on hold until access is granted.
+Done since the plan was set: a saver for the German weather service's station forecasts
+(MOSMIX), running since 14 November 2026; three small checks and questions; the
+8-in-10 ranges on GFS; and AIFS corrected on its own.
 
-The 2026-27 forward test and the live test are scored only when their periods end.
+Next, in this order:
+
+1. Combining corrected GFS and corrected AIFS into one forecast, tested at six new
+   airports.
+2. A plan for how to handle a weather model that changes version.
+
+Google's WeatherNext stays on hold until access is granted.
+
+The 2026-27 forward test, the live test and the range test are scored only when their
+periods end.
 
 ## Repository map
 
@@ -377,8 +393,12 @@ numbers are entries in [DECISIONS.md](DECISIONS.md) or its
 | Hourly and daily-maximum errors are not comparable with one-hour results | D100.10, SPEC 9.6 |
 | The daily maximum's mean error +0.12 (Toronto) to +0.25 (Shenzhen) degrees C | ANALYSIS.md Part 1, item 1 and item 3 |
 | Eight of 12 airports report whole degrees; the 0.25 degree floor | ANALYSIS.md Part 1, item 6 |
-| The order of the longer-term plan | D121.2, D121.3 |
+| The order of the longer-term plan, what is done and what is next | D121.2, D121.3, D124.2, F176, D129, F182, D134.2, D134.3 |
 | The rules of the method: time-split only, bar fixed first, one look, missing data dropped and counted, same recipe everywhere, choices apart from claims | SPEC 2.1a, 2.2, 2.4, 2.5, 5.0, 5.3 |
+| AIFS: what was corrected, the six airports and their draw, the one year and one look | D130.3, D130.7, D132.3, D132.4, SPEC 10 |
+| AIFS: passed at 6 of 6; smallest margin 5.3% (Sao Paulo; 5.310); 5.3% to 39.8% lower than raw AIFS (largest 39.828) | F182, F182.2, SPEC 10.7, `data/processed/session138_aifs/look_bar.csv` |
+| AIFS changed version inside the test year | D131.5, F182.6 |
+| The 8-in-10 ranges at 12 airports, not yet verified, and their pre-registered test | D129.5, D129.10, D130.2 |
 | The five steps in the diagram, and the target | SPEC 9.1, 9.3, 4.2 |
 | The one-hour target at local solar noon, daylight saving ignored | SPEC 4.1 |
 | The data pull: 65 months, 195,600 files, 1,932,528 messages, a 13-check verifier | D84.4, F134, D87, F137 |
@@ -464,6 +484,13 @@ the CLI reports and GHCN-Daily), and MAV's own, were read on 2026-11-01
   positions and terrain files; D107.4). The values are decoded from
   ECMWF's GRIB2 files and kept at full precision in kelvin; the only
   change is that just these points and fields are kept, as CSV files.
+  AIFS values at airports' grid
+  points, and tables made from them, are also committed in
+  `data/processed/session135_pull_test/`,
+  `data/processed/session136_aifs/`, `data/processed/session137_aifs/`
+  and `data/processed/session138_aifs/`, used for the corrected AIFS
+  forecasts; the features derived from them are changes made by this
+  project.
   The data is published under the Creative Commons Attribution 4.0
   licence (CC BY 4.0) and ECMWF's Terms of Use: it may be shared and
   used, also commercially, if ECMWF is credited as the source, the

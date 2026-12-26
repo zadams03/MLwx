@@ -1,0 +1,12 @@
+Session 139's gate of scripts/session139_range_score.py (DECISIONS D129.9, D134.7).
+CODE CHECK, NEVER A RESULT: the ranges were built from these same errors, so their coverage and scores here say nothing about new data.
+run 2026-12-26T15:47Z; script SHA-256 e87392b0bcadb6de1ad04d396aae248289f352c5e1ed1624a268181eaffeacc3; python 3.12.2; numpy 2.5.2; lightgbm 4.7.0
+imported scripts/session129_live_score.py sha256 0c12c621e8f48d2e218c444967030becec1d0136a377fad5ee306eb7aa30bf80
+imported scripts/session133_ranges.py sha256 4bbe4ceaec5c72057bba0ad8f6f744b7a634016e6fcd935412db3436d28875b2
+gfs_ranges.csv sha256 e8ab9438b390c3c45de0821c8823a98e2ffa9adc42d6a4f19b396af11e2c9eba
+
+GATE (a): PASS: session 133's winner_coverage.csv, rows 24 recorded, 24 recomputed; cells compared 384, equal 384; whole file byte-equal: True
+GATE (b): PASS: the whole path on synthetic logs against the direct computation, rows 24, cells compared 168, different 0
+files:
+  winner_coverage_recomputed.csv sha256 ebe510ff0c26cd03ae2381b6ccccdfd8bad1aa27c16fd827a70239a11db59a0e
+  claim_path.csv sha256 6d78b4d8f306bafa6265ecb17b7216d41f5ce587af1e4fd18c39ffbeb4a29f4a
