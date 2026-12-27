@@ -1,0 +1,38 @@
+SESSION 139b SUMMARY (2026-12-27): a faster second AIFS pull
+Done: D135 recorded; scripts/session139b_aifs_pull.py (sha256 f69e1e60...c72e791) and 12 offline tests; test days; F184.
+
+Checks
+  Step 0 preflight (HEAD 84af4e3, clean but the prompt, 562 tests, no D135/F184, script SHA)  PASS
+  Step 1 D135 byte-equal (diff, cmp), 0 em-dashes                                              PASS
+  Step 2 new tests, 12 of 12                                                                   PASS
+  Step 3 session 139 --verify --partial: 12 cycles, 984 messages, 0 gaps, 31,488 rows          PASS
+  Full suite: 574 run, 1 skipped, 0 failures (between Steps 1 and 4: 1 expected citation fail) PASS
+  Archive step: nothing to move; citations 236 of 236, no duplicates, order good               PASS
+  Sizes: DECISIONS.md 54,295 B (under 80,000); STATUS.md 6,522 B                               PASS
+  Scope: only listed files changed (plus the prompt, untracked before the session)             PASS
+  Consistency of changed parts: nothing disagrees beyond reading 2                             PASS
+
+Numbers: 2025-10-15, 4 workers, google 328, aws 0, 4.2 msg/s after resume
+         2026-05-12, 8 workers, google 328, aws 0, 5.4 msg/s
+         2025-02-26, 8 workers, google 0, aws 328, two attempts, 0.45 msg/s overall
+Owner's command, only after stopping the running pull with Ctrl+C:
+  caffeinate -i .venv/bin/python scripts/session139b_aifs_pull.py --pull --workers 8 --outdir ../MLwx-aifs-pull2
+Time left at the measured rate: about 8 h (about 151,000 messages, 109 GB)
+
+Readings for the owner (F184.8)
+  1. A message neither source has fails the day (session 139's script wrote a gap).
+  2. Google lacks all four cycles of 2025-02-26, not only 00z (D135.2). That day is already done in the owner's folder.
+  3. Finished days were still 59 after 11:31 UTC; this session's AWS requests may have added to the throttling.
+Open items: none beyond the readings. Not done: full pull, stage E work, commit.
+
+CHECKPOINTS AND DETAIL
+Session 139b checkpoints
+Step 0: PASS. HEAD 84af4e3, status only the prompt, 562 tests run (1 skipped, 0 failures), no D135/F184, session139 script SHA-256 ef2919e4... matches. Files: none.
+Step 1: PASS. D135 appended with sed, diff and cmp byte-equal, 0 em-dashes. Files: DECISIONS.md.
+Step 2: PASS. scripts/session139b_aifs_pull.py written; 12 offline tests pass. Files: the script, tests/test_session139b_pull.py.
+Step 3: PASS. Test days: 12 cycles, 984 messages, 0 gaps, 31,488 rows; session 139 --verify --partial PASS. Run 1 stopped at 103 messages and resumed (225 fetched). 2025-02-26 needed a second attempt for 3 messages (AWS 503). Files: none in the repo (test folder under TMPDIR).
+Step 4: PASS. F184 appended; README rows added. Files: DECISIONS.md, scripts/README.md, tests/README.md.
+Test run stop was a SIGTERM (kill), not Ctrl+C. Run logs and test folder: under $TMPDIR (s139b_*).
+Google HEAD requests, 2025-02-26, 00z/06z/12z/18z, steps 0 and 6: all 404.
+Run 2 log: 2025-02-26 attempt 1 failed (3 of 328, HTTP 503); attempt 2 125 s; 2026-05-12 61 s; 656 requests, 472,674,573 bytes.
+End of session: git status showed DECISIONS.md, STATUS.md, scripts/README.md, tests/README.md, this file, the script, the test, the prompt.

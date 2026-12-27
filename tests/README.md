@@ -77,6 +77,8 @@ folders, deleted after), and finish in under a minute.
 
 `test_session139_pull.py`: the second AIFS pull, offline: its 32 airports, the plan split that loses and repeats nothing, no web address outside the guard, and a changed message or control value found by the check (D134.6).
 
+`test_session139b_pull.py`: the faster second AIFS pull, offline with a made-up fetcher: Google asked first and AWS as the fallback, different bytes refused, a stopped day fetching only what is missing and ending with the same files, a cut-off line, days of session 139's script, and no address outside the two hosts and the guarded folder (D135).
+
 `test_mosmix_saver.py`: the MOSMIX saver template with a fake DWD server: the listing, the file check, saving once, the manifest, the freshness rule for all stations and for each one, retries, the station list, and the workflow (its commit step run in a temporary repository, with and without `manifest/`) (D122).
 
 ## Notes

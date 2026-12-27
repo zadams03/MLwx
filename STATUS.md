@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session, kept to about 10 KB
 (D133.7(f)). History of every earlier STATUS.md is in git._
 
-_Last updated: 26 December 2026, after session 139._
+_Last updated: 27 December 2026, after session 139b._
 
 ---
 
@@ -63,11 +63,13 @@ SPEC 10.7). The look is spent. Any use carries F182.6's caveats.
   WSSS, SAEZ.** Until the look, only counts are read there. No claim airport
   table is built before stage E's lock and its table builder are committed
   (D134.9).
-- **The second AIFS pull (D134.6): built and tested, not yet run.** The
-  owner runs it by hand from MLwx at session 139's commit:
+- **The second AIFS pull (D134.6, D135): running, to be moved to a faster
+  script.** The owner started session 139's script on 2026-12-26; 59 of 521
+  days were done on 2026-12-27. After session 139b's commit, stop it with
+  Ctrl+C, then start (F184):
 
   ```
-  caffeinate -i .venv/bin/python scripts/session139_aifs_pull.py --pull --workers 4 --outdir ../MLwx-aifs-pull2
+  caffeinate -i .venv/bin/python scripts/session139b_aifs_pull.py --pull --workers 8 --outdir ../MLwx-aifs-pull2
   ```
 
   Run it again until it says "failed chunks none"; finished days are
@@ -77,13 +79,12 @@ SPEC 10.7). The look is spent. Any use carries F182.6's caveats.
   .venv/bin/python scripts/session139_aifs_pull.py --verify --outdir ../MLwx-aifs-pull2
   ```
 
-  It must say PASS. Cost: at least 122.5 GB of transfer, about 0.26 GB on
-  disk, about 11 h; a day or more if ECMWF throttles, as it did on
-  2026-12-26 (F183.8). `../MLwx-aifs-pull` stays read only.
+  It must say PASS. About 109 GB of transfer and 8 h were left, at a one-day
+  test's rate (F184.7). `../MLwx-aifs-pull` stays read only.
 
 ### Session order (D134.9)
 
-1. Session 139's review and commit, then the owner's pull.
+1. Session 139b's review and commit, then the owner restarts the pull (D135.5).
 2. Session 140: stage E's screen on development data, its lock, its table
    builder and its look script, all committed before any claim airport table
    is built. It can run while the pull does.
@@ -117,7 +118,7 @@ WeatherNext on hold (D107.4).
   (`tests/test_frozen_scripts.py`). SPEC 10's look and stage C's are not run
   again.
 - **Tests (D116.2):** `.venv/bin/python -m unittest discover -s tests`;
-  562 tests, about 60 s (one skipped when no YAML parser is installed).
+  574 tests, about 60 s (one skipped when no YAML parser is installed).
 
 ---
 
@@ -138,4 +139,4 @@ WeatherNext on hold (D107.4).
 
 ## Next
 
-**Next planning session:** Review session 139 and commit, then start the owner's AIFS pull. Then plan session 140 (stage E's screen and lock, D134), which can run while the pull does.
+**Next planning session:** Review session 139b and commit, then the owner restarts the pull with the new script. Then plan session 140 (stage E's screen and lock, D134), which can run while the pull does.

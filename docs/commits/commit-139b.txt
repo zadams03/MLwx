@@ -1,0 +1,23 @@
+Session 139b: a faster way to finish the second AIFS pull (D135, F184)
+
+D135 records the owner's decision of 2026-12-27. The second AIFS pull
+(D134.6) was losing whole days to HTTP 503 from ECMWF's AWS bucket: 59 of
+521 days were done by 11:07 UTC. Google Cloud holds a copy of the same
+open data. A test of 194 messages on five days gave the first pull's
+SHA-256 every time, with no refusal.
+
+scripts/session139b_aifs_pull.py takes each message from Google first and
+from AWS if Google fails. It keeps a message only if its SHA-256 equals
+the first pull's, and saves each one as it arrives, so a refused message
+costs only itself. Session 139's script is imported and not edited.
+Finished days are kept. Acceptance is unchanged: session 139's --verify
+must say PASS on the whole folder.
+
+Test days (2025-02-26, 2025-10-15, 2026-05-12): 12 cycles, 984 messages,
+0 gaps, 31,488 rows; --verify --partial PASS. Google served 5.4 messages
+a second with 8 workers. It has none of the files asked for on
+2025-02-26, so that day came from AWS, which tests the fallback. A run
+stopped partway fetched only what was missing.
+
+Tests: 574 run, 1 skipped, 0 failures. No value was scored, no model was
+fitted, and no existing script was edited.
