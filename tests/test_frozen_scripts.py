@@ -1,6 +1,6 @@
 """The frozen scripts' SHA-256 (DECISIONS D116.4; F163.4, register rows S02 to S04;
-the two session 129 scripts added by D125.4, register row TE02).
-Offline; reads only the twelve frozen scripts.
+the two session 129 scripts added by D125.4, register row TE02; stage E's by D136.12).
+Offline; reads only the fifteen frozen scripts.
 
 The scripts are never edited (D62.3(a), D70.6, D80.1); this test shows they
 have not changed. Each value is held as a constant (D98.2), with where it is
@@ -55,14 +55,22 @@ FROZEN_SHA256 = {
     # F183: the range test's scoring script (D129.9), taken after its gate passed in session 139
     "session139_range_score.py":
         "e87392b0bcadb6de1ad04d396aae248289f352c5e1ed1624a268181eaffeacc3",
+    # D136.12(e): stage E's core and its look; --build-claim and --look run in session 141 only if both equal these
+    "session140_stage_e.py":
+        "51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc",
+    "session140_stage_e_look.py":
+        "e4a55819aeef36f8a931bb0a85fea6afdf37e220177da371d755f60f5f7ba1ce",
+    # D136.12(d): the independent checker of stage E's look, frozen after its rehearsal agreed
+    "session140_independent_check.py":
+        "a387db9e8a548aa8dafe1f22e5d7e3b4185e619433f641ff36ff2f53b1ea3565",
 }
 
 
 class FrozenScripts(unittest.TestCase):
     """Each frozen script's SHA-256 equals its recorded value."""
 
-    def test_twelve_frozen_scripts(self):
-        self.assertEqual(len(FROZEN_SHA256), 12)
+    def test_fifteen_frozen_scripts(self):
+        self.assertEqual(len(FROZEN_SHA256), 15)
 
     def test_sha256_unchanged(self):
         for name, want in FROZEN_SHA256.items():

@@ -57,6 +57,9 @@ recorded fingerprint). Renaming or editing a script would break that chain.
 | `session129_stageb_gate.py` | the wrapper that runs session 86's gate again (F172.7) | D123.5, D125.4 |
 | `session137_aifs_look.py` | stage D's look on AIFS, run once in session 138 (F182) | D132.9 |
 | `session139_range_score.py` | the 8-in-10 range test's scoring script (F183); not yet run on live forecasts | D129.9, D134.7 |
+| `session140_stage_e.py` | stage E's core: the two corrected curves, the three ways to combine them, and the screen (F185) | D136.12 |
+| `session140_stage_e_look.py` | stage E's claim table builder and look (F185); not yet run at the claim airports | D136.10, D136.12 |
+| `session140_independent_check.py` | the independent checker of stage E's look (F185) | D136.12(d) |
 
 Some frozen scripts write to fixed, already-committed output files, so any
 re-run must happen in a clean clone (D62.3, D62.6).
@@ -163,6 +166,7 @@ re-run must happen in a clean clone (D62.3, D62.6).
 - **Session 138:** stage D's look on AIFS, run once with session 137's script, and an independent check of it: the inputs, persistence, the drift correction, the margins and the verdicts worked out again by code written without sight of the look script (`session138_independent_check.py`) (D133).
 - **Session 139:** the range test's scoring script, written, gated on spent data and frozen; its looks run later (`session139_range_score.py`); stage E's six claim airports drawn by a rule fixed beforehand (`session139_stage_e_draw.py`); and a second AIFS pull, for the 31 other live airports, built and tested on two days, with the full pull run by hand (`session139_aifs_pull.py`) (D134).
 - **Session 139b:** a faster way to finish the second AIFS pull: the same messages from Google's copy of ECMWF's open data first, from AWS if that fails, each saved as it arrives (`session139b_aifs_pull.py`) (D135).
+- **Session 140:** stage E screened and locked: three ways to combine the corrected GFS and corrected AIFS curves, compared at the six development airports, with the plain average chosen (`session140_stage_e.py`); the claim tables' builder and the look script, gated and frozen, to be run once later (`session140_stage_e_look.py`); and a checker written separately from the rules' text (`session140_independent_check.py`) (D136).
 - `../src/mlwx/`: the live tool's package (D103.3). It also holds the
   airport onboarding and refit of sessions 110 and 111.
 - `archive_decisions.py`: standing tool. Moves every DECISIONS entry outside the Live index to the archive and checks citations (D93.8). Run at the end of every session.

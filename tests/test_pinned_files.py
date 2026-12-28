@@ -41,6 +41,13 @@ PINNED_SHA256 = {
         "a8d3d1f6ca6842d170c4bd42fd88ece5d9a63b015d90c003c834322981423933",
 }
 
+# D136.14: the range test's frozen script (scripts/session139_range_score.py, F183.2) imports this file, so it
+# is held at its bytes until that script's looks are done. Separate from the live test's seven files above.
+RANGE_TEST_PINNED_SHA256 = {
+    "src/mlwx/ranges.py":
+        "096ddaae6cd5143ebd59d1e458fb946e7599cd7856289b2194008d284d2fe067",
+}
+
 # D125.4 (LS12): all 49 airports stay in gfs_airports.csv until both looks.
 AIRPORT_ROWS = 49
 
@@ -61,6 +68,17 @@ class PinnedFiles(unittest.TestCase):
         with open(ROOT / "src/mlwx/data/gfs_airports.csv", newline="") as fh:
             rows = list(csv.DictReader(fh))
         self.assertEqual(len(rows), AIRPORT_ROWS)
+
+
+class RangeTestPinnedFiles(unittest.TestCase):
+    """D136.14: the file the range test's frozen script imports is unchanged."""
+
+    def test_sha256_unchanged(self):
+        self.assertEqual(list(RANGE_TEST_PINNED_SHA256), ["src/mlwx/ranges.py"])
+        for path, want in RANGE_TEST_PINNED_SHA256.items():
+            with self.subTest(path=path):
+                have = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                self.assertEqual(have, want)
 
 
 if __name__ == "__main__":

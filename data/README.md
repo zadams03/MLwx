@@ -41,6 +41,9 @@ session hold one piece of work's outputs:
   figures are never results.
 - `session139_draw/`: which airports could be drawn for the combined GFS and AIFS forecast's test, and
   the six drawn.
+- `session140_stage_e/`: the screen that chose how to combine corrected GFS and corrected AIFS, the
+  code check of the look script, both on data already used (never results), and `claim_inputs.csv`,
+  the SHA-256 of every file the claim test will read.
 
 ## models/
 
@@ -72,6 +75,9 @@ Stage C's data is too large for git, so it lives elsewhere and is checked by SHA
 - **The claim airports' tables**, also in `MLwx-stagec/`: twelve files, two per claim airport
   (hours 0 to 24 and 25 to 48), built for stage C's claim test.
 
+Stage E's prediction files are in **`MLwx-stagee/`**, a folder beside the repo. Their SHA-256 are in
+`processed/session140_stage_e/screen.meta.txt` and `gate.meta.txt`.
+
 The data's sources and terms are in the root README's data credits section,
 [Data credits and terms](../README.md#data-credits-and-terms).
 
@@ -93,5 +99,6 @@ The data's sources and terms are in the root README's data credits section,
 | The Release `stagec-grib-pull-v1` and `MLwx-pull/` | F137 |
 | `MLwx-stagec/` and its SHA-256 file | D88.8, F138 |
 | `MLwx-pull-f025-048/` | D98, F147 |
+| `MLwx-stagee/`; stage E's screen and claim inputs | D136, F185 |
 | The claim airports' tables | D100, F149 |
 | The range script's code check; the six airports for the combined forecast's test | D129.9, D134.5, F183 |

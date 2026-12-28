@@ -1,0 +1,48 @@
+Session 140: stage E screened, the plain average of corrected GFS and AIFS chosen, and its claim test locked (D136, F185)
+
+D136 records the owner's decisions of 2026-12-28, before any blend was
+scored: F183 and F184 accepted, the second AIFS pull accepted, the three
+ways to combine the two corrected curves, the rules that choose one, and
+the lock, bar and expectations for the claim test.
+
+The screen, on the six development airports' spent data (build choices,
+never results):
+- The plain average (A) beats the GFS curve on the hourly rows (0.9481
+  against 1.0733, 11.66 % lower, 6 of 6 airports) and the AIFS curve on
+  the 6-hourly rows (0.8910 against 0.9293, 4.12 % lower, 5 of 6; not at
+  KDSM).
+- Learned weights (B) are 0.36 % better than A, under the 1 % the rule
+  needs. AIFS values as extra GFS inputs (C) are 4.41 % worse than A.
+  Neither is adopted.
+- A's daily maximum beats the GFS curve's (0.8933 against 1.0177, 6 of 6),
+  so it is in the claim.
+
+Locked for one look in session 141, at EHAM, KMIA, KSEA, OEJN, WSSS and
+SAEZ. Expected: hourly curve 6 of 6, daily maximum 6 of 6, and at least
+4 of 6 against the AIFS curve at 6-hourly steps.
+
+scripts/session140_stage_e.py (the core), session140_stage_e_look.py (the
+table builder and the look) and session140_independent_check.py are proved
+on spent data and frozen; fifteen scripts are now frozen. The builder
+reproduces session 136's tables byte for byte. The checker, written by a
+fresh agent from the rule texts, agrees on 42 of 42 bar rows and 18 of 18
+verdicts. The 3,701 files the claim test will read are recorded by
+SHA-256. No claim airport file was opened.
+
+Also: SPEC section 11; README and RESULTS now say that all the GFS data is
+from version 16; src/mlwx/ranges.py is pinned by a test.
+
+The planning chat's review recomputed methods A and B and the four
+comparisons the choice used from the saved predictions, with its own code:
+all equal.
+
+At the review the owner asked whether B should be chosen, since its MAE is
+lower, and kept A. A planning-chat check on the same spent data (two-week
+block bootstrap) puts B's hourly gain at 0.36 %, 95 % interval -0.12 to
++0.89, all of it from KDSM (without KDSM, B is 0.30 % worse). At the
+6-hourly steps alone B's gain is 1.77 %, +1.13 to +2.54. After the look,
+in a later session with its own entry, A and B are to be compared at the
+six claim airports as well, as evidence for the live tool and never as
+part of the claim. Session 141's entry records this.
+
+Tests: 629 run, 1 skipped, 0 failures. No 2026-27 value was scored.

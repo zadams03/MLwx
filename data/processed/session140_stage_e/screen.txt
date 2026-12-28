@@ -1,0 +1,175 @@
+Session 140 --screen (D136.5 to D136.8), 2026-12-28T11:47:36Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+BUILD-CHOICE SCORES ON SPENT DATA, never results (SPEC 2.5).
+
+Row counts (D136.6):
+  EGLC: test rows 66984; hourly set 66901; 6-hourly set 11628
+  LFPG: test rows 66984; hourly set 66692; 6-hourly set 11572
+  KDSM: test rows 66984; hourly set 66930; 6-hourly set 11644
+  YSDU: test rows 66984; hourly set 66285; 6-hourly set 11492
+  KRNO: test rows 66984; hourly set 66862; 6-hourly set 11636
+  KSFO: test rows 66984; hourly set 66862; 6-hourly set 11636
+  six airports: hourly set 400532; 6-hourly set 69608
+
+COMPARISONS D136.7 USED
+A against gfs_curve, hourly set
+  headline (unweighted mean of six airport MAEs): gfs_curve 1.0733017381852297, A 0.9481142692417688; reduction 11.6638 % -> part (a) yes (needs more than 1 %)
+  airports where A is lower: 6 of 6 -> part (b) yes (needs 4)
+    EGLC: gfs_curve 0.8407, A 0.7604, lower
+    LFPG: gfs_curve 0.9258, A 0.8071, lower
+    KDSM: gfs_curve 1.3372, A 1.0806, lower
+    YSDU: gfs_curve 1.1959, A 1.0860, lower
+    KRNO: gfs_curve 1.1522, A 1.0534, lower
+    KSFO: gfs_curve 0.9880, A 0.9012, lower
+  folds where A is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: gfs_curve 1.0525, A 0.9355, lower
+    2025-12..2026-03: gfs_curve 1.1567, A 1.0015, lower
+    2026-04..2026-07: gfs_curve 1.0108, A 0.9073, lower
+  D89.6: all three parts hold
+A against aifs_curve, 6-hourly set
+  headline (unweighted mean of six airport MAEs): aifs_curve 0.9292903987052825, A 0.8910115027846212; reduction 4.1192 % -> part (a) yes (needs more than 1 %)
+  airports where A is lower: 5 of 6 -> part (b) yes (needs 4)
+    EGLC: aifs_curve 0.7581, A 0.7176, lower
+    LFPG: aifs_curve 0.7922, A 0.7567, lower
+    KDSM: aifs_curve 0.9895, A 1.0160, not lower
+    YSDU: aifs_curve 1.0368, A 0.9995, lower
+    KRNO: aifs_curve 1.0989, A 0.9904, lower
+    KSFO: aifs_curve 0.9002, A 0.8660, lower
+  folds where A is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: aifs_curve 0.9174, A 0.8752, lower
+    2025-12..2026-03: aifs_curve 0.9916, A 0.9524, lower
+    2026-04..2026-07: aifs_curve 0.8789, A 0.8456, lower
+  D89.6: all three parts hold
+B against A, hourly set
+  headline (unweighted mean of six airport MAEs): A 0.9481142692417688, B 0.944675450633841; reduction 0.3627 % -> part (a) no (needs more than 1 %)
+  airports where B is lower: 4 of 6 -> part (b) yes (needs 4)
+    EGLC: A 0.7604, B 0.7588, lower
+    LFPG: A 0.8071, B 0.8045, lower
+    KDSM: A 1.0806, B 1.0461, lower
+    YSDU: A 1.0860, B 1.0920, not lower
+    KRNO: A 1.0534, B 1.0655, not lower
+    KSFO: A 0.9012, B 0.9012, lower
+  folds where B is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: A 0.9355, B 0.9324, lower
+    2025-12..2026-03: A 1.0015, B 0.9969, lower
+    2026-04..2026-07: A 0.9073, B 0.9047, lower
+  D89.6: not all three parts hold
+C against A, hourly set
+  headline (unweighted mean of six airport MAEs): A 0.9481142692417688, C 0.9899725712563714; reduction -4.4149 % -> part (a) no (needs more than 1 %)
+  airports where C is lower: 0 of 6 -> part (b) no (needs 4)
+    EGLC: A 0.7604, C 0.7779, not lower
+    LFPG: A 0.8071, C 0.8428, not lower
+    KDSM: A 1.0806, C 1.1493, not lower
+    YSDU: A 1.0860, C 1.1263, not lower
+    KRNO: A 1.0534, C 1.0861, not lower
+    KSFO: A 0.9012, C 0.9575, not lower
+  folds where C is lower: 0 of 3 -> part (c) no (needs 2)
+    2025-08..2025-11: A 0.9355, C 0.9931, not lower
+    2025-12..2026-03: A 1.0015, C 1.0503, not lower
+    2026-04..2026-07: A 0.9073, C 0.9263, not lower
+  D89.6: not all three parts hold
+
+DESCRIPTIVE: comparisons D136.7 did not use
+B against gfs_curve, hourly set (descriptive)
+  headline (unweighted mean of six airport MAEs): gfs_curve 1.0733017381852297, B 0.944675450633841; reduction 11.9842 % -> part (a) yes (needs more than 1 %)
+  airports where B is lower: 6 of 6 -> part (b) yes (needs 4)
+    EGLC: gfs_curve 0.8407, B 0.7588, lower
+    LFPG: gfs_curve 0.9258, B 0.8045, lower
+    KDSM: gfs_curve 1.3372, B 1.0461, lower
+    YSDU: gfs_curve 1.1959, B 1.0920, lower
+    KRNO: gfs_curve 1.1522, B 1.0655, lower
+    KSFO: gfs_curve 0.9880, B 0.9012, lower
+  folds where B is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: gfs_curve 1.0525, B 0.9324, lower
+    2025-12..2026-03: gfs_curve 1.1567, B 0.9969, lower
+    2026-04..2026-07: gfs_curve 1.0108, B 0.9047, lower
+  D89.6: all three parts hold
+B against aifs_curve, 6-hourly set (descriptive)
+  headline (unweighted mean of six airport MAEs): aifs_curve 0.9292903987052825, B 0.8752213619533311; reduction 5.8183 % -> part (a) yes (needs more than 1 %)
+  airports where B is lower: 6 of 6 -> part (b) yes (needs 4)
+    EGLC: aifs_curve 0.7581, B 0.7109, lower
+    LFPG: aifs_curve 0.7922, B 0.7441, lower
+    KDSM: aifs_curve 0.9895, B 0.9556, lower
+    YSDU: aifs_curve 1.0368, B 0.9869, lower
+    KRNO: aifs_curve 1.0989, B 0.9959, lower
+    KSFO: aifs_curve 0.9002, B 0.8579, lower
+  folds where B is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: aifs_curve 0.9174, B 0.8640, lower
+    2025-12..2026-03: aifs_curve 0.9916, B 0.9314, lower
+    2026-04..2026-07: aifs_curve 0.8789, B 0.8304, lower
+  D89.6: all three parts hold
+C against gfs_curve, hourly set (descriptive)
+  headline (unweighted mean of six airport MAEs): gfs_curve 1.0733017381852297, C 0.9899725712563714; reduction 7.7638 % -> part (a) yes (needs more than 1 %)
+  airports where C is lower: 6 of 6 -> part (b) yes (needs 4)
+    EGLC: gfs_curve 0.8407, C 0.7779, lower
+    LFPG: gfs_curve 0.9258, C 0.8428, lower
+    KDSM: gfs_curve 1.3372, C 1.1493, lower
+    YSDU: gfs_curve 1.1959, C 1.1263, lower
+    KRNO: gfs_curve 1.1522, C 1.0861, lower
+    KSFO: gfs_curve 0.9880, C 0.9575, lower
+  folds where C is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: gfs_curve 1.0525, C 0.9931, lower
+    2025-12..2026-03: gfs_curve 1.1567, C 1.0503, lower
+    2026-04..2026-07: gfs_curve 1.0108, C 0.9263, lower
+  D89.6: all three parts hold
+C against aifs_curve, 6-hourly set (descriptive)
+  headline (unweighted mean of six airport MAEs): aifs_curve 0.9292903987052825, C 0.9495817516249442; reduction -2.1835 % -> part (a) no (needs more than 1 %)
+  airports where C is lower: 2 of 6 -> part (b) no (needs 4)
+    EGLC: aifs_curve 0.7581, C 0.7417, lower
+    LFPG: aifs_curve 0.7922, C 0.8108, not lower
+    KDSM: aifs_curve 0.9895, C 1.1015, not lower
+    YSDU: aifs_curve 1.0368, C 1.0604, not lower
+    KRNO: aifs_curve 1.0989, C 1.0449, lower
+    KSFO: aifs_curve 0.9002, C 0.9382, not lower
+  folds where C is lower: 1 of 3 -> part (c) no (needs 2)
+    2025-08..2025-11: aifs_curve 0.9174, C 0.9593, not lower
+    2025-12..2026-03: aifs_curve 0.9916, C 1.0190, not lower
+    2026-04..2026-07: aifs_curve 0.8789, C 0.8704, lower
+  D89.6: not all three parts hold
+C against B, hourly set (descriptive)
+  headline (unweighted mean of six airport MAEs): B 0.944675450633841, C 0.9899725712563714; reduction -4.7950 % -> part (a) no (needs more than 1 %)
+  airports where C is lower: 0 of 6 -> part (b) no (needs 4)
+    EGLC: B 0.7588, C 0.7779, not lower
+    LFPG: B 0.8045, C 0.8428, not lower
+    KDSM: B 1.0461, C 1.1493, not lower
+    YSDU: B 1.0920, C 1.1263, not lower
+    KRNO: B 1.0655, C 1.0861, not lower
+    KSFO: B 0.9012, C 0.9575, not lower
+  folds where C is lower: 0 of 3 -> part (c) no (needs 2)
+    2025-08..2025-11: B 0.9324, C 0.9931, not lower
+    2025-12..2026-03: B 0.9969, C 1.0503, not lower
+    2026-04..2026-07: B 0.9047, C 0.9263, not lower
+  D89.6: not all three parts hold
+
+THE CHOICE (D136.7)
+  (1) A against both curves: yes, A is the method left
+  (2) B against A: no
+  (3) C against A: no
+  CHOSEN: A
+
+THE DAILY MAXIMUM (D136.8)
+  EGLC: days in the window 364, compared 363; without an observed maximum 0, without a blend maximum 1; dropped {'cycle outside the test year': 1, 'last hour after 2026-07-31T23:00': 1}
+  LFPG: days in the window 364, compared 362; without an observed maximum 1, without a blend maximum 1; dropped {'cycle outside the test year': 1, 'last hour after 2026-07-31T23:00': 1}
+  KDSM: days in the window 364, compared 364; without an observed maximum 0, without a blend maximum 0; dropped {'last hour after 2026-07-31T23:00': 1}
+  YSDU: days in the window 364, compared 359; without an observed maximum 5, without a blend maximum 0; dropped {'cycle outside the test year': 1, 'last hour after 2026-07-31T23:00': 1}
+  KRNO: days in the window 364, compared 363; without an observed maximum 1, without a blend maximum 0; dropped {'last hour after 2026-07-31T23:00': 1}
+  KSFO: days in the window 364, compared 363; without an observed maximum 1, without a blend maximum 0; dropped {'last hour after 2026-07-31T23:00': 1}
+A against gfs_curve, daily maximum
+  headline (unweighted mean of six airport MAEs): gfs_curve 1.017669768246761, A 0.8932733545832897; reduction 12.2237 % -> part (a) yes (needs more than 1 %)
+  airports where A is lower: 6 of 6 -> part (b) yes (needs 4)
+    EGLC: gfs_curve 0.8658, A 0.8123, lower
+    LFPG: gfs_curve 0.8866, A 0.7715, lower
+    KDSM: gfs_curve 1.3079, A 1.0374, lower
+    YSDU: gfs_curve 0.9484, A 0.8045, lower
+    KRNO: gfs_curve 0.8503, A 0.8174, lower
+    KSFO: gfs_curve 1.2470, A 1.1165, lower
+  folds where A is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: gfs_curve 0.9723, A 0.8591, lower
+    2025-12..2026-03: gfs_curve 1.1370, A 0.9869, lower
+    2026-04..2026-07: gfs_curve 0.9438, A 0.8340, lower
+  D89.6: all three parts hold
+  DAILY MAXIMUM IN THE CLAIM: yes
+
+DESCRIPTIVE: C and D (C without the seven AIFS inputs, D136.5(d)), headline MAE
+  hourly set: raw_gfs 1.5299, gfs_curve 1.0733, A 0.9481, B 0.9447, C 0.9900, D 1.0763
+  6-hourly set: raw_gfs 1.5378, raw_aifs 1.1877, gfs_curve 1.0815, aifs_curve 0.9293, A 0.8910, B 0.8752, C 0.9496, D 1.0772
+run time 247 s

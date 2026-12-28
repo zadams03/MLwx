@@ -1,0 +1,200 @@
+SESSION 140 OUTPUT: stage E screened on development data and locked (D136, F185). 2026-12-28. Offline. No commit.
+Every score is a build-choice score on spent data (SPEC 2.5), never a result. No claim airport file was opened.
+
+SUMMARY
+ 1. D136 recorded, byte-equal: PASS. Two small fixes (README and RESULTS sentence; ranges.py pinned): PASS.
+ 2. Core gate, 6 airports: GFS curve, AIFS curve, 38 end-of-window rows each: PASS.
+ 3. Screen, headline MAE, hourly set (400,532 rows): raw GFS 1.5299, GFS curve 1.0733, A 0.9481, B 0.9447, C 0.9900.
+    6-hourly set (69,608 rows): AIFS curve 0.9293, A 0.8910, B 0.8752, C 0.9496.
+ 4. D136.7: A beats both curves (11.66 % and 4.12 %); B against A 0.36 % (needs more than 1 %), no; C against A, no.
+    CHOSEN: A, the plain average.
+ 5. Daily maximum: A 0.8933 against the GFS curve's 1.0177 (12.22 % lower, 6 of 6, 3 of 3): in the claim.
+ 6. Look script: --build-check PASS (7 tables byte for byte); --gate PASS (18 of 18 equal to the screen).
+    Development verdicts: hourly 6 of 6, daily 6 of 6, 6-hourly 5 of 6 (KDSM fails, -2.671 %).
+ 7. Expected at the claim airports (D136.11): hourly 6 of 6, daily 6 of 6, 6-hourly at least 4 of 6.
+ 8. Claim inputs: 3,701 files recorded by hash. Refusals: 34 cases, PASS; flagless --look and --build-claim refused.
+ 9. Independent check --rehearse: PASS, 42 of 42 bar rows, 18 of 18 verdicts, largest difference 2.5e-14.
+10. Frozen scripts now fifteen. SPEC section 11 written; SPEC 3.4's span unchanged: PASS.
+11. Final suite: 629 run, 1 skipped, 0 failures (run as independent parts at the same time, not one discover call;
+    Step 0's single discover call and the parts both gave 574). Citations: 238 of 238 resolve; none doubled or out of order.
+12. DECISIONS.md 61,186 bytes (limit 80,000): PASS. STATUS.md 7,039 bytes. Scope list: no breach. New em-dashes: 0.
+Readings for the owner: F185.10. The two to note:
+  - The look and the checker treat a test row with incomplete GFS features differently (shift column only, not the bar).
+    If a claim airport has one, --claim would stop session 141. No development airport has one.
+  - Step 0 slip: a wildcard printed one data row each from six stage C claim airports' files (spent data; not used).
+Consistency findings: none. Open items: the checker point above, for the owner before the look.
+
+CHECKPOINTS (one per step, D93.11)
+
+Step 0. Preflight. HEAD a0ea2523c7026b0c028ee120cc4396231710c810; git status only the session prompt; suite 574 run, 1 skipped, 0 failures; SPEC 3.4 span 2,050 bytes, SHA-256 a02cbe9e...; no D136 or F185 opening line; no session140_* file and no ../MLwx-stagee; verify.txt says 2,084 of 2,084 cycles and ends VERIFY PASS; the six development prediction files and session 136's six tables have their recorded SHA-256. Files changed: none. PASS.
+  Slip, reported: the header check of ../MLwx-stagec/analysis112/ used a wildcard, so it hashed the six stage C claim airports' pred files too (EDDM, KORD, CYYZ, ZGSZ, ZUCK, NZWN) and printed the header and first data row of each (cycle 2024-08-01T00, lead 3). The prompt says those airports are not touched. Spent data; nothing was used from them. No stage E claim airport file was opened.
+Step 1. D136 copied to the end of DECISIONS.md with sed; diff and cmp equal; 0 em-dashes; earlier text unchanged. Files changed: DECISIONS.md. PASS.
+Step 2. README and RESULTS: one sentence each ("All the GFS data is from version 16."); tests/test_pinned_files.py: a second dictionary and a test for src/mlwx/ranges.py (D136.14); the file's tests pass. Files changed: README.md, RESULTS.md, tests/test_pinned_files.py. PASS.
+Step 3. scripts/session140_stage_e.py written; --gate PASS at 6 of 6: (a) 66,984 GFS rows per airport, none with incomplete features, baseline and curve all equal session 112's; (b) the AIFS baseline equals session 136's on every scored row, 1,536 of 1,536 cells per airport equal in n and MAE; (c) exactly 38 rows per airport with no blend, none for another reason. Run twice: the first run (also PASS) took 364 s because of a repeated set build; that was fixed, with method C's training rows made to keep a test-year row that has no AIFS row (no development airport has one), and the gate run again on the final script (68 s). No blend scored. Files changed: scripts/session140_stage_e.py. PASS.
+Step 4. tests/test_session140_stage_e.py, 36 tests on made-up values, all pass. Whole suite (run in independent parts at the same time, same tests): 611 run, 1 skipped, 1 failure: test_citations_real_files_resolve, on D136's forward citation of F185, accepted as expected within a session (D132.1, F183.9(6)); it must pass after Step 13. That run took 752 s because the computer slept during it. Files changed: tests/test_session140_stage_e.py. PASS.
+Step 5. --screen run once (247 s), after a dry run of its scoring and writing code on made-up data in a temporary folder. Hourly set 400,532 rows, 6-hourly set 69,608. Chosen: A (the plain average). Daily maximum in the claim: yes. Files written: data/processed/session140_stage_e/screen.txt, screen_scores.csv, screen_descriptive.csv, screen.meta.txt; ../MLwx-stagee/screen_pred_<ICAO>.csv.gz (six). PASS.
+Step 6. The branch: one method chosen (A), so Steps 7 to 11 are done.
+Step 7. scripts/session140_stage_e_look.py written. --build-check PASS: the six development tables from the first pull and EGLC's from the second equal session 136's byte for byte. --gate PASS (74 s): the blend's n and MAE equal the screen's at 18 of 18 (hourly, daily, 6-hourly). A first gate run, before EXPECTED was filled in, printed the verdicts and wrote nothing, by design; D136.11's rule on them gives hourly 6 of 6, daily 6 of 6, 6-hourly at least 4 of 6. Files written: data/processed/session140_stage_e/gate_bar.csv, gate_verdicts.csv, gate_days.csv, gate_descriptive.csv, gate.meta.txt; ../MLwx-stagee/gate_pred_<ICAO>.csv.gz (six). PASS.
+Step 8. data/processed/session140_stage_e/claim_inputs.csv: 3,701 files hashed as bytes (165,210,664 bytes), none opened; the 12 GFS tables equal session111_new_tables.csv. SHA-256 208b7875f11c23e70e51d3900ae667aa85880d87a83ab6bb8d26e0c4995f5289, held by the look script. Files changed: claim_inputs.csv, scripts/session140_stage_e_look.py. PASS.
+Step 9. tests/test_session140_look.py, 18 tests, all pass. --guard-check PASS, 34 cases (32 refusals, 2 controls). --look and --build-claim without their flags: both refused (exit 2) before any claim file was opened; nothing written. Rehearsal of the session 141 modes on EGLC (development, second pull) in a temporary folder with the refusals off: the claim builder's table equals session 136's EGLC table byte for byte; look_bar, look_days, look_descriptive and look_pred equal the gate's. Whole suite: 629 run, 1 skipped, 1 failure (the expected F185 citation). Files changed: tests/test_session140_look.py. PASS.
+Step 10. Frozen: scripts/session140_stage_e.py 51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc; scripts/session140_stage_e_look.py e4a55819aeef36f8a931bb0a85fea6afdf37e220177da371d755f60f5f7ba1ce; both in tests/test_frozen_scripts.py (fourteen), count and docstring corrected. The final look script's --gate gives the same bytes in all 10 files. Whole suite: 629 run, 1 skipped, 1 failure (the expected F185 citation). Files changed: tests/test_frozen_scripts.py. PASS.
+Step 11. scripts/session140_independent_check.py, written by a fresh agent from the rule texts, paths and column names only; it reports that it opened no script of this repo and no bar or verdict file. --rehearse PASS: 42 of 42 bar rows and 18 of 18 verdicts agree, every saved column equal, largest difference in any bar number 2.5e-14 (limit 1e-9). SHA-256 a387db9e8a548aa8dafe1f22e5d7e3b4185e619433f641ff36ff2f53b1ea3565, added to tests/test_frozen_scripts.py (fifteen). Files changed: scripts/session140_independent_check.py, tests/test_frozen_scripts.py. PASS.
+Step 12. SPEC: section 11 (60 lines of text), stage E's bullet and section 6's closing note. SPEC 3.4's span unchanged (2,050 bytes, same SHA-256). Lines for the new files in scripts/, tests/ and data/README.md. Files changed: SPEC.md, scripts/README.md, tests/README.md, data/README.md. PASS.
+Step 13. F185 written (21 lines). Files changed: DECISIONS.md. PASS.
+End steps. Live index as D136.16 (D93, D103, D105, D118, D132, D134, D136, F185); archive step PASS, 3 entries moved (D135, F183, F184), all four checks PASS; citations 0 unresolved; STATUS.md overwritten; suite 629 run, 1 skipped, 0 failures; the pull folders, MLwx-stagec and MLwx-live-build have no file newer than the prompt. Files changed: DECISIONS.md, DECISIONS-archive.md, STATUS.md.
+
+FULL DETAIL
+
+--- core --gate, final script
+SESSION 140 --gate (offline), 2026-12-28T11:16:49Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0; script SHA-256 51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc
+EGLC (37 s)
+  (a) GFS curve: test rows 66984, with incomplete features 0, predicted 66984; session 112's rows 66984, baseline and curve both equal 66984: PASS
+  (b) AIFS curve: scored rows 11628; session 136's 11628, baseline equal 11628; cells with equal n and MAE 1536 of 1536: PASS
+  (c) no blend because a step is valid after 2026-07-31T23:00: 38; for another reason: none; every other row has one: True; AIFS rows with no GFS row 0: PASS
+LFPG (37 s)
+  (a) GFS curve: test rows 66984, with incomplete features 0, predicted 66984; session 112's rows 66984, baseline and curve both equal 66984: PASS
+  (b) AIFS curve: scored rows 11572; session 136's 11572, baseline equal 11572; cells with equal n and MAE 1536 of 1536: PASS
+  (c) no blend because a step is valid after 2026-07-31T23:00: 38; for another reason: none; every other row has one: True; AIFS rows with no GFS row 0: PASS
+KDSM (37 s)
+  (a) GFS curve: test rows 66984, with incomplete features 0, predicted 66984; session 112's rows 66984, baseline and curve both equal 66984: PASS
+  (b) AIFS curve: scored rows 11644; session 136's 11644, baseline equal 11644; cells with equal n and MAE 1536 of 1536: PASS
+  (c) no blend because a step is valid after 2026-07-31T23:00: 38; for another reason: none; every other row has one: True; AIFS rows with no GFS row 0: PASS
+YSDU (36 s)
+  (a) GFS curve: test rows 66984, with incomplete features 0, predicted 66984; session 112's rows 66984, baseline and curve both equal 66984: PASS
+  (b) AIFS curve: scored rows 11492; session 136's 11492, baseline equal 11492; cells with equal n and MAE 1536 of 1536: PASS
+  (c) no blend because a step is valid after 2026-07-31T23:00: 38; for another reason: none; every other row has one: True; AIFS rows with no GFS row 0: PASS
+KRNO (37 s)
+  (a) GFS curve: test rows 66984, with incomplete features 0, predicted 66984; session 112's rows 66984, baseline and curve both equal 66984: PASS
+  (b) AIFS curve: scored rows 11636; session 136's 11636, baseline equal 11636; cells with equal n and MAE 1536 of 1536: PASS
+  (c) no blend because a step is valid after 2026-07-31T23:00: 38; for another reason: none; every other row has one: True; AIFS rows with no GFS row 0: PASS
+KSFO (28 s)
+  (a) GFS curve: test rows 66984, with incomplete features 0, predicted 66984; session 112's rows 66984, baseline and curve both equal 66984: PASS
+  (b) AIFS curve: scored rows 11636; session 136's 11636, baseline equal 11636; cells with equal n and MAE 1536 of 1536: PASS
+  (c) no blend because a step is valid after 2026-07-31T23:00: 38; for another reason: none; every other row has one: True; AIFS rows with no GFS row 0: PASS
+GATE: PASS at 6 airports (68 s)
+
+--- --screen: data/processed/session140_stage_e/screen.txt holds the full text
+
+--- look --build-check
+SESSION 140 --build-check (offline), 2026-12-28T11:54:27Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+  EGLC from ../MLwx-aifs-pull: 16636 rows; byte for byte equal to session 136's: True
+  LFPG from ../MLwx-aifs-pull: 16636 rows; byte for byte equal to session 136's: True
+  KDSM from ../MLwx-aifs-pull: 16636 rows; byte for byte equal to session 136's: True
+  YSDU from ../MLwx-aifs-pull: 16636 rows; byte for byte equal to session 136's: True
+  KRNO from ../MLwx-aifs-pull: 16636 rows; byte for byte equal to session 136's: True
+  KSFO from ../MLwx-aifs-pull: 16636 rows; byte for byte equal to session 136's: True
+  EGLC from ../MLwx-aifs-pull2: 16636 rows; byte for byte equal to session 136's: True
+BUILD-CHECK: PASS (18 s)
+build-check exit 0
+
+--- look --gate, final script
+SESSION 140 --gate (offline), 2026-12-28T11:59:44Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0. BUILD-CHOICE FIGURES ON SPENT DATA, never results (SPEC 2.5).
+1. the blend's n and MAE equal the screen's (hourly, daily and 6-hourly): 18 of 18
+2. D136.11's rule on these verdicts gives {'hourly': 6, 'daily': 6, '6-hourly': 4}; EXPECTED holds {'hourly': 6, 'daily': 6, '6-hourly': 4}
+  hourly EGLC PASS: raw_gfs n 66901, 0.7604 against 1.0410, +26.956 % (+0.2806 C) pass; gfs_curve n 66901, 0.7604 against 0.8407, +9.545 % (+0.0802 C) pass; persistence n 66856, 0.7604 against 2.3167, +67.177 % (+1.5563 C) pass
+  hourly LFPG PASS: raw_gfs n 66692, 0.8071 against 1.2319, +34.482 % (+0.4248 C) pass; gfs_curve n 66692, 0.8071 against 0.9258, +12.823 % (+0.1187 C) pass; persistence n 66442, 0.8071 against 2.6397, +69.423 % (+1.8326 C) pass
+  hourly KDSM PASS: raw_gfs n 66930, 1.0806 against 1.8257, +40.815 % (+0.7452 C) pass; gfs_curve n 66930, 1.0806 against 1.3372, +19.195 % (+0.2567 C) pass; persistence n 66914, 1.0806 against 4.4734, +75.844 % (+3.3928 C) pass
+  hourly YSDU PASS: raw_gfs n 66285, 1.0860 against 1.4643, +25.831 % (+0.3782 C) pass; gfs_curve n 66285, 1.0860 against 1.1959, +9.184 % (+0.1098 C) pass; persistence n 65635, 1.0845 against 3.1542, +65.617 % (+2.0697 C) pass
+  hourly KRNO PASS: raw_gfs n 66862, 1.0534 against 2.2775, +53.749 % (+1.2241 C) pass; gfs_curve n 66862, 1.0534 against 1.1522, +8.579 % (+0.0988 C) pass; persistence n 66778, 1.0540 against 2.7849, +62.154 % (+1.7309 C) pass
+  hourly KSFO PASS: raw_gfs n 66862, 0.9012 against 1.3387, +32.679 % (+0.4375 C) pass; gfs_curve n 66862, 0.9012 against 0.9880, +8.787 % (+0.0868 C) pass; persistence n 66778, 0.9013 against 1.6661, +45.904 % (+0.7648 C) pass
+  daily EGLC PASS: raw_gfs n 363, 0.8123 against 1.0124, +19.765 % (+0.2001 C) pass; gfs_curve n 363, 0.8123 against 0.8658, +6.182 % (+0.0535 C) pass; persistence n 363, 0.8123 against 2.5317, +67.915 % (+1.7194 C) pass
+  daily LFPG PASS: raw_gfs n 362, 0.7715 against 1.2054, +35.993 % (+0.4338 C) pass; gfs_curve n 362, 0.7715 against 0.8866, +12.985 % (+0.1151 C) pass; persistence n 361, 0.7727 against 2.9030, +73.382 % (+2.1303 C) pass
+  daily KDSM PASS: raw_gfs n 364, 1.0374 against 1.5478, +32.977 % (+0.5104 C) pass; gfs_curve n 364, 1.0374 against 1.3079, +20.684 % (+0.2705 C) pass; persistence n 364, 1.0374 against 5.2885, +80.385 % (+4.2512 C) pass
+  daily YSDU PASS: raw_gfs n 359, 0.8045 against 1.0881, +26.061 % (+0.2836 C) pass; gfs_curve n 359, 0.8045 against 0.9484, +15.166 % (+0.1438 C) pass; persistence n 354, 0.8101 against 3.4944, +76.818 % (+2.6843 C) pass
+  daily KRNO PASS: raw_gfs n 363, 0.8174 against 1.3398, +38.989 % (+0.5224 C) pass; gfs_curve n 363, 0.8174 against 0.8503, +3.870 % (+0.0329 C) pass; persistence n 362, 0.8192 against 3.4905, +76.530 % (+2.6713 C) pass
+  daily KSFO PASS: raw_gfs n 363, 1.1165 against 1.5702, +28.893 % (+0.4537 C) pass; gfs_curve n 363, 1.1165 against 1.2470, +10.462 % (+0.1305 C) pass; persistence n 362, 1.1129 against 2.5352, +56.103 % (+1.4223 C) pass
+  6-hourly EGLC PASS: aifs_curve n 11628, 0.7176 against 0.7581, +5.353 % (+0.0406 C) pass
+  6-hourly LFPG PASS: aifs_curve n 11572, 0.7567 against 0.7922, +4.479 % (+0.0355 C) pass
+  6-hourly KDSM FAIL: aifs_curve n 11644, 1.0160 against 0.9895, -2.671 % (-0.0264 C) FAIL
+  6-hourly YSDU PASS: aifs_curve n 11492, 0.9995 against 1.0368, +3.595 % (+0.0373 C) pass
+  6-hourly KRNO PASS: aifs_curve n 11636, 0.9904 against 1.0989, +9.879 % (+0.1086 C) pass
+  6-hourly KSFO PASS: aifs_curve n 11636, 0.8660 against 0.9002, +3.800 % (+0.0342 C) pass
+hourly: smallest of the 18 margins: KRNO against gfs_curve, +8.579 % (+0.0988 C)
+the blend beats raw GFS, persistence and the corrected GFS curve at 6 of 6 development airports, hourly curve, 2025-08-01 to 2026-07-31
+daily: smallest of the 18 margins: KRNO against gfs_curve, +3.870 % (+0.0329 C)
+the blend beats raw GFS, persistence and the corrected GFS curve at 6 of 6 development airports, daily maximum, 2025-08-01 to 2026-07-31
+6-hourly: smallest of the 6 margins: KDSM against aifs_curve, -2.671 % (-0.0264 C)
+it beats the corrected AIFS curve at 5 of 6, at 6-hourly steps
+Descriptive (D136.10(e)), never part of the bar: MAE (mean error, observation minus forecast)
+  EGLC: hourly raw 1.0410 (+0.1530), GFS curve 0.8407 (-0.0209), blend 0.7604 (-0.0121); blend at 6-hourly leads 0.7176 (-0.0088), between 0.7694 (-0.0127); daily blend 0.8123 (-0.0012)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 45; rows no persistence 45; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 1; days no persistence maximum 0; days no raw GFS maximum 0; days no usable observed maximum 0
+  LFPG: hourly raw 1.2319 (+0.2550), GFS curve 0.9258 (-0.0312), blend 0.8071 (-0.0031); blend at 6-hourly leads 0.7567 (-0.0083), between 0.8177 (-0.0020); daily blend 0.7715 (+0.0895)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 254; rows no persistence 254; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 1; days no persistence maximum 1; days no raw GFS maximum 0; days no usable observed maximum 1
+  KDSM: hourly raw 1.8257 (+0.4160), GFS curve 1.3372 (-0.0626), blend 1.0806 (-0.0275); blend at 6-hourly leads 1.0160 (-0.0263), between 1.0942 (-0.0277); daily blend 1.0374 (-0.0675)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 16; rows no persistence 16; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 0; days no raw GFS maximum 0; days no usable observed maximum 0
+  YSDU: hourly raw 1.4643 (-0.2886), GFS curve 1.1959 (+0.0380), blend 1.0860 (+0.0231); blend at 6-hourly leads 0.9995 (+0.0292), between 1.1042 (+0.0218); daily blend 0.8045 (+0.1848)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 661; rows no persistence 661; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 5; days no raw GFS maximum 0; days no usable observed maximum 5
+  KRNO: hourly raw 2.2775 (-0.7509), GFS curve 1.1522 (-0.0562), blend 1.0534 (-0.0170); blend at 6-hourly leads 0.9904 (-0.0096), between 1.0666 (-0.0186); daily blend 0.8174 (+0.1741)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 84; rows no persistence 84; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 1; days no raw GFS maximum 0; days no usable observed maximum 1
+  KSFO: hourly raw 1.3387 (-0.1144), GFS curve 0.9880 (-0.0257), blend 0.9012 (+0.0053); blend at 6-hourly leads 0.8660 (+0.0046), between 0.9086 (+0.0054); daily blend 1.1165 (+0.3137)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 84; rows no persistence 84; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 1; days no raw GFS maximum 0; days no usable observed maximum 1
+3. gate files were there: 10 of 10; the same bytes came out: True; nothing written
+GATE: PASS (82 s)
+gate exit 0
+
+--- look --guard-check
+SESSION 140 --guard-check: made-up files only; no claim file is opened
+  [ok] build: no flag: refused: --build-claim needs --confirm-build 141; got None
+  [ok] build: another session's flag: refused: --build-claim needs --confirm-build 141; got '140'
+  [ok] build: a development airport: refused: only the six claim airports, all six, once: ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']; got ['EGLC', 'KM
+  [ok] build: an airport used for another claim: refused: only the six claim airports, all six, once: ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']; got ['EHAM', 'KM
+  [ok] build: five of the six airports: refused: only the six claim airports, all six, once: ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']; got ['EHAM', 'KM
+  [ok] build: the core script is not the frozen one: refused: core.py has SHA-256 bfe74608013ea8fbf44f32b8c73b0425104dfb5a36c3b00661bdec0716506b5a, not the 0000000000000000
+  [ok] build: the look script is not the frozen one: refused: look.py has SHA-256 40ca50a53f46b7f15a1e83c7bc2fe4f53ff5973de468ebfae6aec5ebe8816a70, not the 0000000000000000
+  [ok] build: the core script has uncommitted changes: refused: core.py has uncommitted changes (D132.9(e))
+  [ok] build: the look script has uncommitted changes: refused: look.py has uncommitted changes (D132.9(e))
+  [ok] build: a script is not committed: refused: new.py is not committed (D132.9(e))
+  [ok] build: the inputs' record changed: refused: the claim inputs' record has SHA-256 d8a68357f40705851032b610c2e1e753596c9370b7b2f459ae2d26c399475e2d, not its
+  [ok] build: a claim input changed: refused: the claim input input.bin has SHA-256 7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1, not th
+  [ok] build: a claim input is missing: refused: the claim input input.bin has SHA-256 None, not the recorded 1e3fe10fda515d7916cd655608876ad7e8c9d65ec4293b6a5
+  [ok] build: a prediction file of the look is there: refused: an output is already there: ['look_pred_EHAM.csv.gz']
+  [ok] look: no flag: refused: --look needs --confirm-look 141; got None
+  [ok] look: another session's flag: refused: --look needs --confirm-look 141; got '140'
+  [ok] look: a development airport: refused: only the six claim airports, all six, once: ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']; got ['EGLC', 'KM
+  [ok] look: an airport used for another claim: refused: only the six claim airports, all six, once: ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']; got ['EHAM', 'KM
+  [ok] look: five of the six airports: refused: only the six claim airports, all six, once: ['EHAM', 'KMIA', 'KSEA', 'OEJN', 'WSSS', 'SAEZ']; got ['EHAM', 'KM
+  [ok] look: the core script is not the frozen one: refused: core.py has SHA-256 bfe74608013ea8fbf44f32b8c73b0425104dfb5a36c3b00661bdec0716506b5a, not the 0000000000000000
+  [ok] look: the look script is not the frozen one: refused: look.py has SHA-256 40ca50a53f46b7f15a1e83c7bc2fe4f53ff5973de468ebfae6aec5ebe8816a70, not the 0000000000000000
+  [ok] look: the core script has uncommitted changes: refused: core.py has uncommitted changes (D132.9(e))
+  [ok] look: the look script has uncommitted changes: refused: look.py has uncommitted changes (D132.9(e))
+  [ok] look: a script is not committed: refused: new.py is not committed (D132.9(e))
+  [ok] look: the inputs' record changed: refused: the claim inputs' record has SHA-256 d8a68357f40705851032b610c2e1e753596c9370b7b2f459ae2d26c399475e2d, not its
+  [ok] look: a claim input changed: refused: the claim input input.bin has SHA-256 7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1, not th
+  [ok] look: a claim input is missing: refused: the claim input input.bin has SHA-256 None, not the recorded 1e3fe10fda515d7916cd655608876ad7e8c9d65ec4293b6a5
+  [ok] look: a prediction file of the look is there: refused: an output is already there: ['look_pred_EHAM.csv.gz']
+  [ok] build: a claim table is there: refused: an output is already there: ['aifs_claim_EHAM.csv.gz']
+  [ok] look: an output of the look is there: refused: an output is already there: ['look_bar.csv']
+  [ok] look: no claim table has been built: refused: the claim tables' meta file is not there: --build-claim has not been run
+  [ok] look: a claim table changed: refused: WSSS's table has SHA-256 2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881, not its meta file's
+  [ok] build: nothing changed (control): not refused
+  [ok] look: nothing changed (control): not refused
+GUARD-CHECK: PASS, 34 cases
+guard-check exit 0
+
+--- flagless runs
+REFUSED: --look needs --confirm-look 141; got None
+look exit 2
+REFUSED: --build-claim needs --confirm-build 141; got None
+build-claim exit 2
+
+--- independent check --rehearse
+EGLC: 66984 rows, 66946 with a blend; days: 1 a forecast maximum missing, 12 before the first cycle, 363 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+LFPG: 66984 rows, 66946 with a blend; days: 1 a forecast maximum missing, 12 before the first cycle, 1 no observed maximum, 362 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+KDSM: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 364 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+YSDU: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 5 no observed maximum, 359 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+KRNO: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 1 no observed maximum, 363 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+KSFO: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 1 no observed maximum, 363 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+bar rows agreeing: 42 of 42
+verdicts agreeing: 18 of 18
+largest difference in any bar number: 2.5e-14
+INDEPENDENT CHECK: PASS
+
+--- final suite
+slowest: [('test_live.RunnerTests', 28.5), ('test_onboard.NewTrackerTests', 8.7), ('test_live.SnapshotTests', 8.2), ('test_live.DailyMaxTests', 7.7)]
+parts 58; ran 629; skipped 1; failing parts 0; 31.5 s

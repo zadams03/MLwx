@@ -1061,7 +1061,7 @@ These are the current honest edges of the work, not failures.
   different year.
 - **The AIFS result rests on one year.** It comes from one look at one year of runs, at six airports, and that year has now been used
   (section 7.6).
-- **GFS version 16 only.** All the data is from version 16. When GFS moves to version 17, the live tool keeps running under a
+- **GFS version 16 only.** All the GFS data is from version 16. When GFS moves to version 17, the live tool keeps running under a
   narrow rule (a fetch may change only if the physical quantity is identical), the models are not retrained, and the page marks
   those forecasts as not validated.
 - **The comparisons use spent years**, and the development airports flatter the method a little.

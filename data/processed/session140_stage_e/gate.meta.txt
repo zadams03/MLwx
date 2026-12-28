@@ -1,0 +1,15 @@
+Session 140 --gate, development airports, 2026-12-28T11:57:10Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+script scripts/session140_stage_e_look.py sha256 e2dc9da9def351008eb9da8559506bb77e6ce5908c1082759508821683a62263
+core scripts/session140_stage_e.py sha256 51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc
+method A; daily maximum in the claim True
+outputs:
+  data/processed/session140_stage_e/gate_bar.csv sha256 fd95b8ff1b81150e6574db8c06e613e53449432aaae4b559100cb62f9fd5e593
+  data/processed/session140_stage_e/gate_verdicts.csv sha256 f413390eba51563511581c276490075cc843b1561c0374ba7dd9693c270d5245
+  data/processed/session140_stage_e/gate_days.csv sha256 605c79ee7e9a53e00d7afae735e06b210b3404d4038f5728ee9d3fd76d0ca244
+  data/processed/session140_stage_e/gate_descriptive.csv sha256 ea0598500e27f09fe1c4bace457151b62bdc24a74ed8a5a27094fb2a096999b7
+  ../MLwx-stagee/gate_pred_EGLC.csv.gz sha256 2c5de73d20e9c3c923844390481006b8cad4fbdf1f75d80024d36f4b29cac811
+  ../MLwx-stagee/gate_pred_LFPG.csv.gz sha256 5d806c3301fb3611adacabec776cd4f91b3e33c15909dc3737f976b290732d15
+  ../MLwx-stagee/gate_pred_KDSM.csv.gz sha256 7fa2ad72ea546a45b5188e2dd420ac51570db351656adc3e75ce839b56dafc06
+  ../MLwx-stagee/gate_pred_YSDU.csv.gz sha256 c7ecc12759496cd0d0592943bf6ee4aec545ad35300a1f0ccb9c9cfd8c864a6a
+  ../MLwx-stagee/gate_pred_KRNO.csv.gz sha256 6d6debd5ea955f3fdff04eeb32cab4994e9da19a3c6747be80b36a3b85292c16
+  ../MLwx-stagee/gate_pred_KSFO.csv.gz sha256 bb04eabd1ae462a9b0490c05202e70b3e7f92e753c9cdbf3bd462d326e25080d

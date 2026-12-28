@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session, kept to about 10 KB
 (D133.7(f)). History of every earlier STATUS.md is in git._
 
-_Last updated: 27 December 2026, after session 139b._
+_Last updated: 28 December 2026, after session 140._
 
 ---
 
@@ -12,7 +12,7 @@ _Last updated: 27 December 2026, after session 139b._
 The end goal (D118.5): a live tool for ten or more airports that corrects
 every GFS run into an hourly curve to 48 hours ahead, plus the daily
 maximum. Version 1 is live and public. Stages A, C and D (on AIFS) are done;
-stages B, E and H are open.
+stage E's first step is locked, its look not run; stages B and H are open.
 
 ### What is live
 
@@ -47,6 +47,7 @@ ends. Period A ends at the last cycle before GFS v17, or on 2027-07-31.
   `scripts/session139_range_score.py`, gated, independently checked and
   frozen (F183.2 to F183.4). For each period it runs after the live test's
   look, on the observations that look saved; if the rows differ it stops.
+  `src/mlwx/ranges.py`, which it imports, is pinned until then (D136.14).
   What the look should know: F178.9.
 
 ### Stage D on AIFS: done
@@ -55,40 +56,37 @@ The AIFS curve passes at 6 of 6 new airports for AIFS, 2025-08-01 to
 2026-07-31; the smallest margin is +5.310 %, at SBGR against raw AIFS (F182,
 SPEC 10.7). The look is spent. Any use carries F182.6's caveats.
 
-### Stage E: open (D134)
+### Stage E: locked, its look not run (D134, D136, F185, SPEC 11)
 
-- Its first step combines corrected GFS and corrected AIFS. The owner's
-  rulings are D134.3, the defaults D134.4. Nothing has been scored.
-- **Claim airports, drawn once (D134.5, F183.5): EHAM, KMIA, KSEA, OEJN,
-  WSSS, SAEZ.** Until the look, only counts are read there. No claim airport
-  table is built before stage E's lock and its table builder are committed
-  (D134.9).
-- **The second AIFS pull (D134.6, D135): running, to be moved to a faster
-  script.** The owner started session 139's script on 2026-12-26; 59 of 521
-  days were done on 2026-12-27. After session 139b's commit, stop it with
-  Ctrl+C, then start (F184):
+- **The method:** the plain average, half and half, of the corrected GFS and
+  corrected AIFS curves at the 6-hourly leads, spread to every hour from 3 to
+  48 as a shift of the GFS curve. The daily maximum is read off it.
+- **The screen (development airports, spent data, never a result).** The
+  average beat both curves. Weights learned from past errors and AIFS values
+  as extra GFS inputs were not adopted. The daily maximum is in the claim.
+- **Claim airports, drawn once (D134.5): EHAM, KMIA, KSEA, OEJN, WSSS, SAEZ.**
+  No table is built there yet and no value has been read by this work.
+- **Expected (D136.11):** hourly curve 6 of 6; daily maximum 6 of 6; 6-hourly
+  steps against the AIFS curve at least 4 of 6.
+- **The second AIFS pull is accepted (D136.2).** `../MLwx-aifs-pull2` is read
+  only, like `../MLwx-aifs-pull`. Session 139's `--verify` is not run again:
+  it writes there. The pull is checked by the hashes in
+  `data/processed/session140_stage_e/claim_inputs.csv` (3,701 files).
+- **Scripts, frozen:** `scripts/session140_stage_e.py` (the core),
+  `scripts/session140_stage_e_look.py` (table builder and look) and
+  `scripts/session140_independent_check.py`. The first two must be committed
+  before the look will run.
+- **Session 141, in this order, each once (D136.12(f)):**
+  `session140_stage_e_look.py --build-claim --confirm-build 141`, then
+  `--pipeline-check`, then `--look --confirm-look 141`, then
+  `session140_independent_check.py --claim`. If it stops, nothing is fixed or
+  rerun without an owner's entry (D133.3).
 
-  ```
-  caffeinate -i .venv/bin/python scripts/session139b_aifs_pull.py --pull --workers 8 --outdir ../MLwx-aifs-pull2
-  ```
+### Session order (D136.15)
 
-  Run it again until it says "failed chunks none"; finished days are
-  skipped. Then:
-
-  ```
-  .venv/bin/python scripts/session139_aifs_pull.py --verify --outdir ../MLwx-aifs-pull2
-  ```
-
-  It must say PASS. About 109 GB of transfer and 8 h were left, at a one-day
-  test's rate (F184.7). `../MLwx-aifs-pull` stays read only.
-
-### Session order (D134.9)
-
-1. Session 139b's review and commit, then the owner restarts the pull (D135.5).
-2. Session 140: stage E's screen on development data, its lock, its table
-   builder and its look script, all committed before any claim airport table
-   is built. It can run while the pull does.
-3. Session 141: the pull checked, the claim tables built, then the look, once.
+1. Session 140's review and commit.
+2. Session 141: the claim tables, the pipeline check, the look, the
+   independent check and the finding.
 
 A GFS v17 Service Change Notice goes ahead of these. Later: stage F; a named
 stage H candidate, ranges that widen on uncertain days (D131.11, not opened);
@@ -114,11 +112,11 @@ WeatherNext on hold (D107.4).
 - **SPEC 3.4's span** is now lines 259 to 290: 2,050 bytes, SHA-256
   `a02cbe9e03b52d881fab01c7ec3c9612effdaa5d049e97cd0e0ba369803e9ef9`. Every
   SPEC edit checks it is unchanged (D115.4).
-- **Twelve frozen scripts** are never edited
+- **Fifteen frozen scripts** are never edited
   (`tests/test_frozen_scripts.py`). SPEC 10's look and stage C's are not run
   again.
 - **Tests (D116.2):** `.venv/bin/python -m unittest discover -s tests`;
-  574 tests, about 60 s (one skipped when no YAML parser is installed).
+  629 tests, about 70 s (one skipped when no YAML parser is installed).
 
 ---
 
@@ -127,8 +125,10 @@ WeatherNext on hold (D107.4).
 - **ANALYSIS.md's Part 1 captions (F176, D128.1).** The NBM grid read at
   KSFO's own position turns the curve's lead there into a deficit. Whether
   the captions change is for the owner.
-- **"All the data is from version 16" (F183.9(4)).** README's and RESULTS'
-  limitations say this; it is true of GFS only. For the owner.
+- **A checker mismatch that could stop session 141 (F185.10(4)).** Only if a
+  claim airport has a test row with incomplete GFS features; the look and the
+  checker treat that row's shift differently. The bar would not change. For
+  the owner, before the look.
 - **DWD's terms (F171.9).** They were read on a page that does not name
   MOSMIX. The reading (CC BY 4.0 with credit) is not confirmed with DWD.
 - **Station guidance in stage E (D121.3).** Parked. Any use first needs an
@@ -139,4 +139,4 @@ WeatherNext on hold (D107.4).
 
 ## Next
 
-**Next planning session:** Review session 139b and commit, then the owner restarts the pull with the new script. Then plan session 140 (stage E's screen and lock, D134), which can run while the pull does.
+**Next planning session:** Review session 140 and commit. Then plan session 141: the claim tables built by the committed builder, then stage E's look, once (D136.10, D136.15).

@@ -51,7 +51,7 @@ folders, deleted after), and finish in under a minute.
 
 `test_session129_stageb_gate.py`: the constants in session 86's gate wrapper against both DECISIONS files and the committed files, and session 86's own lookups run against them (D123.5).
 
-`test_pinned_files.py`: the seven files the live test's frozen scoring script imports or reads, held at their bytes at commit 3bf156f, and all 49 airports kept (D125.4).
+`test_pinned_files.py`: the seven files the live test's frozen scoring script imports or reads, held at their bytes at commit 3bf156f, and all 49 airports kept (D125.4); and the one file the range test's frozen script imports (D136.14).
 
 `test_stageb_rules.py`: stage B's rules through the frozen scripts' own code on made-up numbers: a tie fails, the day basis, "no verdict (0 days)", the split at a first GFS v17 cycle, the rows file's date checks; and the three `--guard-check` modes exit 0 (D73, D79).
 
@@ -78,6 +78,10 @@ folders, deleted after), and finish in under a minute.
 `test_session139_pull.py`: the second AIFS pull, offline: its 32 airports, the plan split that loses and repeats nothing, no web address outside the guard, and a changed message or control value found by the check (D134.6).
 
 `test_session139b_pull.py`: the faster second AIFS pull, offline with a made-up fetcher: Google asked first and AWS as the fallback, different bytes refused, a stopped day fetching only what is missing and ending with the same files, a cut-off line, days of session 139's script, and no address outside the two hosts and the guarded folder (D135).
+
+`test_session140_stage_e.py`: stage E's building blocks on made-up values: the shift from 6-hourly steps to hours, the learned weights against a hand calculation, the extra AIFS inputs, no training row from the future, the 1 percent rule at its edges, every branch of the choice, the daily maximum, and the airport guard (D136.3 to D136.8).
+
+`test_session140_look.py`: stage E's look script on made-up values: each part of each verdict, margins, the claim's sentences, the expectations, persistence at every lead, and every refusal (D136.10 to D136.12).
 
 `test_mosmix_saver.py`: the MOSMIX saver template with a fake DWD server: the listing, the file check, saving once, the manifest, the freshness rule for all stations and for each one, retries, the station list, and the workflow (its commit step run in a temporary repository, with and without `manifest/`) (D122).
 

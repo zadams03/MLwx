@@ -791,7 +791,10 @@ side, because both are time-critical.
 - **Stage E — blend and stack.** Combine the corrected models, with NBM
   as an input where it exists. This chooses which inputs go forward.
   Opened in DECISIONS D134, with corrected GFS and corrected AIFS only;
-  NBM is not in its first step. It gets a section of its own at its lock.
+  NBM is not in its first step. Three ways to combine the two were
+  screened at the six development airports, and the plain average was
+  chosen (DECISIONS D136, F185). Its first step is locked, with its claim
+  on six new airports; the look has not been run. Its design is section 11.
 - **Stage F — upgrade policy.** What happens when any weather model
   changes version, starting with GFS v17.
 - **Stage G — live product, version 1.** For every GFS cycle (four a
@@ -816,8 +819,8 @@ The former stages 3 to 6 are replaced (DECISIONS D72.10): former stage
 blend) is stages D and E; former stage 5 (widen the target, and the
 48-hour lead) is stage C; former stage 6 (live product) is stage G.
 
-*(Of the roadmap stages, stages C and D have sections of their own (9 and 10),
-each written at its lock (DECISIONS D82.5, D100, D132.11). Stage G has none: its
+*(Of the roadmap stages, stages C, D and E have sections of their own (9, 10 and
+11), each written at its lock (DECISIONS D82.5, D100, D132.11, D136.9). Stage G has none: its
 design stays in DECISIONS (D103, D105, D112.6, D117; DECISIONS D118.6).
 The others will not have one until the owner opens them. Stage 2 needs no section of its own,
 however many airports it comes to hold: the sections above are written
@@ -1364,3 +1367,74 @@ the bar: the daily maximum read from the four 6-hourly steps runs low at all
 six airports, and its MAE is higher than raw AIFS's at EPWA and KDAL
 (DECISIONS F182.4); the drift correction leaves the hourly MAE very slightly
 higher than the baseline's at EPWA, ZUUU and SBGR.
+
+---
+
+## 11. Stage E: corrected GFS and corrected AIFS combined (locked)
+
+This section is the design of stage E's first step, written at its lock
+(DECISIONS D134, D136). It combines stage C's corrected GFS curve (section 9)
+with stage D's corrected AIFS curve (section 10). The result is called the
+blend.
+
+**11.1 What it forecasts.** From every cycle (00, 06, 12 and 18 UTC), a 2 m
+temperature for every whole hour from 3 to 48 hours ahead, plus the daily
+maximum read off that hourly curve as in 9.1 (DECISIONS D134.3(b), D98.10).
+GFS and AIFS are paired by the same cycle (DECISIONS D134.4).
+
+**11.2 Data.** GFS as in 9.2 and AIFS as in 10.2, at the same four grid points
+per airport. The claim airports' AIFS values come from a second pull of the
+same messages, checked against the first (DECISIONS D134.6, D136.2). The
+observation is as in 9.2.
+
+**11.3 The method (DECISIONS D136.3 to D136.5(a)).**
+- The GFS curve: 9.3's method at leads 3 to 48. Its models are trained once, on
+  rows valid before 2025-08-01, and frozen.
+- The AIFS curve: 10.3's method unchanged, refit monthly, at leads 6 to 48
+  every 6 hours.
+- Both drift corrections start at zero at 2025-08-01T00:00.
+- At each 6-hourly lead the blend is the plain average of the two curves, half
+  and half. No weight is learned.
+- The shift is the blend minus the GFS curve at those leads. Between two of
+  them it is linear in lead; at leads 3 to 5 it is lead 6's. The hourly blend
+  is the GFS curve plus the shift.
+- A shift needs both of its steps. If one is missing, the hours that depend on
+  it have no value: they are dropped and counted, never filled (2.2).
+
+**11.4 How it was chosen.** On the six development airports (EGLC, LFPG, DSM,
+YSDU, RNO, KSFO), cycles 2025-08 to 2026-07, with 9.4's rule and rules fixed
+before any blend was scored (DECISIONS D136.6 to D136.8). The plain average
+beat the GFS curve on the hourly rows and the AIFS curve on the 6-hourly
+rows. Tried and not adopted: weights learned from past errors, and raw AIFS
+values as extra inputs to the GFS model (DECISIONS F185). The blend's daily
+maximum beat the GFS curve's by the same rule, so it is in the claim. These
+are build choices on spent data, never results (2.5).
+
+**11.5 The claim test (pre-registered, DECISIONS D136.10, D136.11).** On six new
+airports drawn by DECISIONS D134.5 (EHAM, KMIA, KSEA, OEJN, WSSS, SAEZ),
+never used for any build choice. One look, run once: cycles 2025-08-01 00z to
+2026-07-31 18z, nothing valid after 2026-07-31T23:00 UTC. Three verdicts per
+airport, each counted separately:
+- **Hourly curve (main).** The blend's MAE at leads 3 to 48 must be lower than
+  raw GFS's, the GFS curve's and persistence's (9.5's rule). Expected: 6 of 6.
+- **Daily maximum (main).** The same three parts, on the daily maximum.
+  Expected: 6 of 6.
+- **6-hourly steps (second).** The blend's MAE at leads 6 to 48 every 6 hours
+  must be lower than the AIFS curve's. Expected: at least 4 of 6.
+
+Each part compares the same rows on both sides. A tie fails, and so does a
+part with no rows; PASS needs every part. The claims are stated as "at N of 6
+new airports"; nothing is averaged across airports. The expectations follow a
+rule fixed before the screen: 6 of 6 if the verdict passes at all six
+development airports, otherwise at least 4 of 6.
+
+**11.6 Caveats (DECISIONS D136.13).** One year, one look, six airports. The GFS
+models are frozen at 2025-08-01 while the AIFS models are refit monthly, so
+some of the blend's gain may come from newer data. The first AIFS refits
+train on about 155 rows per model. AIFS v2 covers only 2026-05-12 to
+2026-07-31. The shift between 6-hourly steps is interpolated. AIFS reaches the
+archive about 1.5 hours after GFS, so a live blend would be issued later than
+today's curve (DECISIONS D134.4). OEJN and WSSS have sea in their grid box.
+The claim airports' observations to 2026-07-31 were used to fit the live GFS
+models, never scored. Build choices were made on six other airports, by
+rules written when the two curves' scores there were known, and no blend's.

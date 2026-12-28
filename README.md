@@ -226,7 +226,7 @@ https://zadams03.github.io/MLwx-live/.
 - **One test year at a time.** Each method rests on one held-out year per airport (two
   looks at San Francisco), and all of those years have now been used. A fresh test needs
   a new airport or a year that has not happened yet.
-- **GFS version 16 only.** All the data is from version 16. When GFS moves to version 17,
+- **GFS version 16 only.** All the GFS data is from version 16. When GFS moves to version 17,
   the models will not be retrained, and the page will mark those forecasts as not
   validated.
 - **Sea in the grid box.** Toronto, Shenzhen and Wellington have sea inside the GFS grid
