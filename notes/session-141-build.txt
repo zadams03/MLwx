@@ -1,0 +1,32 @@
+SESSION 141 --build-claim (offline), 2026-12-28T13:57:33Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0; counts only for rows valid on or after 2025-08-01
+  EHAM: 16636 rows; elevation constants {'aifs_344b2a77': -0.0775, 'aifs_d0b88101': -0.0775}; empty columns none
+    valid before 2025-08-01: rows 4956, every column 4956, with an observation 4932, complete case 4932, with persistence 4932
+    valid from 2025-08-01: rows 11680, every column 11680, with an observation 11664, complete case 11664, with persistence 11664
+    against the GFS tables: other observation 0; hours absent 0; test rows with no GFS row 0
+  KMIA: 16636 rows; elevation constants {'aifs_344b2a77': 0.0102, 'aifs_d0b88101': 0.0102}; empty columns none
+    valid before 2025-08-01: rows 4956, every column 4956, with an observation 4948, complete case 4948, with persistence 4948
+    valid from 2025-08-01: rows 11680, every column 11680, with an observation 11640, complete case 11640, with persistence 11640
+    against the GFS tables: other observation 0; hours absent 0; test rows with no GFS row 0
+  KSEA: 16636 rows; elevation constants {'aifs_344b2a77': -0.2717, 'aifs_d0b88101': -0.2717}; empty columns none
+    valid before 2025-08-01: rows 4956, every column 4956, with an observation 4956, complete case 4956, with persistence 4956
+    valid from 2025-08-01: rows 11680, every column 11680, with an observation 11664, complete case 11664, with persistence 11664
+    against the GFS tables: other observation 0; hours absent 0; test rows with no GFS row 0
+  OEJN: 16636 rows; elevation constants {'aifs_344b2a77': 0.2641, 'aifs_d0b88101': 0.2641}; empty columns none
+    valid before 2025-08-01: rows 4956, every column 4956, with an observation 4956, complete case 4956, with persistence 4956
+    valid from 2025-08-01: rows 11680, every column 11680, with an observation 11680, complete case 11680, with persistence 11680
+    against the GFS tables: other observation 0; hours absent 0; test rows with no GFS row 0
+  WSSS: 16636 rows; elevation constants {'aifs_344b2a77': -0.0203, 'aifs_d0b88101': -0.0203}; empty columns none
+    valid before 2025-08-01: rows 4956, every column 4956, with an observation 4956, complete case 4956, with persistence 4956
+    valid from 2025-08-01: rows 11680, every column 11680, with an observation 11680, complete case 11680, with persistence 11680
+    against the GFS tables: other observation 0; hours absent 0; test rows with no GFS row 0
+  SAEZ: 16636 rows; elevation constants {'aifs_344b2a77': 0.0016, 'aifs_d0b88101': 0.0016}; empty columns none
+    valid before 2025-08-01: rows 4956, every column 4956, with an observation 4956, complete case 4956, with persistence 4956
+    valid from 2025-08-01: rows 11680, every column 11680, with an observation 11656, complete case 11656, with persistence 11656
+    against the GFS tables: other observation 0; hours absent 0; test rows with no GFS row 0
+  table EHAM sha256 0c676a32eee87ad13a222d53602c85ee4c781d9b8f3f5c25fc2cfffec3b4ff68
+  table KMIA sha256 0738c5f89b8b55e14d27da32fa1e48dac48d2331df702c7547dacfc84c7c83c3
+  table KSEA sha256 38bd798508c12d3cec694945797e491b0bab19aa773ce17a680bb3e5b161630f
+  table OEJN sha256 d66bbf3b8abf2c594d637007df8276e07fc9e4aca74db5aea0862131ac2bc713
+  table WSSS sha256 5939369f696e3abea4153affcb666d4b3710925c050ac55ece4a474bad935b72
+  table SAEZ sha256 55806a942f36ba2358596e15765a28b6419a3cca64346a1f2b9b4e2311a7a500
+BUILD-CLAIM: done (20 s); table.meta.txt SHA-256 b30fa380c497383db8b62b3917c63a4177941559beb11d968b26a4b50dd73816

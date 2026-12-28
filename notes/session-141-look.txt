@@ -1,0 +1,42 @@
+SESSION 141 --look (D136.10), run once, 2026-12-28T13:58:07Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+hourly: smallest of the 18 margins: OEJN against gfs_curve, +5.883 % (+0.0469 C)
+the blend beats raw GFS, persistence and the corrected GFS curve at 6 of 6 new airports, hourly curve, 2025-08-01 to 2026-07-31
+hourly: expected 6 of 6: met
+daily: smallest of the 18 margins: OEJN against gfs_curve, +5.355 % (+0.0547 C)
+the blend beats raw GFS, persistence and the corrected GFS curve at 6 of 6 new airports, daily maximum, 2025-08-01 to 2026-07-31
+daily: expected 6 of 6: met
+6-hourly: smallest of the 6 margins: SAEZ against aifs_curve, -0.606 % (-0.0070 C)
+it beats the corrected AIFS curve at 4 of 6, at 6-hourly steps
+6-hourly: expected at least 4 of 6: met
+  hourly EHAM PASS: raw_gfs n 66777, 0.8201 against 1.0447, +21.495 % (+0.2246 C) pass; gfs_curve n 66777, 0.8201 against 0.9083, +9.710 % (+0.0882 C) pass; persistence n 66608, 0.8200 against 2.4748, +66.864 % (+1.6547 C) pass
+  hourly KMIA PASS: raw_gfs n 66805, 0.7745 against 1.1155, +30.565 % (+0.3409 C) pass; gfs_curve n 66805, 0.7745 against 0.8542, +9.328 % (+0.0797 C) pass; persistence n 66664, 0.7745 against 1.8581, +58.318 % (+1.0836 C) pass
+  hourly KSEA PASS: raw_gfs n 66823, 0.8799 against 1.5897, +44.654 % (+0.7099 C) pass; gfs_curve n 66823, 0.8799 against 0.9748, +9.742 % (+0.0950 C) pass; persistence n 66700, 0.8799 against 2.5401, +65.360 % (+1.6602 C) pass
+  hourly OEJN PASS: raw_gfs n 66930, 0.7505 against 1.9334, +61.182 % (+1.1829 C) pass; gfs_curve n 66930, 0.7505 against 0.7974, +5.883 % (+0.0469 C) pass; persistence n 66914, 0.7506 against 1.4630, +48.694 % (+0.7124 C) pass
+  hourly WSSS PASS: raw_gfs n 66938, 0.8728 against 1.2446, +29.872 % (+0.3718 C) pass; gfs_curve n 66938, 0.8728 against 0.9407, +7.217 % (+0.0679 C) pass; persistence n 66930, 0.8728 against 1.2314, +29.118 % (+0.3586 C) pass
+  hourly SAEZ PASS: raw_gfs n 66775, 1.2201 against 1.7530, +30.403 % (+0.5330 C) pass; gfs_curve n 66775, 1.2201 against 1.3786, +11.502 % (+0.1586 C) pass; persistence n 66604, 1.2195 against 3.5825, +65.959 % (+2.3630 C) pass
+  daily EHAM PASS: raw_gfs n 362, 0.6901 against 0.9209, +25.064 % (+0.2308 C) pass; gfs_curve n 362, 0.6901 against 0.7920, +12.869 % (+0.1019 C) pass; persistence n 361, 0.6864 against 2.6953, +74.534 % (+2.0089 C) pass
+  daily KMIA PASS: raw_gfs n 363, 0.7851 against 0.8943, +12.208 % (+0.1092 C) pass; gfs_curve n 363, 0.7851 against 0.8627, +8.987 % (+0.0775 C) pass; persistence n 362, 0.7870 against 1.8614, +57.722 % (+1.0744 C) pass
+  daily KSEA PASS: raw_gfs n 362, 0.8609 against 1.5246, +43.533 % (+0.6637 C) pass; gfs_curve n 362, 0.8609 against 1.0594, +18.734 % (+0.1985 C) pass; persistence n 360, 0.8617 against 3.2361, +73.373 % (+2.3744 C) pass
+  daily OEJN PASS: raw_gfs n 363, 0.9664 against 4.0554, +76.169 % (+3.0889 C) pass; gfs_curve n 363, 0.9664 against 1.0211, +5.355 % (+0.0547 C) pass; persistence n 363, 0.9664 against 2.0275, +52.335 % (+1.0611 C) pass
+  daily WSSS PASS: raw_gfs n 364, 0.8744 against 2.0204, +56.723 % (+1.1460 C) pass; gfs_curve n 364, 0.8744 against 1.0051, +13.005 % (+0.1307 C) pass; persistence n 364, 0.8744 against 1.1319, +22.750 % (+0.2575 C) pass
+  daily SAEZ PASS: raw_gfs n 362, 0.9045 against 1.6436, +44.967 % (+0.7391 C) pass; gfs_curve n 362, 0.9045 against 1.1485, +21.240 % (+0.2439 C) pass; persistence n 361, 0.9055 against 3.4515, +73.765 % (+2.5460 C) pass
+  6-hourly EHAM PASS: aifs_curve n 11628, 0.7826 against 0.8231, +4.922 % (+0.0405 C) pass
+  6-hourly KMIA FAIL: aifs_curve n 11604, 0.7412 against 0.7394, -0.239 % (-0.0018 C) FAIL
+  6-hourly KSEA PASS: aifs_curve n 11628, 0.8480 against 0.9023, +6.023 % (+0.0543 C) pass
+  6-hourly OEJN PASS: aifs_curve n 11644, 0.6948 against 0.7682, +9.558 % (+0.0734 C) pass
+  6-hourly WSSS PASS: aifs_curve n 11644, 0.8486 against 0.8521, +0.402 % (+0.0034 C) pass
+  6-hourly SAEZ FAIL: aifs_curve n 11620, 1.1694 against 1.1624, -0.606 % (-0.0070 C) FAIL
+Descriptive (D136.10(e)), never part of the bar: MAE (mean error, observation minus forecast)
+  EHAM: hourly raw 1.0447 (+0.0823), GFS curve 0.9083 (-0.0379), blend 0.8201 (-0.0424); blend at 6-hourly leads 0.7826 (-0.0429), between 0.8281 (-0.0423); daily blend 0.6901 (+0.0759)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 169; rows no persistence 169; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 1; days no persistence maximum 1; days no raw GFS maximum 0; days no usable observed maximum 1
+  KMIA: hourly raw 1.1155 (-0.6424), GFS curve 0.8542 (-0.0146), blend 0.7745 (-0.0147); blend at 6-hourly leads 0.7412 (-0.0161), between 0.7815 (-0.0144); daily blend 0.7851 (+0.4941)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 141; rows no persistence 141; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 1; days no raw GFS maximum 0; days no usable observed maximum 1
+  KSEA: hourly raw 1.5897 (+0.6656), GFS curve 0.9748 (-0.0164), blend 0.8799 (+0.0034); blend at 6-hourly leads 0.8480 (+0.0053), between 0.8866 (+0.0030); daily blend 0.8609 (+0.1237)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 123; rows no persistence 123; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 2; days no raw GFS maximum 0; days no usable observed maximum 2
+  OEJN: hourly raw 1.9334 (+1.4952), GFS curve 0.7974 (+0.0499), blend 0.7505 (+0.0058); blend at 6-hourly leads 0.6948 (+0.0049), between 0.7622 (+0.0060); daily blend 0.9664 (+0.4163)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 16; rows no persistence 16; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 1; days no persistence maximum 0; days no raw GFS maximum 0; days no usable observed maximum 0
+  WSSS: hourly raw 1.2446 (+0.6912), GFS curve 0.9407 (+0.0230), blend 0.8728 (+0.0024); blend at 6-hourly leads 0.8486 (+0.0052), between 0.8779 (+0.0018); daily blend 0.8744 (+0.4659)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 8; rows no persistence 8; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 1; days in the test year 364; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 0; days no raw GFS maximum 0; days no usable observed maximum 0
+  SAEZ: hourly raw 1.7530 (-0.1440), GFS curve 1.3786 (+0.0009), blend 1.2201 (-0.0094); blend at 6-hourly leads 1.1694 (-0.0010), between 1.2307 (-0.0112); daily blend 0.9045 (+0.2255)
+    counted: rows in the test year 66984; rows no blend: a step it needs is valid after 2026-07-31T23:00 38; rows no observation 171; rows no persistence 171; days dropped: cycle outside the test year 1; days dropped: last hour after 2026-07-31T23:00 2; days in the test year 363; days no GFS curve maximum 0; days no blend maximum 0; days no persistence maximum 1; days no raw GFS maximum 0; days no usable observed maximum 1
+LOOK: done, spent (75 s)

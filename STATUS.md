@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session, kept to about 10 KB
 (D133.7(f)). History of every earlier STATUS.md is in git._
 
-_Last updated: 28 December 2026, after session 140._
+_Last updated: 28 December 2026, after session 141._
 
 ---
 
@@ -12,7 +12,8 @@ _Last updated: 28 December 2026, after session 140._
 The end goal (D118.5): a live tool for ten or more airports that corrects
 every GFS run into an hourly curve to 48 hours ahead, plus the daily
 maximum. Version 1 is live and public. Stages A, C and D (on AIFS) are done;
-stage E's first step is locked, its look not run; stages B and H are open.
+stage E's first step has had its one look (F186), not yet written into SPEC,
+RESULTS or README; stages B and H are open.
 
 ### What is live
 
@@ -56,37 +57,37 @@ The AIFS curve passes at 6 of 6 new airports for AIFS, 2025-08-01 to
 2026-07-31; the smallest margin is +5.310 %, at SBGR against raw AIFS (F182,
 SPEC 10.7). The look is spent. Any use carries F182.6's caveats.
 
-### Stage E: locked, its look not run (D134, D136, F185, SPEC 11)
+### Stage E: its look is run and spent (D136, D137, F186, SPEC 11)
 
 - **The method:** the plain average, half and half, of the corrected GFS and
   corrected AIFS curves at the 6-hourly leads, spread to every hour from 3 to
   48 as a shift of the GFS curve. The daily maximum is read off it.
-- **The screen (development airports, spent data, never a result).** The
-  average beat both curves. Weights learned from past errors and AIFS values
-  as extra GFS inputs were not adopted. The daily maximum is in the claim.
-- **Claim airports, drawn once (D134.5): EHAM, KMIA, KSEA, OEJN, WSSS, SAEZ.**
-  No table is built there yet and no value has been read by this work.
-- **Expected (D136.11):** hourly curve 6 of 6; daily maximum 6 of 6; 6-hourly
-  steps against the AIFS curve at least 4 of 6.
-- **The second AIFS pull is accepted (D136.2).** `../MLwx-aifs-pull2` is read
-  only, like `../MLwx-aifs-pull`. Session 139's `--verify` is not run again:
-  it writes there. The pull is checked by the hashes in
-  `data/processed/session140_stage_e/claim_inputs.csv` (3,701 files).
-- **Scripts, frozen:** `scripts/session140_stage_e.py` (the core),
-  `scripts/session140_stage_e_look.py` (table builder and look) and
-  `scripts/session140_independent_check.py`. The first two must be committed
-  before the look will run.
-- **Session 141, in this order, each once (D136.12(f)):**
-  `session140_stage_e_look.py --build-claim --confirm-build 141`, then
-  `--pipeline-check`, then `--look --confirm-look 141`, then
-  `session140_independent_check.py --claim`. If it stops, nothing is fixed or
-  rerun without an owner's entry (D133.3).
+- **The three results,** at six new airports (EHAM, KMIA, KSEA, OEJN, WSSS,
+  SAEZ), 2025-08-01 to 2026-07-31, counted separately:
+  - Hourly curve: smallest margin +5.883 % (+0.0469 C), OEJN, against the GFS
+    curve. The blend beats raw GFS, persistence and the corrected GFS curve
+    at 6 of 6 (expected 6 of 6: met).
+  - Daily maximum: smallest margin +5.355 % (+0.0547 C), OEJN, against the GFS
+    curve. The blend beats the same three at 6 of 6 (expected 6 of 6: met).
+  - 6-hourly steps: smallest margin -0.606 % (-0.0070 C), SAEZ, against the
+    AIFS curve. The blend beats the corrected AIFS curve at 4 of 6; KMIA and
+    SAEZ fail (expected at least 4 of 6: met).
+- **The independent check passed:** 42 of 42 bar rows, 18 of 18 verdicts.
+- **The look is spent and is not run again.** Any use of the result carries
+  D136.13's caveats. SPEC, RESULTS and README do not hold it yet (session
+  142).
+- `../MLwx-aifs-pull` and `../MLwx-aifs-pull2` are read only. Session 139's
+  `--verify` is not run again: it writes there.
 
-### Session order (D136.15)
+### Session order (D137.5)
 
-1. Session 140's review and commit.
-2. Session 141: the claim tables, the pipeline check, the look, the
-   independent check and the finding.
+1. Session 141's review and commit.
+2. Session 142: stage E's result folded into SPEC (11.7 and the stage E
+   bullet), RESULTS and README.
+3. In session 142 too if the owner's rulings are collected beforehand,
+   otherwise later: the plain average (A) against learned weights (B) at the
+   six claim airports (D137.4). Descriptive only, and only after its own
+   DECISIONS entry, written before any of its scores. It changes no verdict.
 
 A GFS v17 Service Change Notice goes ahead of these. Later: stage F; a named
 stage H candidate, ranges that widen on uncertain days (D131.11, not opened);
@@ -113,8 +114,8 @@ WeatherNext on hold (D107.4).
   `a02cbe9e03b52d881fab01c7ec3c9612effdaa5d049e97cd0e0ba369803e9ef9`. Every
   SPEC edit checks it is unchanged (D115.4).
 - **Fifteen frozen scripts** are never edited
-  (`tests/test_frozen_scripts.py`). SPEC 10's look and stage C's are not run
-  again.
+  (`tests/test_frozen_scripts.py`). Stage C's, D's and E's looks are not
+  run again.
 - **Tests (D116.2):** `.venv/bin/python -m unittest discover -s tests`;
   629 tests, about 70 s (one skipped when no YAML parser is installed).
 
@@ -125,10 +126,6 @@ WeatherNext on hold (D107.4).
 - **ANALYSIS.md's Part 1 captions (F176, D128.1).** The NBM grid read at
   KSFO's own position turns the curve's lead there into a deficit. Whether
   the captions change is for the owner.
-- **A checker mismatch that could stop session 141 (F185.10(4)).** Only if a
-  claim airport has a test row with incomplete GFS features; the look and the
-  checker treat that row's shift differently. The bar would not change. For
-  the owner, before the look.
 - **DWD's terms (F171.9).** They were read on a page that does not name
   MOSMIX. The reading (CC BY 4.0 with credit) is not confirmed with DWD.
 - **Station guidance in stage E (D121.3).** Parked. Any use first needs an
@@ -139,4 +136,4 @@ WeatherNext on hold (D107.4).
 
 ## Next
 
-**Next planning session:** Review session 140 and commit. Then plan session 141: the claim tables built by the committed builder, then stage E's look, once (D136.10, D136.15).
+**Next planning session:** Review session 141 and commit. Then plan session 142 (D137.5), collecting the owner's rulings for the comparison of A and B (D137.4) in one round.

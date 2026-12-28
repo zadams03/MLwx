@@ -1,0 +1,39 @@
+SESSION 141 OUTPUT: stage E's look at the six claim airports, run once (D137, F186). 2026-12-28, offline.
+
+SUMMARY
+Done: D137 recorded; six claim AIFS tables built; pipeline check; the look; the independent check; F186; file lists; STATUS; archive step.
+Results (counted separately, never averaged across airports; D136.13's caveats apply):
+  Hourly curve    6 of 6 PASS; smallest margin +5.883 % (+0.0469 C), OEJN, against the GFS curve. Expected 6 of 6: met.
+  Daily maximum   6 of 6 PASS; smallest margin +5.355 % (+0.0547 C), OEJN, against the GFS curve. Expected 6 of 6: met.
+  6-hourly steps  4 of 6 PASS; smallest margin -0.606 % (-0.0070 C), SAEZ, against the AIFS curve; KMIA also fails (-0.239 %, -0.0018 C). Expected at least 4 of 6: met.
+Counts against D137.3: all as expected, none differs.
+Checks:
+  Step 0 preflight PASS. Step 1 D137 byte-equal PASS. Step 2 build exit 0 PASS. Step 3 PIPELINE-CHECK PASS. Step 4 look exit 0 PASS.
+  Step 5 INDEPENDENT CHECK PASS: 42 of 42 bar rows, 18 of 18 verdicts; D137.2's exception not needed.
+  Step 6 F186's numbers against the files: 214 checks, 0 bad. PASS
+  Tests at the end: 629 run, 1 skipped, 0 failures. PASS (see the note on how they were run, below)
+  Archive step: 4 of 4 checks PASS; moved D132 and F185. Citations: 238 of 238 resolved; 0 doubled; 0 out of order. PASS
+  Sizes: DECISIONS.md 61,331 bytes (limit 80,000); STATUS.md 6,819 bytes. SPEC 3.4's span unchanged.
+  Scope list (git status --porcelain): only listed files changed or new, plus the prompt itself. PASS. The three scripts keep F185.9's SHA-256.
+Readings for the owner: F186.9. The main one: three of the six 6-hourly differences (KMIA, SAEZ, WSSS) are under 0.01 C in size; no interval was computed.
+Consistency findings (reported, not fixed):
+  (1) data/README.md's session140_stage_e/ line says claim_inputs.csv lists every file the claim test "will read"; the test has now been run.
+  (2) test_stagec.py cannot be run alone unless MLWX_LIBOMP_PATH_SET is set: an old script it imports restarts Python. The full suite is not affected.
+  (3) SPEC 11, RESULTS and README do not hold the result yet, as planned (session 142).
+Open items: STATUS.md. Not committed.
+
+NOTE ON THE TESTS
+Before Step 1 the suite was run by CLAUDE.md's command: 629 run, 1 skipped, 0 failures, 69.9 s. At the end the same discovery was run one file at a time, four files at once (38 s): 26 files gave 602 run, 1 skipped, 0 failures, and test_stagec.py stopped before any test (finding 2). It was run again with MLWX_LIBOMP_PATH_SET=1: 27 run, 0 failures. 602 + 27 = 629. CLAUDE.md's single command was not run again at the end.
+
+LOGS: notes/session-141-build.txt, -pipeline.txt, -look.txt, -check.txt (each the whole log of its one run).
+
+CHECKPOINTS
+Step 0 (preflight): HEAD 7b86356c, tree clean but for the prompt; suite 629 run, 1 skipped, 0 failures; no D137, F186 or session 141 output; the three scripts, claim_inputs.csv and the four gate CSV files have their recorded SHA-256; Python 3.12.2, numpy 2.5.2, lightgbm 4.7.0; SPEC 3.4's span unchanged. Files changed: none. PASS.
+Step 1 (D137): copied with sed to the end of DECISIONS.md, byte-equal by diff and cmp, 0 em-dashes. Files changed: DECISIONS.md, this file. PASS.
+Step 2 (claim tables, once): exit 0, 20 s. Six tables and table.meta.txt written. At every airport 16,636 rows, 4,956 valid before 2025-08-01 and 11,680 from it; other observation 0, hours absent 0, test rows with no GFS row 0; empty columns none. Files: data/processed/session141_stage_e/ (7), notes/session-141-build.txt. PASS.
+Step 3 (pipeline check, once): exit 0, PIPELINE-CHECK: PASS; nothing chosen or changed from it. Files: notes/session-141-pipeline.txt. PASS.
+Step 4 (the look, once): exit 0, 75 s. Four look CSV files and look.meta.txt written, six look_pred files in ../MLwx-stagee; 42 bar rows, 18 verdicts. Hourly 6 of 6, daily maximum 6 of 6, 6-hourly steps 4 of 6. Every count equals D137.3's. Files: data/processed/session141_stage_e/ (5 more), ../MLwx-stagee/look_pred_*.csv.gz (6), notes/session-141-look.txt. PASS.
+Step 5 (independent check, once): checker's SHA-256 a387db9e... as F185.9; exit 0, INDEPENDENT CHECK: PASS, 42 of 42 bar rows, 18 of 18 verdicts, all seven columns equal with 0 one-sided rows, largest difference in a bar number 4.6e-14. D137.2's exception not needed. Files: notes/session-141-check.txt. PASS.
+Step 6 (F186): appended to DECISIONS.md, 34 lines, 0 em-dashes. A separate throwaway parser compared its numbers with look_bar.csv, look_verdicts.csv, look_descriptive.csv and the files' own SHA-256: 214 checks, 0 bad. F186.6's counts were written by script from look_descriptive.csv and read against the look's log. Files changed: DECISIONS.md. PASS.
+Step 7 (file lists): scripts/README.md (the look script's row; a Session 141 bullet), data/README.md (session141_stage_e/ line, look.meta.txt, the last table's row). PASS.
+End steps: STATUS overwritten; Live index as D137.6; archive step moved D132 and F185, its 4 checks PASS; tests, citations, scope and size checks as in the summary. Files changed: STATUS.md, DECISIONS.md, DECISIONS-archive.md, this file. PASS.

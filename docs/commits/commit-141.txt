@@ -1,0 +1,45 @@
+Session 141: stage E's look, run once: the GFS and AIFS blend passes at 6 of 6 new airports, hourly curve and daily maximum, and beats the AIFS curve at 4 of 6 (D137, F186)
+
+D137 records the owner's decisions of 2026-12-28, before the claim tables
+were built: F185 accepted, how a known difference between the look and its
+checker would be handled (it did not arise), the counts expected, and the
+plain average kept over learned weights.
+
+The look, at EHAM, KMIA, KSEA, OEJN, WSSS and SAEZ, 2025-08-01 to
+2026-07-31. The blend is the plain average of the corrected GFS and
+corrected AIFS curves. Three verdicts, counted separately and never
+averaged across airports:
+- Hourly curve, leads 3 to 48: smallest margin +5.883 % (+0.0469 C), OEJN,
+  against the GFS curve. The blend beats raw GFS, persistence and the
+  corrected GFS curve at 6 of 6. Expected 6 of 6: met.
+- Daily maximum: smallest margin +5.355 % (+0.0547 C), OEJN, against the
+  GFS curve. It beats the same three at 6 of 6. Expected 6 of 6: met.
+- 6-hourly steps, against the corrected AIFS curve: smallest margin
+  -0.606 % (-0.0070 C), SAEZ. It passes at 4 of 6; KMIA (-0.239 %) and
+  SAEZ fail. Expected at least 4 of 6: met, with none to spare. The two
+  failures and the pass at WSSS (+0.402 %) are all under 0.01 C in size.
+
+So the blend is clearly better than corrected GFS alone at these airports,
+while its gain over corrected AIFS alone, at AIFS's own steps, is small or
+absent at three of the six. No interval was computed for any margin.
+
+Caveats (D136.13): one year, one look, six airports. The AIFS models are
+refit monthly and the GFS models are not, so some of the gain may come from
+newer data. AIFS arrives about 1.5 hours after GFS, so a live blend would
+be issued later than today's curve.
+
+Checks: the claim tables, the pipeline check, the look and the independent
+checker were each run once, with session 140's frozen scripts unchanged.
+The checker agrees on 42 of 42 bar rows and 18 of 18 verdicts. The planning
+chat's review recomputed the drift corrections, the blend and all 42 bar
+rows with its own code, taking the saved baselines and the saved daily
+maxima as given: all equal. Neither check tests the model fits; session
+140's gate does. Every count was as expected.
+
+The look is spent and is not run again. SPEC, RESULTS and README do not
+hold the result yet: that is session 142. A comparison of the plain average
+and learned weights at the same airports may follow there under its own
+entry. It is descriptive and changes no verdict (D137.4).
+
+D132 and F185 moved to the archive. Tests: 629 run, 1 skipped, 0 failures.
+No 2026-27 value was scored.

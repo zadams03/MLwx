@@ -1,0 +1,16 @@
+EHAM: 66984 rows, 66946 with a blend; days: 1 a forecast maximum missing, 12 before the first cycle, 1 no observed maximum, 362 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+KMIA: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 1 no observed maximum, 363 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+KSEA: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 2 no observed maximum, 362 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+OEJN: 66984 rows, 66946 with a blend; days: 1 a forecast maximum missing, 12 before the first cycle, 363 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+WSSS: 66984 rows, 66946 with a blend; days: 12 before the first cycle, 364 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+SAEZ: 66984 rows, 66946 with a blend; days: 13 before the first cycle, 1 no observed maximum, 362 used
+    largest difference (rows with a value on one side only): obs 0.0e+00 (0), gfs_curve 0.0e+00 (0), aifs_curve 0.0e+00 (0), blend_6hourly 0.0e+00 (0), shift 0.0e+00 (0), blend 0.0e+00 (0), persistence 0.0e+00 (0)
+bar rows agreeing: 42 of 42
+verdicts agreeing: 18 of 18
+largest difference in any bar number: 4.6e-14
+INDEPENDENT CHECK: PASS

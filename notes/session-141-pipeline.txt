@@ -1,0 +1,8 @@
+SESSION 141 --pipeline-check (D132.9(c)): rows valid before 2025-08-01 only; nothing is chosen from it
+  EHAM: raw AIFS, leads 6 to 24: n 2474, mean error +0.9917 C, MAE 1.3153 C
+  KMIA: raw AIFS, leads 6 to 24: n 2482, mean error +0.4062 C, MAE 0.7930 C
+  KSEA: raw AIFS, leads 6 to 24: n 2486, mean error +1.2142 C, MAE 1.4245 C
+  OEJN: raw AIFS, leads 6 to 24: n 2486, mean error +1.4169 C, MAE 1.6107 C
+  WSSS: raw AIFS, leads 6 to 24: n 2486, mean error +0.2128 C, MAE 1.0211 C
+  SAEZ: raw AIFS, leads 6 to 24: n 2486, mean error +0.4044 C, MAE 1.2397 C
+PIPELINE-CHECK: PASS

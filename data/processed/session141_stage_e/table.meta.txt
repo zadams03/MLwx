@@ -1,0 +1,9 @@
+Session 141 claim AIFS tables (D136.12(f)), 2026-12-28T13:57:53Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+script scripts/session140_stage_e_look.py sha256 e4a55819aeef36f8a931bb0a85fea6afdf37e220177da371d755f60f5f7ba1ce
+claim inputs data/processed/session140_stage_e/claim_inputs.csv sha256 208b7875f11c23e70e51d3900ae667aa85880d87a83ab6bb8d26e0c4995f5289
+table EHAM sha256 0c676a32eee87ad13a222d53602c85ee4c781d9b8f3f5c25fc2cfffec3b4ff68
+table KMIA sha256 0738c5f89b8b55e14d27da32fa1e48dac48d2331df702c7547dacfc84c7c83c3
+table KSEA sha256 38bd798508c12d3cec694945797e491b0bab19aa773ce17a680bb3e5b161630f
+table OEJN sha256 d66bbf3b8abf2c594d637007df8276e07fc9e4aca74db5aea0862131ac2bc713
+table WSSS sha256 5939369f696e3abea4153affcb666d4b3710925c050ac55ece4a474bad935b72
+table SAEZ sha256 55806a942f36ba2358596e15765a28b6419a3cca64346a1f2b9b4e2311a7a500

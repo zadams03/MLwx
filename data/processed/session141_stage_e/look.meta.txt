@@ -1,0 +1,15 @@
+Session 141 --look, stage E's claim airports, 2026-12-28T13:59:19Z; python 3.12.2, numpy 2.5.2, lightgbm 4.7.0
+script scripts/session140_stage_e_look.py sha256 e4a55819aeef36f8a931bb0a85fea6afdf37e220177da371d755f60f5f7ba1ce
+core scripts/session140_stage_e.py sha256 51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc
+method A; daily maximum in the claim True
+outputs:
+  data/processed/session141_stage_e/look_bar.csv sha256 a5baf37e00c54d9a0ce0a6975dd73f368d65bcc5b06abf87fb0c0057f25122e0
+  data/processed/session141_stage_e/look_verdicts.csv sha256 a327f542f535a763ddaf75257d4c926994fbba2853a3163b6021cf3c1ce83f8b
+  data/processed/session141_stage_e/look_days.csv sha256 3774fed16b0c24746d1abd1b206ea4b26536aa3687a9d21cfc488f0ce30824e0
+  data/processed/session141_stage_e/look_descriptive.csv sha256 f56267cb6f0eff718548fc2c5ae0c33bceaddc7a783d470c996de7934c748508
+  ../MLwx-stagee/look_pred_EHAM.csv.gz sha256 f29da548532c1e36ba49e692d785d23f55772f6d53474194fa11b388e897b45c
+  ../MLwx-stagee/look_pred_KMIA.csv.gz sha256 22e0e6dacecab232d48e2afd9c1d90369796bb0242e288630aee30251868839a
+  ../MLwx-stagee/look_pred_KSEA.csv.gz sha256 af75c28e53b3086f7d70eb931226a51c19568401f9590c373e7ec99ddc600c00
+  ../MLwx-stagee/look_pred_OEJN.csv.gz sha256 60d1d8442a50bf72bdbcf9181779fd5985560df76aba97b0d82d4a449209d6e7
+  ../MLwx-stagee/look_pred_WSSS.csv.gz sha256 265d0937e1f5ffefa4ba58917e319b5392047fcd57fc10981e162d314c7b0b64
+  ../MLwx-stagee/look_pred_SAEZ.csv.gz sha256 201cef8689227cf53c8109368077ac4979bae6748888fb5e5dc4e3c445c3b913
