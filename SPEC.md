@@ -800,10 +800,12 @@ side, because both are time-critical.
   once, on six new airports. The blend beats raw GFS, persistence and the
   corrected GFS curve at 6 of 6, for the hourly curve and for the daily
   maximum. At 6-hourly steps it beats the corrected AIFS curve at 4 of 6
-  (DECISIONS F186). Its design and result are section 11. Next is a live
-  version of the blend beside today's curve (DECISIONS D138.8).
+  (DECISIONS F186). Its design and result are section 11. A live version of
+  the blend, beside today's curve, is designed in DECISIONS D139, and its own
+  test on 2026-27 is pre-registered there (11.9).
 - **Stage F — upgrade policy.** What happens when any weather model
-  changes version, starting with GFS v17.
+  changes version, starting with GFS v17. Its rules for GFS and AIFS are in
+  DECISIONS D139.3 and D139.5.
 - **Stage G — live product, version 1.** For every GFS cycle (four a
   day), a corrected hourly curve at leads 3 to 48 and each local day's
   maximum, a prediction log that is never edited, a simple page, and
@@ -1492,3 +1494,19 @@ airports, 3 of 3 folds. They fail, so they are dropped and the live blend uses
 the plain average (DECISIONS D138.4). With 95 % intervals for luck within the
 year, the blend's margin over the AIFS curve lies above zero at EHAM, KSEA and
 OEJN and includes zero at KMIA, WSSS and SAEZ.
+
+**11.9 The live blend and its 2026-27 test (pre-registered, DECISIONS D139).**
+The live blend is 11.3's method at the 49 live airports: the logged corrected
+GFS curve, whose models stay frozen, and an AIFS curve refit monthly. It is a
+second output, logged separately; today's curve does not change. If AIFS has
+not come by 20 hours after a cycle starts, that cycle has no blend: nothing is
+filled. The test scores the blend as issued, from its first live cycle to
+2027-07-31, in two periods split at the first operational GFS v17 cycle, with
+11.5's three verdicts per airport. The GFS curve and the AIFS curve in the bar
+are the logged ones. It is reported for two groups: the 12 airports of stage E
+(six development, six claim) and the other 37. Expected before v17, at the 12:
+hourly curve 12 of 12; daily maximum at least 10; 6-hourly steps at least 7.
+Nothing is expected at the 37 or after v17. No accuracy figure is computed
+before its look. The daily maximum is the read-off plus a running correction
+(weight 0.02), chosen on spent data at the 12 airports of stage E (DECISIONS
+F188); 11.7's claim is about the read-off.

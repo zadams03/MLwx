@@ -1,0 +1,25 @@
+Session 143 daily maximum (D139.7), 2026-12-29T21:08:38Z; python 3.12.2; numpy 2.5.2
+script scripts/session143_daily_max.py sha256 e7c0577f7aac31bf059f8c6ff54be38af441e5f2b2100f3388465d6968a62748
+imported scripts/session142_fill_and_weights.py sha256 6990ae8695bfe54e4196965a57f8f5ef0376b960cf53a5226d6dace264c721dd
+imported scripts/session140_stage_e.py sha256 51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc
+inputs:
+  ../MLwx-stagee/screen_pred_EGLC.csv.gz sha256 436e4591059c5e62146327e61d39e799cededd0d0a229bd8e94a0b3f182ff77e
+  ../MLwx-stagee/screen_pred_LFPG.csv.gz sha256 1776a17e89f63e0408be9fff27102391e232483607ed4a309c109eca4d3d633e
+  ../MLwx-stagee/screen_pred_KDSM.csv.gz sha256 60e6aafde64190c4fde52ca12ff3ed59f4d17b76ed00ff73537131120d74d57a
+  ../MLwx-stagee/screen_pred_YSDU.csv.gz sha256 8e039e7895f50ed88333336a2eacba0ab3926b6dd6d5f51d0c843f6fadfea053
+  ../MLwx-stagee/screen_pred_KRNO.csv.gz sha256 2b380331d0df759173437860b5b6b84cec0942ba4bf1523cc816a3bbf5b37c1a
+  ../MLwx-stagee/screen_pred_KSFO.csv.gz sha256 df12a0aed13f7cd4e6118a64a7c1c4010c738a3c1f2aaabb230e09a56c686c78
+  ../MLwx-stagee/look_pred_EHAM.csv.gz sha256 f29da548532c1e36ba49e692d785d23f55772f6d53474194fa11b388e897b45c
+  ../MLwx-stagee/look_pred_KMIA.csv.gz sha256 22e0e6dacecab232d48e2afd9c1d90369796bb0242e288630aee30251868839a
+  ../MLwx-stagee/look_pred_KSEA.csv.gz sha256 af75c28e53b3086f7d70eb931226a51c19568401f9590c373e7ec99ddc600c00
+  ../MLwx-stagee/look_pred_OEJN.csv.gz sha256 60d1d8442a50bf72bdbcf9181779fd5985560df76aba97b0d82d4a449209d6e7
+  ../MLwx-stagee/look_pred_WSSS.csv.gz sha256 265d0937e1f5ffefa4ba58917e319b5392047fcd57fc10981e162d314c7b0b64
+  ../MLwx-stagee/look_pred_SAEZ.csv.gz sha256 201cef8689227cf53c8109368077ac4979bae6748888fb5e5dc4e3c445c3b913
+  data/processed/session140_stage_e/screen_scores.csv sha256 f79c5e046b8714365336e2a3e528ddb7ce0097eee6a4154d384d1730678f082c
+  data/processed/session141_stage_e/look_bar.csv sha256 a5baf37e00c54d9a0ce0a6975dd73f368d65bcc5b06abf87fb0c0057f25122e0
+  data/processed/session141_stage_e/look_days.csv sha256 3774fed16b0c24746d1abd1b206ea4b26536aa3687a9d21cfc488f0ce30824e0
+outputs:
+  data/processed/session143_daily_max/scores.csv sha256 6eb7d29f1f262757f5afe24c251dbf8c8a862ea99c8d9456ca397a42e0a33198
+  data/processed/session143_daily_max/intervals.csv sha256 4b54ae782d6ad2f6b67acf244169b48b79c313867b69ce1a9e14b74343d2c6bb
+  data/processed/session143_daily_max/days.csv sha256 ab934b4f19c761294cf7897b014bb816cb47e9dd23990c8fd3cad09a0974b93d
+  data/processed/session143_daily_max/choice.txt sha256 6e1067ab709ecab7a8da7614e59b1c532996b16959fc74cda391a3f91482c9a8

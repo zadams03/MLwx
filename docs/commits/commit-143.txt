@@ -1,0 +1,42 @@
+Session 143: the live blend designed, its 2026-27 test locked, and its code built and gated; nothing is live yet (D139, F188)
+
+D139 records the owner's decisions of 2026-12-29, before any new score.
+This commit locks the live blend's own test on 2026-27 (D139.11): the
+forecasts as issued, at the 12 airports of stage E and the other 37
+separately, in two periods split at GFS v17, against raw GFS, persistence
+and the live GFS curve. No 2026-27 value has been scored in any test.
+
+The live blend covers all 49 live airports. Its AIFS models are refit every
+month, with at least 365 training rows in every model. If AIFS has not come
+by 20 hours after a cycle starts, that cycle has no blend. The GFS models
+stay as they are, also after v17, until a refit under its own entry beats
+them; one on v17 rows alone needs a full year of them.
+
+Chosen on spent data, never a result: the blend's daily maximum gets a
+running correction. Its mean absolute error over the 12 airports is 3.14 %
+lower, at 8 of 12 airports (the number the rule needs) and in 3 of 3 folds.
+Most of the gain is at KMIA and WSSS; at the six development airports it is
+0.11 % worse. The 2026-27 test judges it.
+
+Described on spent data: ECMWF has packed its open data more coarsely since
+2026-10-20, which changes the blend's hourly error by +0.013 %. Against
+ECMWF IFS, NBS, the NBM grid and MAV the blend's error is lower in all 30
+comparisons, which flatter it: it was chosen on these airports and this
+year (ANALYSIS 4.3).
+
+Built: the AIFS adapter, the monthly refit and the blend in src/mlwx, with
+a third line and a "Blend max" column on the page. Without a folder of AIFS
+models the runner's output is as before. Not tested: a fetch from GitHub
+Actions, and a full run with real monthly models.
+
+The live cycle 2026-12-02 00z was lost: no run came for almost a day. The
+runner's catch-up window is now 48 hours, live after the owner's redeploy.
+
+Corrected before commit, after the review: one new test read a folder
+outside the repo and failed in a clean clone; it is now offline.
+
+Next: the redeploy, the owner's AIFS pull from 2026-07-30, then session 144:
+the training tables, the first refit, the refit workflow, the template, a
+dry run and the test's scoring script.
+
+D138 and F187 moved to the archive. Tests: 701 run, 1 skipped, 0 failures.

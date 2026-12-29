@@ -9,7 +9,7 @@
 #   3. gets the frozen models (one Release asset, D103.5) from the private repo MODELS_REPO, read with the
 #      read-only token in the secret MODELS_TOKEN (D126.3; the job stops at once if the secret is empty),
 #      checked against the manifest SHA-256 held in the code;
-#   4. runs the runner: every cycle of the past 24 hours that has arrived and is not yet logged, in time order;
+#   4. runs the runner: every cycle of the past 48 hours that has arrived and is not yet logged, in time order;
 #   5. if anything besides last_run.at changed (a log or snapshot file, a stop, last_run.status), commits
 #      the log files, the observation snapshots (obs/, D105.7) and the tracker state (each log and
 #      snapshot file is written once and never edited), and pushes them; if the push did not land on main

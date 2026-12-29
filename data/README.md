@@ -48,6 +48,12 @@ session hold one piece of work's outputs:
   look's results.
 - `session142_stage_e/`: two other ways to fill the hours between the 6-hourly steps, and learned
   weights against the plain average, compared on data already used. Its figures are never results.
+- `session143_daily_max/`: whether the combined forecast's daily maximum gets a running correction,
+  chosen on data already used. Its figures are never results.
+- `session143_comparisons/`: the combined forecast against NBS, the NBM grid, MAV and ECMWF IFS, on data
+  already used; described in ANALYSIS.md 4.3.
+- `session143_precision/`: how coarsely ECMWF packs its AIFS files before and after 20 October 2026 (no
+  forecast value is kept), and what that does to the combined forecast on data already used.
 
 ## models/
 

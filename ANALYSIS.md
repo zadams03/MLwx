@@ -1742,3 +1742,66 @@ of the correction is a steady local bias that every run shares. The link runs mo
 (k_base); the drift tracker's part (b) shows little (-0.02 to +0.04). Nothing changes because of this; any use, for example
 as an input in a later stage, needs its own entry (D127.6(g)). Per period and breakdowns (lead, cycle hour,
 tercile of the size of k): `data/processed/session132_revision/stats.csv` and `breakdowns.csv`.
+
+### 4.3 The stage E blend against NBS, the NBM grid, MAV and ECMWF IFS (descriptive)
+
+The question (D139.8): on the airports and the year where the blend was built, how does it compare with forecasts
+other people issue? The blend is the plain average of the corrected GFS and corrected AIFS curves (SPEC 11.3).
+Description only: no formal test, no average over airports, and nothing changes because of it.
+
+Rows: cycles 2025-08-01T00 to 2026-07-31T18, where the observation, the blend, the GFS curve and the other forecast
+all have a value. Pairing, units, height treatment and each source's own daily maximum are session 114's, unchanged
+(D108). NBS, the NBM grid and MAV are compared at the three US airports, IFS at all six. The grids (IFS and the NBM
+grid) are read at the airport's own position (`iem`), as 4.1 shows why; the last column gives the same comparison
+read at GFS's point (`gfs`). NBS and MAV are station forecasts, so they have one reading.
+
+MAE (mean absolute error) and mean error (observation minus forecast) in degrees C. The margin is 1 minus the
+blend's MAE over the other forecast's; above zero means the blend is better. Brackets: 95 % interval by D138.6's
+method (blocks of 14 dates), which describes luck within this one year.
+
+| source | airport | output | n | MAE, blend | MAE, GFS curve | MAE, source | mean error: blend, GFS curve, source | blend's margin over the source | read at GFS's point: source's MAE; margin |
+|---|---|---|---|---|---|---|---|---|---|
+| ECMWF IFS | EGLC | hourly | 23,272 | 0.751 | 0.840 | 0.956 | -0.01, -0.02, +0.45 | +21.4 % [+16.7, +26.0] | 0.960; +21.8 % |
+| ECMWF IFS | EGLC | daily max | 363 | 0.812 | 0.866 | 0.922 | -0.00, -0.03, +0.37 | +11.9 % [+1.5, +21.9] | 0.945; +14.1 % |
+| ECMWF IFS | LFPG | hourly | 23,168 | 0.799 | 0.931 | 1.226 | -0.00, -0.03, +0.91 | +34.8 % [+30.1, +38.9] | 1.263; +36.8 % |
+| ECMWF IFS | LFPG | daily max | 362 | 0.772 | 0.887 | 1.244 | +0.09, +0.02, +1.03 | +38.0 % [+29.2, +45.1] | 1.275; +39.5 % |
+| ECMWF IFS | KDSM | hourly | 23,280 | 1.062 | 1.338 | 1.460 | -0.03, -0.06, +0.45 | +27.3 % [+22.7, +31.4] | 1.467; +27.6 % |
+| ECMWF IFS | KDSM | daily max | 364 | 1.037 | 1.308 | 1.281 | -0.07, -0.15, +0.37 | +19.0 % [+10.5, +26.6] | 1.287; +19.4 % |
+| ECMWF IFS | YSDU | hourly | 23,056 | 1.071 | 1.201 | 1.307 | +0.03, +0.04, -0.25 | +18.1 % [+13.5, +22.3] | 1.308; +18.2 % |
+| ECMWF IFS | YSDU | daily max | 359 | 0.805 | 0.948 | 1.356 | +0.18, +0.18, +1.07 | +40.7 % [+33.4, +45.7] | 1.409; +42.9 % |
+| ECMWF IFS | KRNO | hourly | 23,264 | 1.043 | 1.154 | 2.017 | -0.01, -0.05, +0.77 | +48.3 % [+42.6, +52.9] | 1.958; +46.7 % |
+| ECMWF IFS | KRNO | daily max | 363 | 0.817 | 0.850 | 1.806 | +0.17, +0.12, +1.68 | +54.7 % [+47.6, +60.9] | 1.832; +55.4 % |
+| ECMWF IFS | KSFO | hourly | 23,272 | 0.886 | 0.984 | 1.137 | +0.00, -0.03, +0.57 | +22.1 % [+15.9, +27.4] | 1.086; +18.5 % |
+| ECMWF IFS | KSFO | daily max | 363 | 1.117 | 1.247 | 1.837 | +0.31, +0.27, +1.48 | +39.2 % [+29.3, +47.4] | 1.327; +15.9 % |
+| NBS | KDSM | hourly | 21,777 | 1.071 | 1.359 | 1.206 | -0.03, -0.06, -0.11 | +11.2 % [+6.0, +15.3] |  |
+| NBS | KDSM | daily max | 362 | 1.036 | 1.305 | 1.368 | -0.06, -0.14, -0.16 | +24.2 % [+15.2, +32.1] |  |
+| NBS | KRNO | hourly | 21,792 | 1.045 | 1.164 | 1.199 | -0.01, -0.05, +0.11 | +12.8 % [+6.7, +18.1] |  |
+| NBS | KRNO | daily max | 361 | 0.819 | 0.852 | 0.919 | +0.17, +0.11, -0.50 | +10.9 % [-1.7, +20.1] |  |
+| NBS | KSFO | hourly | 21,784 | 0.892 | 0.998 | 0.966 | +0.00, -0.03, -0.09 | +7.6 % [+3.6, +12.2] |  |
+| NBS | KSFO | daily max | 361 | 1.117 | 1.248 | 1.304 | +0.31, +0.27, -0.55 | +14.3 % [+1.3, +25.0] |  |
+| NBM grid | KDSM | hourly | 58,066 | 1.059 | 1.305 | 1.204 | -0.02, -0.05, -0.17 | +12.1 % [+7.1, +15.8] | 1.247; +15.1 % |
+| NBM grid | KDSM | daily max | 364 | 1.037 | 1.308 | 1.417 | -0.07, -0.15, -0.34 | +26.8 % [+18.1, +34.0] | 1.462; +29.0 % |
+| NBM grid | KRNO | hourly | 58,006 | 1.029 | 1.126 | 1.449 | -0.01, -0.05, +0.32 | +29.0 % [+24.2, +32.7] | 1.388; +25.9 % |
+| NBM grid | KRNO | daily max | 363 | 0.817 | 0.850 | 0.930 | +0.17, +0.12, -0.43 | +12.1 % [+2.2, +20.8] | 0.869; +5.9 % |
+| NBM grid | KSFO | hourly | 58,010 | 0.886 | 0.968 | 0.967 | +0.01, -0.02, -0.01 | +8.4 % [+4.6, +12.7] | 1.309; +32.4 % |
+| NBM grid | KSFO | daily max | 363 | 1.117 | 1.247 | 1.307 | +0.31, +0.27, -0.50 | +14.6 % [+2.1, +24.9] | 2.019; +44.7 % |
+| MAV | KDSM | hourly | 21,807 | 1.071 | 1.360 | 1.426 | -0.03, -0.06, -0.09 | +24.9 % [+20.5, +28.7] |  |
+| MAV | KDSM | daily max | 363 | 1.034 | 1.305 | 1.577 | -0.07, -0.16, -0.57 | +34.4 % [+25.2, +40.2] |  |
+| MAV | KRNO | hourly | 21,792 | 1.045 | 1.165 | 1.123 | -0.01, -0.05, -0.26 | +6.9 % [+1.8, +11.7] |  |
+| MAV | KRNO | daily max | 362 | 0.817 | 0.848 | 1.251 | +0.17, +0.11, -1.05 | +34.7 % [+24.6, +43.7] |  |
+| MAV | KSFO | hourly | 21,799 | 0.892 | 0.997 | 1.059 | +0.00, -0.03, -0.12 | +15.7 % [+11.0, +20.6] |  |
+| MAV | KSFO | daily max | 362 | 1.109 | 1.240 | 1.588 | +0.30, +0.26, -1.09 | +30.2 % [+19.0, +38.4] |  |
+
+These figures flatter the blend: it was chosen on these same airports and this same year. It has one year only. NBS
+has one more hour of data than the blend in most runs (D108.4(a)), which is not adjusted for. With that said:
+
+- The blend's MAE is lower than the other forecast's in all 30 comparisons of the main reading, and the interval lies
+  above zero in 29. The exception is NBS's daily maximum at KRNO (+10.9 %, interval -1.7 to +20.1).
+- The narrowest margins are hourly: MAV at KRNO (+6.9 %), NBS at KSFO (+7.6 %) and the NBM grid at KSFO (+8.4 %).
+- The GFS curve alone has a lower MAE than the other forecast in 24 of the 30. The six where it does not are hourly NBS
+  and the NBM grid at KDSM and KSFO, hourly MAV at KRNO, and IFS's daily maximum at KDSM.
+- IFS here is raw model output with only a height adjustment, and its daily maximum is the highest of its 3-hourly
+  steps, so it runs low (mean error +0.37 to +1.68). Part of the blend's margin over it is that.
+- Reading the grids at GFS's point changes most at KSFO, as in 4.1.
+
+Full tables: `data/processed/session143_comparisons/`.

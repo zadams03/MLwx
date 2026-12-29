@@ -1,0 +1,11 @@
+aifs_airports.csv: AIFS's own terrain and the elevation constant at the 49 live airports (DECISIONS D139.2)
+by python -m mlwx.aifs --build-constants (session 143)
+terrain: step-0 surface geopotential / 9.80665 at the airport's four points, bilinear weights; the first cycle on each grid (D132.3(b))
+constant: 7.429 degrees C per km x (terrain - station elevation), 4 decimals (D108.3)
+most distinct sets of heights at one airport and grid: 1
+input ../MLwx-aifs-pull (read only): meta.txt sha256 bff11a850f29975177cb1431e0df9e49e048582a7b7e9f05d263785679df3732, verify.txt sha256 29aed8e7c49ebf9724bcbfe06616e6178b46f9b3909dc43885d966bfff97e27f
+input ../MLwx-aifs-pull2 (read only): meta.txt sha256 20dfb92558373d3b33c1ebcd1d4dcbc9e03026591c4d060fc8b6dfcb443fc2d7, verify.txt sha256 fd3fd556422f2814eff88f6423261f82a0fb0b91b783936892a31c78c5a655f6
+input data/processed/session90_airports.csv sha256 b53b689f2226e043228725938ad7c47c2069f4831626cc662118559393465db7
+input data/raw/diagnostics/session37/session37_elevation_correction_params.csv sha256 a0d44319606be14b511009d4abb968fb29cafbac6e7bb028bf987138cc6af841
+input data/raw/diagnostics/session76/session76_elevation_correction_params.csv sha256 a2750f6b254e3503ea88f8b7cc99578304fac06cf89c0a9cd96dad9249abf211
+aifs_airports.csv sha256 be1a14a2940176ff4d76ff75ca893e14c64945d918f5759a5c406028ba475c58

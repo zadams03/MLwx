@@ -1084,16 +1084,22 @@ def fake_gfs(calls=None, fail=None):
 
 
 def fake_obs_for(logs_root, offset=1.0, calls=None):
-    """Obs for every logged baseline: baseline + offset at its valid time (2 decimals, as IEM)."""
+    """Obs for every logged baseline: baseline + offset at its valid time (2 decimals, as IEM). Each log file, which is
+    written once, is read once."""
+    read = {}
+
     def fetch(station, d1, d2):
         if calls is not None:
             calls.append((station, d1, d2))
         icao = next(a.icao for a in AIRPORTS if a.station == station)
         rows = {}
         for c, p in prediction_log.logged_cycles(logs_root, "gfs").items():
-            for r in prediction_log.read_log(p):
-                if r["airport"] == icao:
-                    rows[r["valid"]] = round(r["baseline"] + offset, 2)
+            if p not in read:
+                read[p] = {}
+                for r in prediction_log.read_log(p):
+                    read[p].setdefault(r["airport"], []).append((r["valid"], r["baseline"]))
+            for v, b in read[p].get(icao, []):
+                rows[v] = round(b + offset, 2)
         return obs_text(station, sorted(rows.items()))
     return fetch
 
@@ -1109,10 +1115,12 @@ class RunnerTests(Case):
         kw.setdefault("log", lambda *a: None)
         return runner.run(self.tmp, self.tmp / "models", now, **kw)
 
-    def test_available_cycles_are_the_past_24_hours_after_4h10m(self):
+    def test_available_cycles_are_the_past_48_hours_after_4h10m(self):
+        """D139.9: 48 hours (24 before)."""
         got = runner.available_cycles(MODEL, dt.datetime(2026, 10, 12, 10, 12))
-        self.assertEqual(got, [dt.datetime(2026, 10, 11, 12), dt.datetime(2026, 10, 11, 18),
-                               dt.datetime(2026, 10, 12, 0), dt.datetime(2026, 10, 12, 6)])
+        self.assertEqual(got, [dt.datetime(2026, 10, 10, 12), dt.datetime(2026, 10, 10, 18)]
+                         + [dt.datetime(2026, 10, 11, h) for h in (0, 6, 12, 18)]
+                         + [dt.datetime(2026, 10, 12, 0), dt.datetime(2026, 10, 12, 6)])
         got = runner.available_cycles(MODEL, dt.datetime(2026, 10, 12, 10, 9))
         self.assertEqual(got[-1], dt.datetime(2026, 10, 12, 0))
         self.assertEqual(len(runner.available_cycles(MODEL, dt.datetime(2026, 10, 12, 10, 12), dt.timedelta(hours=24))), 4)
@@ -1152,7 +1160,19 @@ class RunnerTests(Case):
         res = self.run_at(dt.datetime(2026, 10, 12, 10, 30), fetch_gfs=fake_gfs(calls))
         self.assertEqual(res["issued"], runner.available_cycles(MODEL, dt.datetime(2026, 10, 12, 10, 30)))
         self.assertEqual(calls, sorted(calls))
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 8)
+
+    def test_a_cycle_between_two_runs_almost_a_day_apart_is_issued(self):
+        """D139.9, the lost cycle of 2026-12-02 00z: runs at 02:28 on day 1 and 01:03 on day 2, and no run between.
+        With the 24-hour window the second run no longer saw 00z of day 1."""
+        day1 = dt.datetime(2026, 12, 2)
+        self.run_at(day1 + dt.timedelta(hours=2, minutes=28))
+        self.assertNotIn(day1, prediction_log.logged_cycles(self.tmp, "gfs"))
+        second = day1 + dt.timedelta(hours=25, minutes=3)
+        self.assertNotIn(day1, runner.available_cycles(MODEL, second, dt.timedelta(hours=24)))
+        res = self.run_at(second)
+        self.assertEqual(res["issued"], [day1, day1 + 6 * HOUR, day1 + 12 * HOUR, day1 + 18 * HOUR])
+        self.assertEqual((res["stopped"], res["out_of_order"]), ([], []))
 
     def test_trackers_use_each_error_once_in_the_right_cells(self):
         """Cycle 00z on day 1, then 00z on day 2 (D97.6): at day 2, leads 3 to 23 hold one error, lead 24 and above none."""
@@ -1259,9 +1279,10 @@ class RunnerTests(Case):
         def broken(station, d1, d2):
             raise observations.ObsFetchError("IEM down")
 
-        # at day2 + 13 h the catch-up reaches day1 18z (no 18z log before it, so no IEM call), then day2 00z
+        # at day2 + 13 h the catch-up reaches day1 06z, 12z and 18z (no log at those hours before, so no IEM call),
+        # then day2 00z
         res = self.run_at(day2 + dt.timedelta(hours=13), fetch_obs=broken)
-        self.assertEqual((res["issued"], res["stopped"], res["waiting"][0]), ([day1 + 18 * HOUR], [], day2))
+        self.assertEqual((res["issued"], res["stopped"], res["waiting"][0]), ([day1 + h * HOUR for h in (6, 12, 18)], [], day2))
         res = self.run_at(day2 + dt.timedelta(hours=14))
         self.assertEqual(res["issued"], [day2, day2 + 6 * HOUR])          # 12z arrives at 16:10
 
@@ -1375,7 +1396,7 @@ class RunnerTests(Case):
         res = self.run_at(dt.datetime(2026, 10, 12, 16, 30))                      # 00z, 06z are now older than the log
         self.assertEqual(res["issued"], [])
         self.assertEqual(res["stopped"], [])
-        self.assertEqual(len(res["out_of_order"]), 3)
+        self.assertEqual(len(res["out_of_order"]), 7)            # the window is 48 hours (D139.9)
         self.assertTrue(all("tracker order" in why for _, why in res["out_of_order"]))
         self.assertEqual(set(prediction_log.logged_cycles(self.tmp, "gfs")), {c12})
 
@@ -1392,7 +1413,8 @@ class RunnerTests(Case):
         return code, out.getvalue()
 
     def test_last_nights_case_a_tracker_order_skip_exits_0(self):
-        """D104.3(b): 12z logged by hand, then the 18z run: 06z is in the window and older than the log, 18z is new."""
+        """D104.3(b): 12z logged by hand, then the 18z run: five cycles in the 48-hour window are older than the log,
+        06z the newest of them; 18z is new."""
         c6, c12, c18 = (dt.datetime(2026, 10, 12, h) for h in (6, 12, 18))
         code, _ = self.main_at(dt.datetime(2026, 10, 12, 20, 0), latest_only=True)
         self.assertEqual(code, 0)
@@ -1402,7 +1424,7 @@ class RunnerTests(Case):
         self.assertEqual(set(prediction_log.logged_cycles(self.tmp, "gfs")), {c12, c18})
         self.assertIn("2026-10-12T06z: not issued: a later cycle is already in the log (tracker order)", out)
         self.assertIn("2026-10-12T18z: issued", out)
-        self.assertIn("issued 1, stopped 0, not issued (tracker order) 1, waiting False", out)
+        self.assertIn("issued 1, stopped 0, not issued (tracker order) 5, waiting False", out)
         st = state_mod.load_state(self.tmp, "gfs")
         self.assertIn(c6, st.stopped())
         self.assertEqual(st.last_run["status"], "ok")

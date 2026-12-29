@@ -1,0 +1,36 @@
+Session 143 --effect (D139.6), 2026-12-29T21:12:08Z; python 3.12.2, numpy 2.5.2
+DESCRIBED ON SPENT DATA, never a result (SPEC 2.5).
+GATE: PASS at 6 of 6 airports. With no rounding, the inputs equal the saved tables' at every test row, the AIFS curve and the blend equal the saved ones at every row, and the MAEs equal screen_scores.csv's exactly.
+steps used: 2t 0.25 K; 2d 0.25 K; tcc 1 %; 10u 0.03125 m/s; 10v 0.03125 m/s; t 0.25 K; msl 4 Pa; ssrd 131072 J/m2
+MAE without rounding, with rounding, change:
+  AIFS curve, 6-hourly, EGLC: n 11628; 0.7581, 0.7593, +0.153 %
+  AIFS curve, 6-hourly, LFPG: n 11572; 0.7922, 0.7931, +0.116 %
+  AIFS curve, 6-hourly, KDSM: n 11644; 0.9895, 0.9898, +0.027 %
+  AIFS curve, 6-hourly, YSDU: n 11492; 1.0368, 1.0381, +0.132 %
+  AIFS curve, 6-hourly, KRNO: n 11636; 1.0989, 1.1000, +0.101 %
+  AIFS curve, 6-hourly, KSFO: n 11636; 0.9002, 0.9009, +0.073 %
+  blend, hourly, EGLC: n 66901; 0.7604, 0.7606, +0.022 %
+  blend, hourly, LFPG: n 66692; 0.8071, 0.8071, +0.003 %
+  blend, hourly, KDSM: n 66930; 1.0806, 1.0802, -0.031 %
+  blend, hourly, YSDU: n 66285; 1.0860, 1.0861, +0.005 %
+  blend, hourly, KRNO: n 66862; 1.0534, 1.0540, +0.064 %
+  blend, hourly, KSFO: n 66862; 0.9012, 0.9013, +0.016 %
+  blend, daily maximum, EGLC: n 363; 0.8123, 0.8129, +0.078 %
+  blend, daily maximum, LFPG: n 362; 0.7715, 0.7729, +0.184 %
+  blend, daily maximum, KDSM: n 364; 1.0374, 1.0345, -0.272 %
+  blend, daily maximum, YSDU: n 359; 0.8045, 0.8043, -0.028 %
+  blend, daily maximum, KRNO: n 363; 0.8174, 0.8187, +0.157 %
+  blend, daily maximum, KSFO: n 363; 1.1165, 1.1152, -0.116 %
+  blend, 6-hourly, EGLC: n 11628; 0.7176, 0.7181, +0.081 %
+  blend, 6-hourly, LFPG: n 11572; 0.7567, 0.7567, -0.002 %
+  blend, 6-hourly, KDSM: n 11644; 1.0160, 1.0160, -0.001 %
+  blend, 6-hourly, YSDU: n 11492; 0.9995, 1.0001, +0.064 %
+  blend, 6-hourly, KRNO: n 11636; 0.9904, 0.9909, +0.056 %
+  blend, 6-hourly, KSFO: n 11636; 0.8660, 0.8665, +0.062 %
+THE BLEND'S AVERAGE HOURLY MAE OVER THE SIX AIRPORTS: 0.9481 to 0.9482, +0.013 % (the line is +1.0 %)
+Below the line of D139.6: it decides nothing
+mean and largest change of each input, over the six airports: temp 0.0442, 0.125; season_sin 0, 0; season_cos 0, 0; cloud_cover 0.154, 0.498; wind_speed_10m 0.0214, 0.077; dewpoint_depression_t2m_floored 0.0601, 0.241; lapse_rate_t2_t850 0.0605, 0.241; dswrf_6h_wm2 0.989, 5.8; pressure_tendency_6h_hpa 0.0129, 0.04
+script scripts/session143_precision.py sha256 866711adf200c30e43f3eb116d1efa5198de4f5b889ec3bc7268e660ec446819
+probe.csv sha256 840913502de6a87f9664ec29d5fb1e3708c83753ebf8382b19243ac2ccdaedaa
+steps.csv sha256 43b945dd490007a62115ea8a328d6df8fe9c4d6fea9f2cde1b603363acd3dd87
+effect.csv sha256 4baffc8e96047568e5c66780590b6187b3c0ea518b6c817c6e14f7672dd38b63

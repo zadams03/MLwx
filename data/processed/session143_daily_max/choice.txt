@@ -1,0 +1,46 @@
+Session 143, the blend's daily maximum (D139.7), 2026-12-29T21:08:38Z
+A BUILD CHOICE ON SPENT DATA, never a result (SPEC 2.5). F186's verdicts stand.
+
+GATE: PASS at 12 of 12 airports. The rebuilt blend equals the saved one at every row; its daily maximum's n and MAE equal screen_scores.csv's (6) and look_bar.csv's (6), and every day's maximum equals look_days.csv's.
+Days whose b uses an error from a day whose last hour is not before the cycle: 0.
+
+THE RULE (D139.7(a)), 12 airports; MAE of the daily maximum, degrees C: read-off, then corrected
+  (a) mean MAE of 12 airports: read-off 0.8700906603071826, corrected 0.8428100845493383; +3.1354 % lower -> yes (needs more than 1 %)
+  (b) airports where the corrected MAE is lower: 8 of 12 -> yes (needs 8)
+      EGLC: 0.8123, 0.8196, not lower
+      LFPG: 0.7715, 0.7745, not lower
+      KDSM: 1.0374, 1.0533, not lower
+      YSDU: 0.8045, 0.7954, lower
+      KRNO: 0.8174, 0.8198, not lower
+      KSFO: 1.1165, 1.1028, lower
+      EHAM: 0.6901, 0.6820, lower
+      KMIA: 0.7851, 0.6393, lower
+      KSEA: 0.8609, 0.8586, lower
+      OEJN: 0.9664, 0.9234, lower
+      WSSS: 0.8744, 0.7602, lower
+      SAEZ: 0.9045, 0.8848, lower
+  (c) folds where it is lower: 3 of 3 -> yes (needs 2)
+      2025-08..2025-11: 0.8544, 0.8274, lower
+      2025-12..2026-03: 0.9004, 0.8745, lower
+      2026-04..2026-07: 0.8558, 0.8268, lower
+  interval of the headline, deciding nothing: +0.0273 C [+0.0192, +0.0361]; +3.135 % [+2.205, +4.126]
+
+OUTCOME: ADOPTED: live daily maxima are the read-off plus b
+
+DESCRIPTIVE, deciding nothing: the same three figures for each group of six
+  six development airports: mean MAE -0.1074 % lower (0.8933 to 0.8942); lower at 2 of 6 airports; lower in 2 of 3 folds
+  six claim airports: mean MAE +6.5557 % lower (0.8469 to 0.7914); lower at 6 of 6 airports; lower in 3 of 3 folds
+
+PER AIRPORT: n; mean error (observed minus forecast) read-off, corrected; margin with its 95 % interval; b at the last day
+  EGLC: 363; -0.001, +0.015; -0.90 % [-2.21, +0.29]; +0.095
+  LFPG: 362; +0.089, +0.016; -0.39 % [-2.25, +1.45]; +0.120
+  KDSM: 364; -0.067, +0.014; -1.54 % [-3.63, +0.75]; +0.156
+  YSDU: 359; +0.185, +0.003; +1.14 % [-1.84, +4.40]; +0.010
+  KRNO: 363; +0.174, +0.017; -0.28 % [-4.03, +3.14]; +0.105
+  KSFO: 363; +0.314, +0.074; +1.23 % [-3.63, +5.64]; +0.506
+  EHAM: 362; +0.076, -0.001; +1.18 % [-1.12, +4.00]; -0.031
+  KMIA: 363; +0.494, +0.069; +18.58 % [+13.83, +24.24]; +0.454
+  KSEA: 362; +0.124, +0.034; +0.27 % [-1.66, +2.32]; +0.228
+  OEJN: 363; +0.416, +0.084; +4.45 % [-1.58, +9.34]; +0.585
+  WSSS: 364; +0.466, +0.052; +13.05 % [+8.96, +17.60]; +0.386
+  SAEZ: 362; +0.225, +0.017; +2.18 % [-1.52, +6.03]; +0.103

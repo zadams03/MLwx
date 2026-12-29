@@ -1,0 +1,9 @@
+param,level,units,messages_before,largest_step_before,bits_before,messages_after,largest_step_after,bits_after
+2t,sfc,K,12,0.03125,12,15,0.25,9
+2d,sfc,K,12,0.03125,12,15,0.25,9
+tcc,sfc,%,12,0.001953125,16,15,1.0,7
+10u,sfc,m/s,12,0.015625,12,15,0.03125,11
+10v,sfc,m/s,12,0.015625,12,15,0.03125,11
+t,850,K,12,0.03125,12,15,0.25,9
+msl,sfc,Pa,12,4.0,12,15,4.0,12
+ssrd,sfc,J/m2,12,2048.0,16,15,131072.0,10

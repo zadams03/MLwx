@@ -1,7 +1,7 @@
 """The runner (DECISIONS D103.7, D103.8, D103.9).
 
-Processes every cycle of the past 24 hours that has arrived and is not yet in the log, in time
-order. For each cycle:
+Processes every cycle of the past 48 hours that has arrived and is not yet in the log, in time
+order (48 since session 143, D139.9: with 24, a cycle was lost when no run came for almost a day). For each cycle:
 
   1. fetch the GFS values (gfs.fetch_cycle) and build the features (features.build_row) for the
      airports and leads 3 to 48; any fetch error, guard failure or missing field means the cycle
@@ -26,6 +26,10 @@ for that cycle and later cycles go on (D125.2). A guard failure is final at once
 on. An IEM reply without the expected header is an observation fetch problem (D125.3). Each run prints
 how many tracker lookups found no report (D125.3). Errors older than 7 days in the log are not used (a
 gap that long is skipped, like a missing observation).
+
+With an AIFS models folder (--aifs-models), a second pass then makes the GFS and AIFS blend (blend.py, D139). It
+runs after the GFS pass has written its log, snapshot, state and page, and changes none of the first three; its
+failures are caught and set the exit code only. Without the folder it does nothing and every output is as before.
 """
 
 import argparse
@@ -39,8 +43,8 @@ from . import baseline, config, dailymax, features, gfs, observations, page, pre
 from . import state as state_mod
 
 AVAILABLE_AFTER = dt.timedelta(hours=4, minutes=10)    # D103.9: a run is used about cycle + 4 h 10 min
-CATCH_UP = dt.timedelta(hours=24)                      # D103.9: any cycle of the past 24 hours missing from the log
-GIVE_UP_AFTER = dt.timedelta(hours=20)                 # D125.2: a fetch problem at this age or older is final
+CATCH_UP = dt.timedelta(hours=48)                      # D139.9 (was 24, D103.9): any cycle of the past 48 hours not logged
+GIVE_UP_AFTER = dt.timedelta(hours=20)                 # D125.2, D139.4: a fetch problem at this age or older is final
 LOOKBACK = dt.timedelta(days=7)
 HOUR = dt.timedelta(hours=1)
 OBS_COLUMNS = ["airport", "valid_utc", "obs_c", "report_utc"]    # D105.7
@@ -194,22 +198,30 @@ def issue_cycle(root, model, airports, models, state, cycle, now, commit, fetch_
 
 
 def run(root, models_dir, now=None, model_name="gfs", latest_only=False, commit=None, fetch_gfs=None,
-        fetch_obs=None, write_page=True, log=print, models=None):
+        fetch_obs=None, write_page=True, log=print, models=None, aifs_models=None, fetch_aifs=None):
     """One run. Returns a dict: issued (cycles), stopped ([(cycle, reason)]: should have issued and did not),
     out_of_order ([(cycle, reason)]: passed over because a later cycle is already in the log, D104.4),
     waiting ((cycle, why) or None), skipped (cycles already done), snapshot_problems ([(cycle, why)]: the
-    observation snapshot was not written; this sets no exit code, D105.7). `models` replaces the folder of frozen
-    models (tests only)."""
+    observation snapshot was not written; this sets no exit code, D105.7), blend (the blend pass's result, or
+    None when it did not run). `models` replaces the folder of frozen models (tests only). aifs_models: the folder
+    of monthly AIFS models (D139.3), or None for no blend pass."""
     now = now or utc_now()
     model = config.get_model(model_name)
     airports = config.load_airports(model)
     fetch_gfs = fetch_gfs or (lambda m, a, c: gfs.fetch_cycle(m, a, c))
     fetch_obs = fetch_obs or (lambda st, d1, d2: observations.fetch_reports(st, d1, d2))
+    kept_replies = []       # (station, first day, last day, text): the blend pass uses them again
+
+    def fetch_and_keep(station, first_day, last_day):
+        text = fetch_obs(station, first_day, last_day)
+        kept_replies.append((station, first_day, last_day, text))
+        return text
+
     commit = commit or code_commit()
     models = models or baseline.ModelSet(models_dir, model_name)
     state = state_mod.load_state(root, model_name)
     result = {"issued": [], "stopped": [], "out_of_order": [], "waiting": None, "skipped": [],
-              "snapshot_problems": [], "lookups": 0, "no_report": 0}
+              "snapshot_problems": [], "lookups": 0, "no_report": 0, "blend": None}
 
     cycles = available_cycles(model, now)
     if latest_only and cycles:
@@ -227,7 +239,7 @@ def run(root, models_dir, now=None, model_name="gfs", latest_only=False, commit=
             continue
         work = copy.deepcopy(state)
         try:
-            issued = issue_cycle(root, model, airports, models, work, cycle, now, commit, fetch_gfs, fetch_obs)
+            issued = issue_cycle(root, model, airports, models, work, cycle, now, commit, fetch_gfs, fetch_and_keep)
         except gfs.GuardStop as e:
             reason = f"guard stop: {e}"
             state.add_stop(cycle, reason, now)
@@ -265,28 +277,65 @@ def run(root, models_dir, now=None, model_name="gfs", latest_only=False, commit=
     state_mod.save_state(root, state)
     if write_page:
         page.write_page(root, model, airports, state, now)
+    if aifs_models is None:
+        log("blend: no AIFS models folder given, so no blend")
+    else:
+        result["blend"] = blend_pass(root, model, airports, state, now, commit, aifs_models, fetch_aifs, fetch_obs,
+                                     kept_replies, write_page, log)
+    return result
+
+
+def blend_pass(root, model, airports, state, now, commit, aifs_models, fetch_aifs, fetch_obs, kept_replies, write_page, log):
+    """The blend pass (blend.run_pass), then the page again with the blend on it. Everything the GFS pass writes is
+    already written; nothing raised here gets out (D139.4). blend is imported here for the same reason."""
+    result = {"issued": [], "stopped": [], "waiting": None, "error": None}
+    try:
+        from . import blend
+        replies = blend.Replies(fetch_obs, check_iem_reply)
+        for station, first_day, last_day, text in kept_replies:
+            replies.kept.setdefault(station, []).append((first_day, last_day, text))
+        result = blend.run_pass(root, aifs_models, model.name, now, commit, replies, CATCH_UP, GIVE_UP_AFTER, LOOKBACK,
+                                fetch_aifs, log)
+        if write_page:
+            page.write_page(root, model, airports, state, now, blend=blend.page_view(root, model.name, result))
+    except Exception as e:      # noqa: BLE001
+        result["error"] = result["error"] or repr(e)
+        log(f"blend: UNEXPECTED ERROR: {e!r}")
     return result
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Issue every GFS cycle of the past 24 hours that is not yet logged.")
+    ap = argparse.ArgumentParser(description="Issue every GFS cycle of the past 48 hours that is not yet logged.")
     ap.add_argument("--root", required=True, help="folder holding log/, state/ and site/")
     ap.add_argument("--models", required=True, help="folder with the product models and their manifest")
     ap.add_argument("--model", default="gfs")
     ap.add_argument("--now", help="UTC time YYYY-MM-DDTHH:MM (default: the clock)")
     ap.add_argument("--latest-only", action="store_true", help="only the latest available cycle (the dry run)")
     ap.add_argument("--commit", help="the code commit to write in the log (default: git HEAD of this package)")
+    ap.add_argument("--aifs-models", help="folder with the monthly AIFS models, one folder per month (D139.3); without "
+                                         "it there is no blend")
     a = ap.parse_args(argv)
     now = dt.datetime.strptime(a.now, "%Y-%m-%dT%H:%M") if a.now else utc_now()
-    res = run(Path(a.root), Path(a.models), now, a.model, a.latest_only, a.commit)
+    res = run(Path(a.root), Path(a.models), now, a.model, a.latest_only, a.commit,
+              aifs_models=Path(a.aifs_models) if a.aifs_models else None)
     print(f"issued {len(res['issued'])}, stopped {len(res['stopped'])}, not issued (tracker order) "
           f"{len(res['out_of_order'])}, waiting {res['waiting'] is not None}, already done {len(res['skipped'])}")
+    bl = res["blend"]
+    if bl is not None:
+        print(f"blend: made {len(bl['issued'])}, stopped {len(bl['stopped'])}, waiting {bl['waiting'] is not None}, "
+              f"error {bl['error'] is not None}")
     # D104.4: 3 for a cycle that should have issued and did not (a guard stop, or a fetch that never
     # succeeded by 20 hours, D125.2), 2 for a fetch still waiting; a tracker-order skip sets no failing
     # code. The workflow fails the job on any code other than 0 and 2 (D125.3).
+    # The blend (D139.4): 4 for an unexpected error, 3 for a guard stop or a give-up, 2 while it waits;
+    # the GFS pass's own failing code comes first.
     if res["stopped"]:
         return 3
-    if res["waiting"]:
+    if bl is not None and bl["error"]:
+        return 4
+    if bl is not None and bl["stopped"]:
+        return 3
+    if res["waiting"] or (bl is not None and bl["waiting"]):
         return 2
     return 0
 

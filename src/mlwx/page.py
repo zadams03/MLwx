@@ -10,6 +10,11 @@ At the 12 airports with a frozen range (D129.10; `ranges.py`), the chart also ha
 corrected + P10 to corrected + P90, and the daily maximum table a column with the maximum's range.
 Both are labelled "not yet verified". If the ranges file is missing or is not the frozen one, no
 band or column is drawn and one status line says so. No logged value is read differently or changed.
+
+With the blend pass on (D139.2), the page also gets the GFS and AIFS blend, labelled as under test: a third line on
+the chart and a "Blend max" column where the latest cycle has a blend, or one status line that says why it has none.
+The ranges belong to the corrected GFS curve only, and the page says so. Without it (blend=None) the page is, byte
+for byte, what it was before.
 """
 
 import datetime as dt
@@ -25,6 +30,16 @@ RANGE_NOTE = ("At 12 airports the shaded band shows where the temperature is exp
               "built from the method's past errors; it is being tested on this season's forecasts and is not yet "
               "verified.")
 NO_RANGES = "The 8-in-10 ranges are not available in this build, so none is shown."
+BLEND_LABEL = "GFS and AIFS blend (under test)"      # D139.2, D139.11
+BLEND_NOTE = ("The third line and the \"Blend max\" column average the corrected GFS forecast with a corrected forecast "
+              "from ECMWF's AIFS model. They are being tested on this season's forecasts and are not yet verified.")
+BLEND_RANGE_NOTE = "The 8-in-10 ranges belong to the corrected GFS curve, not to the blend."
+BLEND_STYLE = """:root { --blend:#1d4ed8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blend:#7db1ff; } }
+:root[data-theme="dark"] { --blend:#7db1ff; }
+svg .blend { fill:none; stroke: var(--blend); stroke-width: 2; stroke-dasharray: 8 3; }
+.legend b.m { border-top:2px dashed var(--blend); margin-left:12px; }
+"""
 W, H = 720, 260
 ML, MR, MT, MB = 46, 12, 12, 40
 STYLE = """
@@ -68,15 +83,18 @@ def _nice_ticks(lo, hi, n=5):
     return [t for t in ticks if lo - step <= t <= hi + step], step
 
 
-def chart_svg(rows, band=None):
+def chart_svg(rows, band=None, blend=None):
     """Raw GFS and corrected curve against valid time. rows: log rows of one airport, one cycle.
     band: None, or the airport's hourly pair (P10, P90); the band runs from corrected + P10 to
-    corrected + P90, is drawn before the two lines, and the y-axis takes it in."""
+    corrected + P90, is drawn before the two lines, and the y-axis takes it in.
+    blend: None, or the airport's blend {valid time: value}, drawn as a third line."""
     rows = sorted(rows, key=lambda r: r["valid"])
     t0, t1 = rows[0]["valid"], rows[-1]["valid"]
     ys = [r["raw_gfs"] for r in rows] + [r["corrected"] for r in rows]
     if band is not None:
         ys += [r["corrected"] + band[0] for r in rows] + [r["corrected"] + band[1] for r in rows]
+    if blend:
+        ys += list(blend.values())
     ticks, step = _nice_ticks(min(ys), max(ys))
     lo, hi = min(ticks), max(ticks)
     span_s = max((t1 - t0).total_seconds(), 1.0)
@@ -90,6 +108,8 @@ def chart_svg(rows, band=None):
     label = "Raw GFS and corrected 2 m temperature, degrees C"
     if band is not None:
         label += f", with the corrected curve's {RANGE_LABEL}"
+    if blend:
+        label += f", and the {BLEND_LABEL}"
     out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}">']
     for tk in ticks:
         out.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{y(tk):.1f}" y2="{y(tk):.1f}"/>'
@@ -108,6 +128,9 @@ def chart_svg(rows, band=None):
     for cls, key in (("raw", "raw_gfs"), ("cor", "corrected")):
         pts = " ".join(f"{x(r['valid']):.1f},{y(r[key]):.1f}" for r in rows)
         out.append(f'<polyline class="{cls}" points="{pts}"/>')
+    if blend:
+        pts = " ".join(f"{x(v):.1f},{y(blend[v]):.1f}" for v in sorted(blend))
+        out.append(f'<polyline class="blend" points="{pts}"/>')
     out.append(f'<text x="{ML}" y="{H - 6}">valid time, UTC</text><text x="4" y="{MT + 8}">&#176;C</text>')
     out.append("</svg>")
     return "".join(out)
@@ -138,8 +161,9 @@ def stop_notes(state, latest_cycle, now):
     return notes
 
 
-def build_page(root, model, airports, state, now, ranges_path=None):
-    """The page's HTML. ranges_path: the ranges file to use (the frozen one when None)."""
+def build_page(root, model, airports, state, now, ranges_path=None, blend=None):
+    """The page's HTML. ranges_path: the ranges file to use (the frozen one when None). blend: None, or
+    blend.page_view's dict for the latest cycle."""
     root = Path(root)
     table = ranges.load(ranges_path)        # None if the file is missing or not the frozen one
     logs = prediction_log.logged_cycles(root, model.name)
@@ -156,6 +180,11 @@ def build_page(root, model, airports, state, now, ranges_path=None):
         body.append(f'<p class="status">No cycle has been issued yet. Page built {now:%Y-%m-%d %H:%M} UTC.</p>')
     if table is None:
         body.append(f'<p class="status">{html.escape(NO_RANGES)}</p>')
+    if blend is not None and blend["why"] is None:
+        body.append(f'<p class="note">{html.escape(BLEND_LABEL)}: {html.escape(BLEND_NOTE)}'
+                    + (f" {html.escape(BLEND_RANGE_NOTE)}" if table is not None else "") + "</p>")
+    elif blend is not None:
+        body.append(f'<p class="status">{html.escape(BLEND_LABEL)}: none for this cycle. {html.escape(blend["why"])}.</p>')
     for n in notes:
         body.append(f'<p class="status"><span class="flag">{html.escape(n)}</span></p>')
     for a in airports:
@@ -174,16 +203,24 @@ def build_page(root, model, airports, state, now, ranges_path=None):
         body.append(f'<p class="status">{html.escape(text)}.{flag_html}</p>')
         band = table.get((a.icao, "hourly", "range")) if table else None
         band_max = table.get((a.icao, "daily_max", "range")) if table else None
-        body.append(chart_svg(mine, band))
+        line = blend["rows"].get(a.icao) if blend else None
+        line_max = blend["max"].get(a.icao, {}) if line else None
+        if blend and blend["why"] is None and not line:
+            body.append('<p class="status">No blend here this month: too few past AIFS forecasts to fit its model.</p>')
+        body.append(chart_svg(mine, band, line) if line else chart_svg(mine, band))
         body.append('<p class="legend"><b></b>corrected<b class="r"></b>raw GFS'
-                    + (f'<b class="g"></b>{html.escape(RANGE_LABEL)}' if band is not None else "") + "</p>")
+                    + (f'<b class="g"></b>{html.escape(RANGE_LABEL)}' if band is not None else "")
+                    + (f'<b class="m"></b>{html.escape(BLEND_LABEL)}' if line else "") + "</p>")
         if mx_cor:
             body.append(f"<table><tr><th>Local day ({html.escape(a.time_zone)})</th><th>Raw GFS max, &#176;C</th>"
                         "<th>Corrected max, &#176;C</th>"
-                        + ("<th>8-in-10 range, &#176;C</th>" if band_max is not None else "") + "</tr>")
+                        + ("<th>8-in-10 range, &#176;C</th>" if band_max is not None else "")
+                        + ("<th>Blend max, &#176;C</th>" if line else "") + "</tr>")
             for d in sorted(mx_cor):
                 cell = (f"<td>{mx_cor[d] + band_max[0]:.1f} to {mx_cor[d] + band_max[1]:.1f}</td>"
                         if band_max is not None else "")
+                if line:
+                    cell += f"<td>{line_max[d]:.1f}</td>" if d in line_max else "<td></td>"
                 body.append(f"<tr><td>{d:%Y-%m-%d}</td><td>{mx_raw[d]:.1f}</td><td>{mx_cor[d]:.1f}</td>{cell}</tr>")
             body.append("</table>")
         else:
@@ -193,13 +230,13 @@ def build_page(root, model, airports, state, now, ranges_path=None):
                 "Source code: the MLwx repository.</p></main>")
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            "<title>MLwx live</title><style>" + STYLE + "</style></head><body>" + "\n".join(body) + "</body></html>\n")
+            "<title>MLwx live</title><style>" + STYLE + (BLEND_STYLE if blend is not None else "") + "</style></head><body>" + "\n".join(body) + "</body></html>\n")
 
 
-def write_page(root, model, airports, state, now, ranges_path=None):
+def write_page(root, model, airports, state, now, ranges_path=None, blend=None):
     out = Path(root) / "site" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".tmp")
-    tmp.write_text(build_page(root, model, airports, state, now, ranges_path), encoding="utf-8")
+    tmp.write_text(build_page(root, model, airports, state, now, ranges_path, blend), encoding="utf-8")
     tmp.replace(out)
     return out

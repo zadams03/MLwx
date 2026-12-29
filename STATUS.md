@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session, kept to about 10 KB
 (D133.7(f)). History of every earlier STATUS.md is in git._
 
-_Last updated: 28 December 2026, after session 142._
+_Last updated: 29 December 2026, after session 143._
 
 ---
 
@@ -13,7 +13,9 @@ The end goal (D118.5): a live tool for ten or more airports that corrects
 every GFS run into an hourly curve to 48 hours ahead, plus the daily
 maximum. Version 1 is live and public. Stages A, C and D (on AIFS) are done.
 Stage E's first step is done and written up in SPEC 11, RESULTS 7.7 and README
-(F186, F187). Stages B and H are open. Next is a live version of the blend.
+(F186, F187). Stages B and H are open. The live version of the blend is
+designed, its 2026-27 test is locked (D139), and its code is built and gated
+(F188). It is not live yet.
 
 ### What is live
 
@@ -27,6 +29,24 @@ Stage E's first step is done and written up in SPEC 11, RESULTS 7.7 and README
   not changed before the range test's looks (D129.4).
 - **The MOSMIX saver**, private repo `zadams03/MLwx-mosmix`, commit
   `09418d0`, running since 2026-11-14 (D124.2, D127.3). No test uses it.
+
+- **MLwx-live runs session 134's code.** Session 143's code (the 48-hour
+  catch-up and the blend pass) goes live only at the owner's redeploy.
+
+### The live blend: built, not live (D139, F188, SPEC 11.9)
+
+A second output at the 49 live airports: the logged corrected GFS curve and an
+AIFS curve refit monthly, averaged, with the straight-line fill. Files of its
+own under `blend/` and `aifs/`; on the page a third line and a "Blend max"
+column, labelled as under test. If AIFS has not come by 20 hours after the
+cycle starts, that cycle has no blend. The runner makes it only when given
+`--aifs-models`; without it every output is as before.
+
+- Its daily maximum is the read-off plus a running correction, adopted on
+  spent data (F188.2): 3.14 % lower MAE over the 12 airports of stage E, lower
+  at 8 of 12, which is exactly the number the rule needs. Not a claim.
+- Still needed before it can run: the AIFS data since 2026-07-30, the training
+  tables, the first refit, the refit workflow and the template (session 144).
 
 ### Pre-registered tests still to be scored
 
@@ -50,6 +70,12 @@ ends. Period A ends at the last cycle before GFS v17, or on 2027-07-31.
   look, on the observations that look saved; if the rows differ it stops.
   `src/mlwx/ranges.py`, which it imports, is pinned until then (D136.14).
   What the look should know: F178.9.
+- **The live blend's test** (D139.11, SPEC 11.9). Runs after the live test's
+  look for the same period, on the observations that look saved. It scores the
+  blend as issued, from its first live cycle, at the 12 airports of stage E and
+  the other 37 separately. Its script is written, gated, checked and committed
+  in session 144, before any 2026-27 look is run in any test. Until then
+  nobody computes an error from the blend's files.
 
 ### Stage D on AIFS: done
 
@@ -70,27 +96,27 @@ at six new airports, 2025-08-01 to 2026-07-31, counted separately:
 - 6-hourly steps, against the AIFS curve: 4 of 6; smallest margin -0.606 %, at
   SAEZ. KMIA fails too.
 
-The look is spent. Any use carries SPEC 11.6's caveats. Two outcomes since, on
-spent data and not claims (F187, SPEC 11.8): the straight line stays as the
-fill between the steps, and learned weights are dropped, so the live blend
-uses the plain average.
+The look is spent. Any use carries SPEC 11.6's caveats. Since then, on spent
+data and not claims: the straight line and the plain average stay (F187, SPEC
+11.8), and ANALYSIS 4.3 compares the blend with NBS, the NBM grid, MAV and
+ECMWF IFS (F188.4).
 
 `../MLwx-aifs-pull` and `../MLwx-aifs-pull2` are read only. Session 139's
 `--verify` is not run again: it writes there.
 
-### Session order (D138.8)
+### Session order (D139.10)
 
-1. Session 142's review and commit.
-2. Session 143: the live blend's design. It is a second output of the live
-   tool, logged separately and shown beside today's curve; the logged
-   `corrected` value does not change. The same design settles the rules for
-   refits and for version changes, for GFS and AIFS, and pre-registers the
-   blend's own test on 2026-27.
+1. Session 143's review and commit.
+2. The owner's redeploy, for the 48-hour catch-up (D139.9), and the owner's
+   AIFS pull for all 49 airports from 2026-07-30: about 2 hours, 29 GB
+   downloaded. The two commands are in F188.7.
+3. Session 144: the training tables, the first refit, the refit workflow, the
+   template, a dry run, and the blend test's scoring script, gated and frozen.
+4. The owner's redeploy with the blend, recorded in the next DECISIONS entry.
 
-A GFS v17 Service Change Notice goes ahead of these. Later: a named stage H
-candidate, ranges that widen on uncertain days (D131.11, not opened); stage F,
-whose refit and version rules are settled with the live blend's design
-(D138.8(b)); WeatherNext on hold (D107.4).
+A GFS v17 Service Change Notice goes ahead of these. Later: stage H's named
+candidate, ranges that widen on uncertain days (D131.11, not opened);
+WeatherNext on hold (D107.4).
 
 ---
 
@@ -102,14 +128,21 @@ whose refit and version rules are settled with the live blend's design
   (D105.5(e)). Cycles logged as v16 between the go-live and the redeploy are
   listed in that entry (D125.6).
 - **No manual run of MLwx-live between :35 and :55 past the hour (D112.8).**
-- **The outside scheduler (D125.7).** None is built. It is reopened, by a new
-  entry, if any cycle is lost or any issue lag exceeds 18 h.
+- **The outside scheduler (D125.7, D139.9).** Its rule has fired: cycle
+  2026-12-02 00z was lost, and 8 of 249 cycles were issued more than 18 h after they started.
+  The answer is a 48-hour catch-up, live only after the owner's redeploy. After
+  that redeploy the question is reopened, by a new entry, only if another cycle
+  is lost.
 - **One expected `[BAD]` (D131.12).** Each of stage B's three
   `--guard-check` self-tests, run by hand, prints one `[BAD]` case (its
   made-up first v17 cycle, 2026-11-15, is now rightly allowed).
-- **A live blend's test** must be pre-registered, and committed, before any
-  2026-27 value is scored in any test (SPEC 2.5, D138.8(c)). If another test's
-  look falls due first, the owner rules.
+- **The live blend's test is pre-registered, in D139.11,** locked at session
+  143's commit, before any 2026-27 value is scored in any test.
+- **AIFS version, refit and late-data rules:** D139.3 to D139.5. A cell with
+  fewer than 365 training rows gets no model, and its airport no blend that
+  month. RCSS has 366 for a refit at 2026-08-01.
+- **AIFS files are coarser since 2026-10-20** (temperatures in steps of 0.25 K,
+  were 0.03). On spent data the blend's MAE changes by +0.013 % (F188.3).
 - **A change to a logged value or a model** is recorded in DECISIONS before
   it goes live (D105.5(k)).
 - **SPEC 3.4's span** is now lines 262 to 293: 2,050 bytes, SHA-256
@@ -119,12 +152,17 @@ whose refit and version rules are settled with the live blend's design
   (`tests/test_frozen_scripts.py`). Stage C's, D's and E's looks are not
   run again.
 - **Tests (D116.2):** `.venv/bin/python -m unittest discover -s tests`;
-  657 tests, about 70 s (one skipped when no YAML parser is installed).
+  701 tests (one skipped when no YAML parser is installed). Gates that
+  read the pulls or the network are run by hand: `tests/test_live_blend.py`.
 
 ---
 
 ## Open questions
 
+- **AIFS from GitHub Actions is untested** (D139.10), and so is the fallback
+  to ECMWF's AWS bucket on the network: it answered 503 on 2026-12-29 (F188.6).
+- **The daily maximum's correction** passed with none to spare, and most of its
+  gain is at KMIA and WSSS (F188.8). The 2026-27 test judges it.
 - **ANALYSIS.md's Part 1 captions (F176, D128.1).** The NBM grid read at
   KSFO's own position turns the curve's lead there into a deficit. Whether
   the captions change is for the owner.
@@ -138,4 +176,4 @@ whose refit and version rules are settled with the live blend's design
 
 ## Next
 
-**Next planning session:** Review session 142 and commit. Then plan session 143 (D138.8), the live blend's design, collecting the owner's rulings in one round.
+**Next planning session:** Review session 143 and commit. Then the owner's redeploy (D139.9) and AIFS pull (D139.10), and plan session 144: tables, first refit, refit workflow, template, dry run and the test's scoring script.

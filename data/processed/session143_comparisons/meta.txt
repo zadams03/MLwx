@@ -1,0 +1,30 @@
+Session 143 comparisons (D139.8), 2026-12-29T21:09:34Z; descriptive, spent data; python 3.12.2; numpy 2.5.2; lightgbm 4.7.0; matplotlib 3.11.2
+script scripts/session143_comparisons.py sha256 0e446b4a699797ca5a1068839867d09250bd433d10ba88178ee9693c67d99144
+imported scripts/session114_comparisons.py sha256 5ff60d328b2a0489de4173c989a5a9a8472b6bdb5ce6cc4c70d7bd543b2ddc52
+imported scripts/session142_fill_and_weights.py sha256 6990ae8695bfe54e4196965a57f8f5ef0376b960cf53a5226d6dace264c721dd
+inputs:
+  data/processed/session113/ifs_EGLC.csv.gz sha256 5aac1453c3aa0e40ea9a679f6c1cd22c6aa84cc45a1e564e241b58fe3b8c6855
+  data/processed/session113/ifs_LFPG.csv.gz sha256 69c41aba98c4dd4163a5a66b7a24803ed4b818dadd1f3536dafea0191a3e16ed
+  data/processed/session113/ifs_KDSM.csv.gz sha256 2417dcbf35adc2ef3942606efae4829c8f90454f4a8389cec5f22ed015b5a8ed
+  data/processed/session113/ifs_YSDU.csv.gz sha256 889071576d0fc1c235bc5c6e4a915bbd15c77cf7424c510b1a571ec69ad293a7
+  data/processed/session113/ifs_KRNO.csv.gz sha256 b437d92a1b9eb7568487db07da919e25a8bd0b5e99e4521f77ddd59b109c78ce
+  data/processed/session113/ifs_KSFO.csv.gz sha256 f2aedf162fb71393556f77e27a1a0f017a88b2960b5723037efc5d304c781bec
+  data/processed/session113/nbs_KDSM.csv.gz sha256 7b89ce7e4c54e7bf46def426202b294ffb665260a008dca93c5a7c55dac21f31
+  data/processed/session113/nbs_KRNO.csv.gz sha256 4887fd5da824e4c2a24b478a2412152d5fb64ce3c24f50aa50cabad9b3f20a8c
+  data/processed/session113/nbs_KSFO.csv.gz sha256 24f22e4f2f6568c0499abdd1194c4944ef0ce71a35b97fd0bea6906296b4ec91
+  data/processed/session113/nbm_KDSM.csv.gz sha256 913f7ad34f7edcea6225101414837357d032405766953aa553d758bc057415cc
+  data/processed/session113/nbm_KRNO.csv.gz sha256 c03e3ae7fb0148b94e0c052af5cdb33fbca89f0677a0ab455c3412df50cab5b4
+  data/processed/session113/nbm_KSFO.csv.gz sha256 7d1c296737fb37e2522f679950896886fba23b9618978d1dd14ed8a60329f16f
+  data/processed/session113/mav_KDSM.csv.gz sha256 71c9ac0000ba0fb17a397389dc7c0feb18687a83dc91b88809ac8bf3f6eaded5
+  data/processed/session113/mav_KRNO.csv.gz sha256 d4ae0cb2911865194150544af92fdbfebbf63df9517244f7e937aee29a72b78c
+  data/processed/session113/mav_KSFO.csv.gz sha256 073875e821a9f0bd05ab367ae07e874460303981b96bb282d75a8ac0ece66dd7
+  ../MLwx-stagee/screen_pred_EGLC.csv.gz sha256 436e4591059c5e62146327e61d39e799cededd0d0a229bd8e94a0b3f182ff77e
+  ../MLwx-stagee/screen_pred_LFPG.csv.gz sha256 1776a17e89f63e0408be9fff27102391e232483607ed4a309c109eca4d3d633e
+  ../MLwx-stagee/screen_pred_KDSM.csv.gz sha256 60e6aafde64190c4fde52ca12ff3ed59f4d17b76ed00ff73537131120d74d57a
+  ../MLwx-stagee/screen_pred_YSDU.csv.gz sha256 8e039e7895f50ed88333336a2eacba0ab3926b6dd6d5f51d0c843f6fadfea053
+  ../MLwx-stagee/screen_pred_KRNO.csv.gz sha256 2b380331d0df759173437860b5b6b84cec0942ba4bf1523cc816a3bbf5b37c1a
+  ../MLwx-stagee/screen_pred_KSFO.csv.gz sha256 df12a0aed13f7cd4e6118a64a7c1c4010c738a3c1f2aaabb230e09a56c686c78
+  ../MLwx-stagec/analysis112/ (session 112's rows and observations, SHA-256 checked by its loader)
+outputs:
+  data/processed/session143_comparisons/gate.csv sha256 12caac55cce8d065821c6083383d1abf9ae9565d1ec41c02b3fa1960fe26787c
+  data/processed/session143_comparisons/comparisons.csv sha256 0ea8504e8f740280e254416c60702046a203c572bd1f4c2f2a3a3edca43b8815
