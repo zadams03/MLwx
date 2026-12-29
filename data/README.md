@@ -43,9 +43,11 @@ session hold one piece of work's outputs:
   the six drawn.
 - `session140_stage_e/`: the screen that chose how to combine corrected GFS and corrected AIFS, the
   code check of the look script, both on data already used (never results), and `claim_inputs.csv`,
-  the SHA-256 of every file the claim test will read.
+  the SHA-256 of every file the claim test read.
 - `session141_stage_e/`: stage E's claim test, run once: the six claim airports' AIFS tables and the
   look's results.
+- `session142_stage_e/`: two other ways to fill the hours between the 6-hourly steps, and learned
+  weights against the plain average, compared on data already used. Its figures are never results.
 
 ## models/
 

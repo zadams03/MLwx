@@ -73,8 +73,8 @@ one's, and an earlier pass does not excuse a later failure.
 
 ### The story in one page
 
-There are three methods at one hour a day, then the hourly curve, and then the same idea on a second
-weather model.
+There are three methods at one hour a day, then the hourly curve, then the same idea on
+a second weather model, and then the two corrected forecasts combined.
 
 1. **The minimal method** (section 2): three inputs. It passes at four of five airports
    and fails at Reno. That failure is itself a finding.
@@ -90,11 +90,16 @@ weather model.
    centre's machine-learning model, corrected from its own fields every 6 hours, 6 to 48
    hours ahead. It passed its pre-registered test at six more airports, in one year. The
    smallest margin over raw AIFS was 5.3%.
+6. **The two corrected forecasts combined** (section 7.7): the plain average of
+   corrected GFS and corrected AIFS, tested once at six more airports, in one year. It
+   beat raw GFS, persistence and corrected GFS at 6 of 6, for the hourly curve and for
+   the daily maximum. Against corrected AIFS, at AIFS's own 6-hourly steps, it was
+   better at 4 of 6 and worse at Miami and Buenos Aires.
 
 All of these results are real, and none erases another. Read together, they tell a story
 about what the minimal method's ceiling was, what first addressed it, what a disciplined
-search for more inputs added, and what happens when the recipe is widened or moved to
-another weather model.
+search for more inputs added, and what happens when the recipe is widened, moved to
+another weather model, or used to combine two of them.
 
 ---
 
@@ -852,6 +857,95 @@ The margins, in per cent:
   Dallas it is worse than AIFS's own.
 - The errors cannot be compared with those in section 7.3, which cover every hour from 3 to 48.
 
+### 7.7 The two corrected forecasts combined
+
+Sections 7.1 and 7.6 give two corrected forecasts for the same place and time: one made from GFS and one made from AIFS. The
+question here was whether the two together are better than either alone.
+
+**What was combined, and how.** Every 6 hours, from 6 to 48 hours ahead, the combined forecast is the plain average of the two:
+half corrected GFS and half corrected AIFS, from runs that started at the same time. AIFS has no value for the hours between.
+There, the combined forecast is corrected GFS plus an adjustment, and the adjustment follows a straight line from one 6-hourly
+step to the next (at 3 to 5 hours ahead it is the one for hour 6). The result is a full hourly curve from 3 to 48 hours ahead, and
+the daily maximum is read off it as in section 7.1. The plain average was chosen on the six development airports, by rules fixed
+before any combination was scored there.
+
+**How it was tested.** On six new airports, drawn at random by a rule written down in advance: Amsterdam Schiphol (EHAM), Miami
+(KMIA), Seattle-Tacoma (KSEA), Jeddah (OEJN), Singapore Changi (WSSS) and Buenos Aires Ezeiza (SAEZ). The method, the pass rule
+and the expectations were fixed in writing first. There was one look, at one year of runs: 1 August 2025 to 31 July 2026. At each
+airport there were three verdicts, counted separately. For the hourly curve, and again for the daily maximum, the combined
+forecast's MAE had to be lower than raw GFS's, persistence's and corrected GFS's. At the 6-hourly steps, where corrected AIFS
+exists, it had to be lower than corrected AIFS's.
+
+**The three results.**
+
+- **Hourly curve. The smallest margin is at Jeddah, against corrected GFS: the error is 5.883% (0.0469 degrees C) lower. The
+  combined forecast passes at 6 of 6 airports.** The expectation was 6 of 6.
+- **Daily maximum. The smallest margin is at Jeddah, against corrected GFS: the error is 5.355% (0.0547 degrees C) lower. The
+  combined forecast passes at 6 of 6 airports.** The expectation was 6 of 6.
+- **6-hourly steps, against corrected AIFS. The smallest margin is at Buenos Aires, where the error is 0.606% (0.0070 degrees C)
+  higher. The combined forecast passes at 4 of 6 airports and fails at two: Miami and Buenos Aires.** At Miami the error is 0.239%
+  (0.0018 degrees C) higher. The expectation was at least 4 of 6, so it was met with none to spare. Singapore passes by only
+  0.402% (0.0034 degrees C).
+
+All 42 margins, in per cent, with the 18 verdicts. A minus sign means the combined forecast is worse.
+
+| what was tested | airport | verdict | over raw GFS | over persistence | over corrected GFS | over corrected AIFS |
+|---|---|---|---|---|---|---|
+| hourly curve | Amsterdam | PASS | 21.50 | 66.86 | 9.71 |  |
+| hourly curve | Miami | PASS | 30.56 | 58.32 | 9.33 |  |
+| hourly curve | Seattle | PASS | 44.65 | 65.36 | 9.74 |  |
+| hourly curve | Jeddah | PASS | 61.18 | 48.69 | 5.88 |  |
+| hourly curve | Singapore | PASS | 29.87 | 29.12 | 7.22 |  |
+| hourly curve | Buenos Aires | PASS | 30.40 | 65.96 | 11.50 |  |
+| daily maximum | Amsterdam | PASS | 25.06 | 74.53 | 12.87 |  |
+| daily maximum | Miami | PASS | 12.21 | 57.72 | 8.99 |  |
+| daily maximum | Seattle | PASS | 43.53 | 73.37 | 18.73 |  |
+| daily maximum | Jeddah | PASS | 76.17 | 52.34 | 5.35 |  |
+| daily maximum | Singapore | PASS | 56.72 | 22.75 | 13.01 |  |
+| daily maximum | Buenos Aires | PASS | 44.97 | 73.77 | 21.24 |  |
+| 6-hourly steps | Amsterdam | PASS |  |  |  | 4.92 |
+| 6-hourly steps | Miami | FAIL |  |  |  | -0.24 |
+| 6-hourly steps | Seattle | PASS |  |  |  | 6.02 |
+| 6-hourly steps | Jeddah | PASS |  |  |  | 9.56 |
+| 6-hourly steps | Singapore | PASS |  |  |  | 0.40 |
+| 6-hourly steps | Buenos Aires | FAIL |  |  |  | -0.61 |
+
+Each hourly part used 66,604 to 66,938 rows, each daily-maximum part 360 to 364 days, and each 6-hourly part 11,604 to 11,644
+rows.
+
+**What it means.** At these airports the combined forecast is clearly better than corrected GFS alone, but at three of the six it
+gains little or nothing over corrected AIFS alone, at AIFS's own steps.
+
+**The separate check.** A checking program, written before the look by a fresh AI agent that had not read the scoring code, worked
+out the 42 margins and the 18 verdicts again and agreed with all of them. It did not test the fitting of the models.
+
+**Caveats that go with this result.**
+
+- It is one year, one look and six airports.
+- The GFS models were frozen at 1 August 2025, while the AIFS models were refitted every month. So some of the combined forecast's
+  gain may come from newer data, not from combining.
+- The first months' AIFS models had only about 155 examples each to learn from.
+- AIFS changed version inside the test year. The new version covers only 12 May to 31 July 2026.
+- Between the 6-hourly steps, the adjustment to corrected GFS is filled in along a straight line. AIFS says nothing about those
+  hours.
+- AIFS reaches the public archive about 1.5 hours after GFS. So a live combined forecast would come out later than today's live
+  curve.
+- Jeddah and Singapore have sea in their grid box.
+- These airports' observations up to 31 July 2026 had already been used to fit the live tool's GFS models. No forecast had been
+  scored there.
+- The build choices were made on six other airports. When the rules for those choices were written, the scores there of the two
+  corrected forecasts were already known, but no combination's score was.
+- The combined forecast's daily maximum reads a little low at all six airports: on average the real maximum was warmer by 0.08
+  (Amsterdam) to 0.49 (Miami) degrees C.
+
+**A description, added after the test.** It uses data already spent, it is not a claim, and it changes no verdict above. Two other
+ways to fill the hours between the 6-hourly steps, a smooth curve and weights learned from past errors, were compared with the
+straight line on the six development airports. Neither passed the rule for replacing it, so the straight line stays. An average
+with weights learned from past errors was compared with half and half at the six new airports. Its hourly error was lower at 3 of
+6, and it did not pass the rule either, so half and half stays. Last, each of the six margins over corrected AIFS was given a 95%
+range for luck within the year (from blocks of 14 days). The range lies above zero at Amsterdam, Seattle and Jeddah, and includes
+zero at Miami, Singapore and Buenos Aires.
+
 ---
 
 ## 8. How the curve compares with other forecasts
@@ -1061,6 +1155,8 @@ These are the current honest edges of the work, not failures.
   different year.
 - **The AIFS result rests on one year.** It comes from one look at one year of runs, at six airports, and that year has now been used
   (section 7.6).
+- **The combined result rests on one year.** It comes from one look at one year of runs, at six other airports, and that year has
+  now been used there too (section 7.7).
 - **GFS version 16 only.** All the GFS data is from version 16. When GFS moves to version 17, the live tool keeps running under a
   narrow rule (a fetch may change only if the physical quantity is identical), the models are not retrained, and the page marks
   those forecasts as not validated.
@@ -1079,11 +1175,13 @@ scoring of the forward test.
   question of whether the curve's correction for an hour predicts how raw GFS revises that hour in its next run.
 - Forecasts as ranges with stated odds, on GFS. They are on the page at 12 airports, not yet verified (section 10).
 - AIFS corrected on its own (section 7.6).
+- Corrected GFS and corrected AIFS combined into one forecast, and tested once at six new airports (section 7.7).
 
 **Next, in this order:**
 
-1. Combining corrected GFS and corrected AIFS into one forecast, tested at six new airports.
-2. A plan for how to handle a weather model that changes version.
+1. A live version of the combined forecast, shown beside today's curve. It needs fixed rules for refitting its models and for a
+   weather model that changes version, and its own test, written down before any of its forecasts is scored.
+2. Ranges that widen on uncertain days.
 
 Google's WeatherNext stays on hold until access is granted. Pooling (one model shared across airports) is conditional. The 2026-27
 forward test, the live test and the range test are scored only when their periods end.
@@ -1143,6 +1241,18 @@ carry record numbers in their own text. The new ones, in `figures/readme/`, do n
 | Section 7.6: the smallest margin (5.310%, 0.0579 degrees C), the 12 margins and the verdicts | F182, F182.1, F182.2; SPEC 10.7; `data/processed/session138_aifs/look_bar.csv` |
 | Section 7.6: the separate check | D133.6, F182.3 |
 | Section 7.6: caveats (about 155 examples, the version change, Tokyo, the observations already used, the daily maximum) | F182.4, F182.6, D131.5, D130.6, D130.9, D132.10; SPEC 10.6 |
+| The combined forecast in the one-page story: 6 of 6, 6 of 6 and 4 of 6, with Miami and Buenos Aires worse | F186, F186.2; SPEC 11.7; `data/processed/session141_stage_e/look_verdicts.csv` |
+| Section 7.7: what was combined and how (half and half, the straight line, the daily maximum), and how it was chosen | D134.3, D134.4, D136.3 to D136.8, F185.3; SPEC 11.1 to 11.4 |
+| Section 7.7: the six airports and their draw, the rules fixed first, the one look and the one year | D134.5, D136.9, D136.10; SPEC 11.5 |
+| Section 7.7: the expectations (6 of 6, 6 of 6, at least 4 of 6), all met | D136.11, F185.6, F186.1 |
+| Section 7.7: the smallest margins (5.883%, 0.0469; 5.355%, 0.0547; -0.606%, -0.0070), Miami (-0.239%, -0.0018) and Singapore (0.402%, 0.0034) | F186, F186.2; SPEC 11.7; `data/processed/session141_stage_e/look_bar.csv` |
+| Section 7.7: the 42 margins, the 18 verdicts, and the rows and days of each part | F186.2; `data/processed/session141_stage_e/look_bar.csv` and `look_verdicts.csv` |
+| Section 7.7: what it means (three of six) | F186.2, F186.9(2); SPEC 11.7 |
+| Section 7.7: the separate check | D136.12(d), F185.8, F186.3 |
+| Section 7.7: caveats (about 155 examples, the version change on 12 May 2026, 1.5 hours, the sea, the observations already used, the choices made elsewhere) | D136.13, F186.7; SPEC 11.6 |
+| Section 7.7: the combined forecast's daily maximum, mean error +0.08 (Amsterdam) to +0.49 (Miami) degrees C | F186.4; SPEC 11.7; `data/processed/session141_stage_e/look_descriptive.csv` |
+| Section 7.7: the description added after the test: two other fills not adopted | D138.3, F187.2; SPEC 11.8; `data/processed/session142_stage_e/dev_choice.txt` |
+| Section 7.7: the same description: learned weights (lower at 3 of 6), and the 95% ranges of the six margins over corrected AIFS (blocks of 14 days) | D138.4 to D138.6, F187.5 to F187.7; SPEC 11.8; `data/processed/session142_stage_e/claim_intervals.csv` |
 | Section 8.1: the one-hour comparison, mixed, 1 of 4 | F127, D78.1 |
 | Section 8.2: the rules and the sources; counts by formal test | D107.2, D107.3, D107.9, D108; ANALYSIS.md Part 1 item 4 (Tables 2a, 2b); F157.3, F157.4; F160.9 |
 | IFS reads cold; no fault found | F160.4, F162.8, ANALYSIS.md Part 1 item 4 |
@@ -1156,6 +1266,6 @@ carry record numbers in their own text. The new ones, in `figures/readme/`, do n
 | No accuracy figure for the live tool | D103.2, D105.6 |
 | The 2026-27 forward test | D73, D73.8, D77.6, D79, F122, F128, F129 |
 | The 8-in-10 ranges at 12 airports, and their pre-registered test (75% to 85%; the two parts) | D129.2 to D129.10, D130.2 |
-| Section 11: limitations | F182.6, D52, D57, D58, D72.9, D59.5, D71.1, D103.10, D59.3(c), SPEC 5.2 |
-| Section 12: what comes next | D121.2, D121.3, D124.2, F176, D129, F182, D134.2, D134.3, D107.4; SPEC 6 |
+| Section 11: limitations | F182.6, F186.7, D52, D57, D58, D72.9, D59.5, D71.1, D103.10, D59.3(c), SPEC 5.2 |
+| Section 12: what comes next | D121.2, D121.3, D124.2, F176, D129, F182, F186, D138.8, D131.11, D107.4; SPEC 6 |
 

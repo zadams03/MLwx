@@ -3,7 +3,7 @@
 _This file is a snapshot, overwritten each session, kept to about 10 KB
 (D133.7(f)). History of every earlier STATUS.md is in git._
 
-_Last updated: 28 December 2026, after session 141._
+_Last updated: 28 December 2026, after session 142._
 
 ---
 
@@ -11,9 +11,9 @@ _Last updated: 28 December 2026, after session 141._
 
 The end goal (D118.5): a live tool for ten or more airports that corrects
 every GFS run into an hourly curve to 48 hours ahead, plus the daily
-maximum. Version 1 is live and public. Stages A, C and D (on AIFS) are done;
-stage E's first step has had its one look (F186), not yet written into SPEC,
-RESULTS or README; stages B and H are open.
+maximum. Version 1 is live and public. Stages A, C and D (on AIFS) are done.
+Stage E's first step is done and written up in SPEC 11, RESULTS 7.7 and README
+(F186, F187). Stages B and H are open. Next is a live version of the blend.
 
 ### What is live
 
@@ -57,41 +57,40 @@ The AIFS curve passes at 6 of 6 new airports for AIFS, 2025-08-01 to
 2026-07-31; the smallest margin is +5.310 %, at SBGR against raw AIFS (F182,
 SPEC 10.7). The look is spent. Any use carries F182.6's caveats.
 
-### Stage E: its look is run and spent (D136, D137, F186, SPEC 11)
+### Stage E: its first step is done (F186, SPEC 11.7)
 
-- **The method:** the plain average, half and half, of the corrected GFS and
-  corrected AIFS curves at the 6-hourly leads, spread to every hour from 3 to
-  48 as a shift of the GFS curve. The daily maximum is read off it.
-- **The three results,** at six new airports (EHAM, KMIA, KSEA, OEJN, WSSS,
-  SAEZ), 2025-08-01 to 2026-07-31, counted separately:
-  - Hourly curve: smallest margin +5.883 % (+0.0469 C), OEJN, against the GFS
-    curve. The blend beats raw GFS, persistence and the corrected GFS curve
-    at 6 of 6 (expected 6 of 6: met).
-  - Daily maximum: smallest margin +5.355 % (+0.0547 C), OEJN, against the GFS
-    curve. The blend beats the same three at 6 of 6 (expected 6 of 6: met).
-  - 6-hourly steps: smallest margin -0.606 % (-0.0070 C), SAEZ, against the
-    AIFS curve. The blend beats the corrected AIFS curve at 4 of 6; KMIA and
-    SAEZ fail (expected at least 4 of 6: met).
-- **The independent check passed:** 42 of 42 bar rows, 18 of 18 verdicts.
-- **The look is spent and is not run again.** Any use of the result carries
-  D136.13's caveats. SPEC, RESULTS and README do not hold it yet (session
-  142).
-- `../MLwx-aifs-pull` and `../MLwx-aifs-pull2` are read only. Session 139's
-  `--verify` is not run again: it writes there.
+The blend is the plain average of the corrected GFS and corrected AIFS curves
+at the 6-hourly leads, spread to every hour by a straight line. Three results
+at six new airports, 2025-08-01 to 2026-07-31, counted separately:
 
-### Session order (D137.5)
+- Hourly curve: 6 of 6; smallest margin +5.883 %, at OEJN against the GFS
+  curve.
+- Daily maximum: 6 of 6; smallest margin +5.355 %, at OEJN against the GFS
+  curve.
+- 6-hourly steps, against the AIFS curve: 4 of 6; smallest margin -0.606 %, at
+  SAEZ. KMIA fails too.
 
-1. Session 141's review and commit.
-2. Session 142: stage E's result folded into SPEC (11.7 and the stage E
-   bullet), RESULTS and README.
-3. In session 142 too if the owner's rulings are collected beforehand,
-   otherwise later: the plain average (A) against learned weights (B) at the
-   six claim airports (D137.4). Descriptive only, and only after its own
-   DECISIONS entry, written before any of its scores. It changes no verdict.
+The look is spent. Any use carries SPEC 11.6's caveats. Two outcomes since, on
+spent data and not claims (F187, SPEC 11.8): the straight line stays as the
+fill between the steps, and learned weights are dropped, so the live blend
+uses the plain average.
 
-A GFS v17 Service Change Notice goes ahead of these. Later: stage F; a named
-stage H candidate, ranges that widen on uncertain days (D131.11, not opened);
-WeatherNext on hold (D107.4).
+`../MLwx-aifs-pull` and `../MLwx-aifs-pull2` are read only. Session 139's
+`--verify` is not run again: it writes there.
+
+### Session order (D138.8)
+
+1. Session 142's review and commit.
+2. Session 143: the live blend's design. It is a second output of the live
+   tool, logged separately and shown beside today's curve; the logged
+   `corrected` value does not change. The same design settles the rules for
+   refits and for version changes, for GFS and AIFS, and pre-registers the
+   blend's own test on 2026-27.
+
+A GFS v17 Service Change Notice goes ahead of these. Later: a named stage H
+candidate, ranges that widen on uncertain days (D131.11, not opened); stage F,
+whose refit and version rules are settled with the live blend's design
+(D138.8(b)); WeatherNext on hold (D107.4).
 
 ---
 
@@ -108,16 +107,19 @@ WeatherNext on hold (D107.4).
 - **One expected `[BAD]` (D131.12).** Each of stage B's three
   `--guard-check` self-tests, run by hand, prints one `[BAD]` case (its
   made-up first v17 cycle, 2026-11-15, is now rightly allowed).
+- **A live blend's test** must be pre-registered, and committed, before any
+  2026-27 value is scored in any test (SPEC 2.5, D138.8(c)). If another test's
+  look falls due first, the owner rules.
 - **A change to a logged value or a model** is recorded in DECISIONS before
   it goes live (D105.5(k)).
-- **SPEC 3.4's span** is now lines 259 to 290: 2,050 bytes, SHA-256
+- **SPEC 3.4's span** is now lines 262 to 293: 2,050 bytes, SHA-256
   `a02cbe9e03b52d881fab01c7ec3c9612effdaa5d049e97cd0e0ba369803e9ef9`. Every
   SPEC edit checks it is unchanged (D115.4).
 - **Fifteen frozen scripts** are never edited
   (`tests/test_frozen_scripts.py`). Stage C's, D's and E's looks are not
   run again.
 - **Tests (D116.2):** `.venv/bin/python -m unittest discover -s tests`;
-  629 tests, about 70 s (one skipped when no YAML parser is installed).
+  657 tests, about 70 s (one skipped when no YAML parser is installed).
 
 ---
 
@@ -136,4 +138,4 @@ WeatherNext on hold (D107.4).
 
 ## Next
 
-**Next planning session:** Review session 141 and commit. Then plan session 142 (D137.5), collecting the owner's rulings for the comparison of A and B (D137.4) in one round.
+**Next planning session:** Review session 142 and commit. Then plan session 143 (D138.8), the live blend's design, collecting the owner's rulings in one round.

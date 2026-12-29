@@ -46,13 +46,16 @@ The airports so far:
   D69). Its result is for the recipe at a sea-mixed grid point and is not
   directly comparable with the five airports above (DECISIONS D71.5).
 
-Stage C's claim was run at six further airports: Munich (EDDM), Chicago
-O'Hare (KORD), Toronto Pearson (CYYZ), Shenzhen (ZGSZ), Chongqing (ZUCK)
-and Wellington (NZWN) (section 9.5; DECISIONS D100, F150). Stage D's claim
-on ECMWF AIFS was run at six more: Warsaw (EPWA), Atlanta (KATL), Dallas
-Love Field (KDAL), Tokyo Haneda (RJTT), Chengdu (ZUUU) and Sao Paulo
-Guarulhos (SBGR) (section 10.7; DECISIONS D132, F182). The live
-product (stage G) runs at 49 airports (DECISIONS D103.4, D105.2).
+Stage C's claim was run at six further airports: Munich (EDDM), Chicago O'Hare
+(KORD), Toronto Pearson (CYYZ), Shenzhen (ZGSZ), Chongqing (ZUCK) and
+Wellington (NZWN) (section 9.5; DECISIONS D100, F150). Stage D's claim on
+ECMWF AIFS was run at six more: Warsaw (EPWA), Atlanta (KATL), Dallas Love
+Field (KDAL), Tokyo Haneda (RJTT), Chengdu (ZUUU) and Sao Paulo Guarulhos
+(SBGR) (section 10.7; DECISIONS D132, F182). Stage E's claim, on the two
+corrected models combined, was run at six more: Amsterdam Schiphol (EHAM),
+Miami (KMIA), Seattle-Tacoma (KSEA), Jeddah (OEJN), Singapore Changi (WSSS)
+and Buenos Aires Ezeiza (SAEZ) (section 11.7; DECISIONS D134.5, F186). The
+live product (stage G) runs at 49 airports (DECISIONS D103.4, D105.2).
 
 **The list is open-ended and more airports may follow.** Each airport's own
 facts — its code, its position, the forecast grid point it maps to, when it
@@ -793,8 +796,12 @@ side, because both are time-critical.
   Opened in DECISIONS D134, with corrected GFS and corrected AIFS only;
   NBM is not in its first step. Three ways to combine the two were
   screened at the six development airports, and the plain average was
-  chosen (DECISIONS D136, F185). Its first step is locked, with its claim
-  on six new airports; the look has not been run. Its design is section 11.
+  chosen (DECISIONS D136, F185). Its first step was locked and its claim run
+  once, on six new airports. The blend beats raw GFS, persistence and the
+  corrected GFS curve at 6 of 6, for the hourly curve and for the daily
+  maximum. At 6-hourly steps it beats the corrected AIFS curve at 4 of 6
+  (DECISIONS F186). Its design and result are section 11. Next is a live
+  version of the blend beside today's curve (DECISIONS D138.8).
 - **Stage F — upgrade policy.** What happens when any weather model
   changes version, starting with GFS v17.
 - **Stage G — live product, version 1.** For every GFS cycle (four a
@@ -1438,3 +1445,50 @@ today's curve (DECISIONS D134.4). OEJN and WSSS have sea in their grid box.
 The claim airports' observations to 2026-07-31 were used to fit the live GFS
 models, never scored. Build choices were made on six other airports, by
 rules written when the two curves' scores there were known, and no blend's.
+
+**11.7 The result (DECISIONS F186).** The look was run once, in session 141,
+and is spent. There are three verdicts, each counted separately; all three
+expectations were met.
+- **Hourly curve: 6 of 6.** The blend beats raw GFS, persistence and the
+  corrected GFS curve at 6 of 6 new airports, 2025-08-01 to 2026-07-31. The
+  smallest margin is +5.883 % (+0.0469 degrees C), at OEJN against the GFS
+  curve.
+- **Daily maximum: 6 of 6.** The blend beats the same three at 6 of 6. The
+  smallest margin is +5.355 % (+0.0547 degrees C), at OEJN against the GFS
+  curve.
+- **6-hourly steps: 4 of 6.** The blend beats the corrected AIFS curve at 4 of
+  6. It is worse at SAEZ (-0.606 %, -0.0070 degrees C) and at KMIA (-0.239 %,
+  -0.0018). At least 4 were expected, so none was to spare. At WSSS it is
+  better by only +0.402 % (+0.0034).
+
+| airport | hourly, over the GFS curve | daily maximum, over the GFS curve | 6-hourly, over the AIFS curve |
+|---|---|---|---|
+| EHAM | +9.710 | +12.869 | +4.922 |
+| KMIA | +9.328 | +8.987 | -0.239 (fails) |
+| KSEA | +9.742 | +18.734 | +6.023 |
+| OEJN | +5.883 | +5.355 | +9.558 |
+| WSSS | +7.217 | +13.005 | +0.402 |
+| SAEZ | +11.502 | +21.240 | -0.606 (fails) |
+
+Margins are in percent. Those over raw GFS and persistence are larger in every
+case (DECISIONS F186.2). So the blend is clearly better than corrected GFS
+alone at these airports, while its gain over corrected AIFS alone, at AIFS's
+own steps, is small or absent at three of the six. An independent checker,
+written before the look, re-derived the 42 parts of the bar and the 18
+verdicts; it does not test the model fits (DECISIONS F186.3). Described only,
+not part of the bar: the blend's daily maximum runs low on average at all six
+airports, by 0.08 to 0.49 degrees C (DECISIONS F186.4). The caveats of 11.6 go
+with any use of this result.
+
+**11.8 After the look (DECISIONS D138, F187).** Described on spent data: none
+of it is a claim, and no verdict of 11.7 changes. Two other ways to fill the
+hours between the 6-hourly steps were compared with the straight line at the
+six development airports, by 9.4's rule: a smooth curve (MAE 0.04 % lower, 4
+of 6 airports, 2 of 3 folds) and neighbour weights learned from past errors
+(0.37 % lower, 3 of 6, 3 of 3). Neither passes, so the straight line stays.
+Learned weights for the two curves were compared with the plain average at the
+six claim airports, by the same rule on the hourly rows: 0.23 % lower, 3 of 6
+airports, 3 of 3 folds. They fail, so they are dropped and the live blend uses
+the plain average (DECISIONS D138.4). With 95 % intervals for luck within the
+year, the blend's margin over the AIFS curve lies above zero at EHAM, KSEA and
+OEJN and includes zero at KMIA, WSSS and SAEZ.

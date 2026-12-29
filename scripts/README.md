@@ -168,6 +168,7 @@ re-run must happen in a clean clone (D62.3, D62.6).
 - **Session 139b:** a faster way to finish the second AIFS pull: the same messages from Google's copy of ECMWF's open data first, from AWS if that fails, each saved as it arrives (`session139b_aifs_pull.py`) (D135).
 - **Session 140:** stage E screened and locked: three ways to combine the corrected GFS and corrected AIFS curves, compared at the six development airports, with the plain average chosen (`session140_stage_e.py`); the claim tables' builder and the look script, gated and frozen, to be run once later (`session140_stage_e_look.py`); and a checker written separately from the rules' text (`session140_independent_check.py`) (D136).
 - **Session 141:** no new script: session 140's builder made stage E's six claim tables, then its look and its independent checker were each run once (D137, F186).
+- **Session 142:** two other ways to fill the hours between the combined forecast's 6-hourly steps, compared at the six development airports, and learned weights against the plain average at the six claim airports, all on spent data and never a result (`session142_fill_and_weights.py`) (D138, F187).
 - `../src/mlwx/`: the live tool's package (D103.3). It also holds the
   airport onboarding and refit of sessions 110 and 111.
 - `archive_decisions.py`: standing tool. Moves every DECISIONS entry outside the Live index to the archive and checks citations (D93.8). Run at the end of every session.

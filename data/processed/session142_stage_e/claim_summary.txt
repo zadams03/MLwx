@@ -1,0 +1,63 @@
+Session 142 --claim (D138.4, D138.5), 2026-12-28T19:31:29Z
+DESCRIBED ON SPENT DATA, never a claim (SPEC 2.5). F186's verdicts stand.
+
+GATE: PASS at 6 of 6 airports. The straight line equals the saved shift and blend at every row; the blend's n and MAE equal look_bar.csv's at 18 of 18 airport and verdict pairs; the daily maxima equal look_days.csv's.
+
+B against A, hourly (D138.4(b)); above zero means B is better
+  EHAM: n 66777; A 0.8201, B 0.8190; difference +0.0012 C [-0.0024, +0.0058]; margin +0.146 % [-0.302, +0.704]
+  KMIA: n 66805; A 0.7745, B 0.7746; difference -0.0001 C [-0.0097, +0.0094]; margin -0.013 % [-1.317, +1.161]
+  KSEA: n 66823; A 0.8799, B 0.8805; difference -0.0006 C [-0.0058, +0.0040]; margin -0.074 % [-0.647, +0.459]
+  OEJN: n 66930; A 0.7505, B 0.7531; difference -0.0026 C [-0.0044, -0.0008]; margin -0.341 % [-0.600, -0.103]
+  WSSS: n 66938; A 0.8728, B 0.8717; difference +0.0012 C [-0.0052, +0.0073]; margin +0.136 % [-0.632, +0.814]
+  SAEZ: n 66775; A 1.2201, B 1.2071; difference +0.0130 C [+0.0068, +0.0210]; margin +1.064 % [+0.553, +1.720]
+
+B against A, daily (D138.4(b)); above zero means B is better
+  EHAM: n 362; A 0.6901, B 0.6833; difference +0.0068 C [-0.0026, +0.0175]; margin +0.988 % [-0.383, +2.498]
+  KMIA: n 363; A 0.7851, B 0.7794; difference +0.0058 C [-0.0298, +0.0397]; margin +0.735 % [-3.811, +5.079]
+  KSEA: n 362; A 0.8609, B 0.8488; difference +0.0121 C [+0.0018, +0.0254]; margin +1.402 % [+0.218, +2.840]
+  OEJN: n 363; A 0.9664, B 0.9697; difference -0.0033 C [-0.0073, -0.0001]; margin -0.338 % [-0.745, -0.013]
+  WSSS: n 364; A 0.8744, B 0.8641; difference +0.0102 C [-0.0151, +0.0334]; margin +1.168 % [-1.738, +3.687]
+  SAEZ: n 362; A 0.9045, B 0.8896; difference +0.0150 C [-0.0079, +0.0460]; margin +1.655 % [-0.868, +5.086]
+
+B against A, 6-hourly (D138.4(b)); above zero means B is better
+  EHAM: n 11628; A 0.7826, B 0.7785; difference +0.0040 C [-0.0010, +0.0099]; margin +0.512 % [-0.124, +1.218]
+  KMIA: n 11604; A 0.7412, B 0.7293; difference +0.0119 C [+0.0005, +0.0239]; margin +1.604 % [+0.070, +3.118]
+  KSEA: n 11628; A 0.8480, B 0.8457; difference +0.0023 C [-0.0046, +0.0090]; margin +0.274 % [-0.544, +1.070]
+  OEJN: n 11644; A 0.6948, B 0.6961; difference -0.0013 C [-0.0033, +0.0006]; margin -0.194 % [-0.482, +0.084]
+  WSSS: n 11644; A 0.8486, B 0.8376; difference +0.0110 C [+0.0032, +0.0188]; margin +1.300 % [+0.387, +2.148]
+  SAEZ: n 11620; A 1.1694, B 1.1394; difference +0.0301 C [+0.0201, +0.0423]; margin +2.573 % [+1.691, +3.658]
+
+D138.4(c): D89.6 applied to B against A on the hourly rows
+  headline (unweighted mean of six airport MAEs): A 0.8863224556482492, B 0.8843136177664238; reduction 0.2266 % -> part (a) no (needs more than 1 %)
+  airports where B is lower: 3 of 6 -> part (b) no (needs 4)
+    EHAM: A 0.8201, B 0.8190, lower
+    KMIA: A 0.7745, B 0.7746, not lower
+    KSEA: A 0.8799, B 0.8805, not lower
+    OEJN: A 0.7505, B 0.7531, not lower
+    WSSS: A 0.8728, B 0.8717, lower
+    SAEZ: A 1.2201, B 1.2071, lower
+  folds where B is lower: 3 of 3 -> part (c) yes (needs 2)
+    2025-08..2025-11: A 0.9171, B 0.9168, lower
+    2025-12..2026-03: A 0.8400, B 0.8383, lower
+    2026-04..2026-07: A 0.9017, B 0.8976, lower
+  D89.6: not all three parts hold
+  headline interval: difference +0.0020 C [-0.0004, +0.0047]; margin +0.227 % [-0.048, +0.528]
+RULE'S OUTCOME: B fails; learned weights are dropped and the live blend uses A
+
+D138.5: the blend against the AIFS curve, 6-hourly steps; the verdicts stand at 4 of 6
+  EHAM: n 11628; aifs_curve 0.8231, blend 0.7826; difference +0.0405 C [+0.0167, +0.0579]; margin +4.922 % [+1.999, +7.091]
+  KMIA: n 11604; aifs_curve 0.7394, blend 0.7412; difference -0.0018 C [-0.0216, +0.0179]; margin -0.239 % [-2.877, +2.490]
+  KSEA: n 11628; aifs_curve 0.9023, blend 0.8480; difference +0.0543 C [+0.0183, +0.0943]; margin +6.023 % [+2.093, +9.946]
+  OEJN: n 11644; aifs_curve 0.7682, blend 0.6948; difference +0.0734 C [+0.0511, +0.0958]; margin +9.558 % [+6.795, +12.453]
+  WSSS: n 11644; aifs_curve 0.8521, blend 0.8486; difference +0.0034 C [-0.0137, +0.0227]; margin +0.402 % [-1.606, +2.712]
+  SAEZ: n 11620; aifs_curve 1.1624, blend 1.1694; difference -0.0070 C [-0.0334, +0.0183]; margin -0.606 % [-2.945, +1.526]
+
+The chosen fill is L: S and W are not scored at the claim airports (D138.3(e))
+
+B's weights by lead, mean over the year (last value)
+  EHAM: 6 h 0.60 (0.62), 12 h 0.61 (0.62), 18 h 0.63 (0.65), 24 h 0.63 (0.67), 30 h 0.62 (0.65), 36 h 0.62 (0.66), 42 h 0.60 (0.64), 48 h 0.61 (0.65)
+  KMIA: 6 h 0.74 (0.74), 12 h 0.78 (0.77), 18 h 0.82 (0.82), 24 h 0.78 (0.80), 30 h 0.79 (0.80), 36 h 0.80 (0.82), 42 h 0.78 (0.79), 48 h 0.80 (0.80)
+  KSEA: 6 h 0.52 (0.56), 12 h 0.57 (0.61), 18 h 0.58 (0.62), 24 h 0.58 (0.63), 30 h 0.59 (0.64), 36 h 0.60 (0.64), 42 h 0.60 (0.66), 48 h 0.61 (0.66)
+  OEJN: 6 h 0.56 (0.53), 12 h 0.52 (0.52), 18 h 0.53 (0.54), 24 h 0.51 (0.52), 30 h 0.51 (0.54), 36 h 0.55 (0.54), 42 h 0.55 (0.55), 48 h 0.57 (0.55)
+  WSSS: 6 h 0.75 (0.78), 12 h 0.75 (0.77), 18 h 0.74 (0.75), 24 h 0.66 (0.73), 30 h 0.69 (0.73), 36 h 0.68 (0.71), 42 h 0.66 (0.74), 48 h 0.69 (0.74)
+  SAEZ: 6 h 0.67 (0.72), 12 h 0.67 (0.73), 18 h 0.66 (0.73), 24 h 0.68 (0.75), 30 h 0.67 (0.74), 36 h 0.67 (0.73), 42 h 0.69 (0.74), 48 h 0.70 (0.74)

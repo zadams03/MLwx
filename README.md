@@ -83,6 +83,27 @@ Guarulhos.
 - This is one year and one look, and AIFS changed version inside that year.
   [RESULTS.md](RESULTS.md) has the table and every caveat.
 
+### The two corrected forecasts combined
+
+The project then combined corrected GFS and corrected AIFS: the plain average of the
+two every 6 hours, with the hours between filled by a straight line, so that it is an
+hourly curve again. It was tested once, on one year (1 August 2025 to 31 July 2026),
+at six more airports drawn by a fixed rule: Amsterdam Schiphol (EHAM), Miami (KMIA),
+Seattle-Tacoma (KSEA), Jeddah (OEJN), Singapore Changi (WSSS) and Buenos Aires Ezeiza
+(SAEZ). There were three separate counts.
+
+- **Hourly curve: 6 of 6 airports.** The error had to be lower than raw GFS's,
+  persistence's and corrected GFS's. The smallest margin is at Jeddah: 5.9% lower
+  than corrected GFS's.
+- **Daily maximum: 6 of 6 airports,** against the same three. The smallest margin is
+  at Jeddah: 5.4% lower than corrected GFS's.
+- **Against corrected AIFS, at its own 6-hourly steps: 4 of 6 airports.** It fails at
+  Miami (the error is 0.2% higher) and at Buenos Aires (0.6% higher, the smallest
+  margin). So the combined forecast clearly beats corrected GFS alone, but not always
+  corrected AIFS alone.
+- This is one year and one look, and that year has now been used.
+  [RESULTS.md](RESULTS.md) has the table and every caveat.
+
 ### The earlier results, at one hour a day
 
 Before the hourly curve, the project corrected GFS at one hour a day, local solar noon,
@@ -229,14 +250,16 @@ https://zadams03.github.io/MLwx-live/.
 - **GFS version 16 only.** All the GFS data is from version 16. When GFS moves to version 17,
   the models will not be retrained, and the page will mark those forecasts as not
   validated.
-- **Sea in the grid box.** Toronto, Shenzhen and Wellington have sea inside the GFS grid
-  box around the airport.
+- **Sea in the grid box.** Toronto, Shenzhen and Wellington have sea inside the GFS
+  grid box around the airport. So do Jeddah and Singapore, in the test of the
+  combined forecast.
 - **Hourly and daily-maximum errors are not comparable with the one-hour results.**
 - **Development airports flatter the method a little.** They were used to choose
   settings.
-- **The daily maximum tends to read a little low.** At the six new airports its average
-  error is +0.12 (Toronto) to +0.25 (Shenzhen) degrees C, which means the real maximum
-  was slightly warmer than shown.
+- **The daily maximum tends to read a little low.** At the six airports of the
+  hourly curve's test its average error is +0.12 (Toronto) to +0.25 (Shenzhen) degrees
+  C, which means the real maximum was slightly warmer than shown. For the combined
+  forecast, at its own six test airports, it is +0.08 (Amsterdam) to +0.49 (Miami).
 - **Rounded observations.** Eight of the 12 test airports report whole degrees, so even
   a perfect forecast would show an MAE of about 0.25 degrees C against them.
 - **The comparisons use years that are already spent.**
@@ -248,13 +271,15 @@ tool, and preparing the scoring of the forward test.
 
 Done since the plan was set: a saver for the German weather service's station forecasts
 (MOSMIX), running since 14 November 2026; three small checks and questions; the
-8-in-10 ranges on GFS; and AIFS corrected on its own.
+8-in-10 ranges on GFS; AIFS corrected on its own; and corrected GFS and corrected AIFS
+combined, tested at six new airports.
 
 Next, in this order:
 
-1. Combining corrected GFS and corrected AIFS into one forecast, tested at six new
-   airports.
-2. A plan for how to handle a weather model that changes version.
+1. A live version of the combined forecast, beside today's curve, with fixed rules
+   for refitting and for a weather model that changes version, and its own test
+   written down first.
+2. Ranges that widen on uncertain days.
 
 Google's WeatherNext stays on hold until access is granted.
 
@@ -392,12 +417,16 @@ numbers are entries in [DECISIONS.md](DECISIONS.md) or its
 | Sea in the grid box at Toronto, Shenzhen and Wellington | F132.3, D100.10 |
 | Hourly and daily-maximum errors are not comparable with one-hour results | D100.10, SPEC 9.6 |
 | The daily maximum's mean error +0.12 (Toronto) to +0.25 (Shenzhen) degrees C | ANALYSIS.md Part 1, item 1 and item 3 |
+| The combined forecast's daily maximum, mean error +0.08 (Amsterdam) to +0.49 (Miami) degrees C | F186.4; SPEC 11.7; `data/processed/session141_stage_e/look_descriptive.csv` |
 | Eight of 12 airports report whole degrees; the 0.25 degree floor | ANALYSIS.md Part 1, item 6 |
-| The order of the longer-term plan, what is done and what is next | D121.2, D121.3, D124.2, F176, D129, F182, D134.2, D134.3 |
+| The order of the longer-term plan, what is done and what is next | D121.2, D121.3, D124.2, F176, D129, F182, F186, D138.8, D131.11 |
 | The rules of the method: time-split only, bar fixed first, one look, missing data dropped and counted, same recipe everywhere, choices apart from claims | SPEC 2.1a, 2.2, 2.4, 2.5, 5.0, 5.3 |
 | AIFS: what was corrected, the six airports and their draw, the one year and one look | D130.3, D130.7, D132.3, D132.4, SPEC 10 |
 | AIFS: passed at 6 of 6; smallest margin 5.3% (Sao Paulo; 5.310); 5.3% to 39.8% lower than raw AIFS (largest 39.828) | F182, F182.2, SPEC 10.7, `data/processed/session138_aifs/look_bar.csv` |
 | AIFS changed version inside the test year | D131.5, F182.6 |
+| The combined forecast: how it is made, the six airports and their draw, the one year and one look | D134.3, D134.5, D136.3 to D136.5, D136.10, SPEC 11 |
+| The combined forecast: 6 of 6, 6 of 6 and 4 of 6; smallest margins 5.9% (5.883) and 5.4% (5.355), both Jeddah; worse than corrected AIFS at Miami by 0.2% (0.239) and at Buenos Aires by 0.6% (0.606) | F186, F186.2, SPEC 11.7, `data/processed/session141_stage_e/look_bar.csv` |
+| Sea in the grid box at Jeddah and Singapore | D136.13, F186.7, SPEC 11.6 |
 | The 8-in-10 ranges at 12 airports, not yet verified, and their pre-registered test | D129.5, D129.10, D130.2 |
 | The five steps in the diagram, and the target | SPEC 9.1, 9.3, 4.2 |
 | The one-hour target at local solar noon, daylight saving ignored | SPEC 4.1 |
@@ -487,8 +516,9 @@ the CLI reports and GHCN-Daily), and MAV's own, were read on 2026-11-01
   AIFS values at airports' grid
   points, and tables made from them, are also committed in
   `data/processed/session135_pull_test/`,
-  `data/processed/session136_aifs/`, `data/processed/session137_aifs/`
-  and `data/processed/session138_aifs/`, used for the corrected AIFS
+  `data/processed/session136_aifs/`, `data/processed/session137_aifs/`,
+  `data/processed/session138_aifs/` and
+  `data/processed/session141_stage_e/`, used for the corrected AIFS
   forecasts; the features derived from them are changes made by this
   project.
   The data is published under the Creative Commons Attribution 4.0

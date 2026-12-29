@@ -1,0 +1,45 @@
+Session 142: stage E written up; the straight line and the plain average both stay, so the live blend starts from the method that was tested (D138, F187)
+
+D138 records the owner's decisions of 2026-12-28, before any new score:
+F186 accepted; two other ways to fill the hours between the 6-hourly
+steps; the comparison of the plain average (A) and learned weights (B) at
+the six claim airports, and what it decides; intervals for the blend's
+margins over the AIFS curve; and what follows stage E.
+
+Stage E's result (F186) is now in SPEC 11.7, RESULTS 7.7 and README, with
+its caveats. The blend of corrected GFS and corrected AIFS beats raw GFS,
+persistence and corrected GFS at 6 of 6 new airports, for the hourly curve
+and for the daily maximum. At 6-hourly steps it beats corrected AIFS at 4
+of 6: it fails at Miami and Buenos Aires.
+
+Everything scored in this session is on spent data. These are build
+choices and descriptions, never results, and no verdict of F186 changes.
+- The fills, at the six development airports, hourly: a smooth curve is
+  0.04 % better than the straight line (4 of 6 airports, 2 of 3 folds) and
+  learned neighbour weights 0.37 % (3 of 6, 3 of 3). The rule needs more
+  than 1 %, so neither is adopted and the straight line stays. Neither was
+  scored at a claim airport.
+- B against A, at the six claim airports, hourly: 0.23 % better, 3 of 6
+  airports, 3 of 3 folds. It fails the rule, so learned weights are
+  dropped and the live blend uses the plain average.
+- The blend's margins over the AIFS curve, with 95 % intervals for luck
+  within the year: above zero at EHAM, KSEA and OEJN; including zero at
+  KMIA, WSSS and SAEZ. The count stays 4 of 6.
+
+Checks: before any new score, both modes of the new script reproduced the
+saved curves and scores of sessions 140 and 141 exactly. No model was
+fitted, and the look was not run again. The planning chat's review
+recomputed all 51 comparisons and their intervals from the saved
+predictions with its own code, and the airport and fold counts: all equal.
+
+Corrected before commit, after the review: README and RESULTS now say that
+the combined forecast's daily maximum reads low, by 0.08 to 0.49 C on
+average, and README's older line on this names the test it is about.
+
+Next, session 143: the live blend's design. It is a second logged output
+beside today's curve, with the logged corrected value unchanged. Its rules
+for refits and version changes are settled there too, and its own 2026-27
+test is pre-registered before any 2026-27 value is scored.
+
+D134, D136, D137 and F186 moved to the archive. Tests: 657 run, 1 skipped,
+0 failures. No 2026-27 value was scored.

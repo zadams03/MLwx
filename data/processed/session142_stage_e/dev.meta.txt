@@ -1,0 +1,20 @@
+Session 142 dev (D138), 2026-12-28T19:30:55Z; python 3.12.2; numpy 2.5.2; run time 14 s
+script scripts/session142_fill_and_weights.py sha256 6990ae8695bfe54e4196965a57f8f5ef0376b960cf53a5226d6dace264c721dd
+imported scripts/session140_stage_e.py sha256 51f0a6c50e1f4bd2abcfdf77a44d98462c3992a6cebc4a183ce69b3d997b57dc
+imported scripts/session97_stagec_cv.py sha256 987ab6bacc3a4171710e4eb9b10e967108ede52fa572f4611413d24ac5631f91
+imported scripts/session104_curve_cv.py sha256 6dcd872791463bf58f6578da35e577441a444562b398385c775749bf5890d4cb
+imported scripts/session106_claim_look.py sha256 5e046acffc6eb28619d1883c8b93b6ff97bc3305addade56be5ab30af169281a
+imported scripts/session136_aifs_screen.py sha256 bb1b9702f96a57bd484c9e2ef9135422ec6d5b413f1502a908a2c155133d295a
+imported scripts/session137_aifs_look.py sha256 8d19aa89c4645f2f526581bc8b67b183a8910784c3d7759b3c1358f9b78906c8
+inputs:
+  ../MLwx-stagee/screen_pred_EGLC.csv.gz sha256 436e4591059c5e62146327e61d39e799cededd0d0a229bd8e94a0b3f182ff77e
+  ../MLwx-stagee/screen_pred_LFPG.csv.gz sha256 1776a17e89f63e0408be9fff27102391e232483607ed4a309c109eca4d3d633e
+  ../MLwx-stagee/screen_pred_KDSM.csv.gz sha256 60e6aafde64190c4fde52ca12ff3ed59f4d17b76ed00ff73537131120d74d57a
+  ../MLwx-stagee/screen_pred_YSDU.csv.gz sha256 8e039e7895f50ed88333336a2eacba0ab3926b6dd6d5f51d0c843f6fadfea053
+  ../MLwx-stagee/screen_pred_KRNO.csv.gz sha256 2b380331d0df759173437860b5b6b84cec0942ba4bf1523cc816a3bbf5b37c1a
+  ../MLwx-stagee/screen_pred_KSFO.csv.gz sha256 df12a0aed13f7cd4e6118a64a7c1c4010c738a3c1f2aaabb230e09a56c686c78
+  data/processed/session140_stage_e/screen_scores.csv sha256 f79c5e046b8714365336e2a3e528ddb7ce0097eee6a4154d384d1730678f082c
+outputs:
+  data/processed/session142_stage_e/dev_scores.csv sha256 7f2197ea939e8feb7302c35158bd569e8c28983122239c542df4a38984273c2e
+  data/processed/session142_stage_e/dev_intervals.csv sha256 3d00881018c1d3a822a6590792658497b7f6937f1e55dc6ec96351147a28aec0
+  data/processed/session142_stage_e/dev_choice.txt sha256 2281dea52953159fbbe2f481dec20e91b7c042393407f4a06f26af0168e02b56
