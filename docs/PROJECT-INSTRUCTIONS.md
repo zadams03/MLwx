@@ -193,6 +193,10 @@ prompt beforehand. House style:
   the record.
 - Raw GRIB (large, re-fetchable) is **gitignored** (D47) — commit processed data + manifests, never
   the ~GB raw. Watch that `git status` never stages raw GRIB.
+- **Redeploys.** For every redeploy the planning chat gives Zac each changed
+  deploy file (`live.yml`, `refit.yml` and the like) whole, with its
+  `SET-AT-DEPLOY` values filled in, ready to paste, never as single lines. It
+  parses the file as YAML first. Steps are given one at a time (D140.9).
 
 ---
 

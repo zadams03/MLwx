@@ -54,6 +54,12 @@ session hold one piece of work's outputs:
   already used; described in ANALYSIS.md 4.3.
 - `session143_precision/`: how coarsely ECMWF packs its AIFS files before and after 20 October 2026 (no
   forecast value is kept), and what that does to the combined forecast on data already used.
+- `session144_gate/`: the code check of the live combined forecast's scoring script, on data already used.
+  Its figures are never results.
+
+`session144_aifs_base.csv` lists the AIFS training tables of the 49 live airports (rows, first and last
+cycle, SHA-256). The tables themselves are outside the repo, in `MLwx-aifs-live-build/`, and go to the
+private repo `zadams03/MLwx-models` as a Release.
 
 ## models/
 
@@ -112,4 +118,5 @@ The data's sources and terms are in the root README's data credits section,
 | `MLwx-pull-f025-048/` | D98, F147 |
 | `MLwx-stagee/`; stage E's screen, claim inputs and look | D136, F185, D137, F186 |
 | The claim airports' tables | D100, F149 |
+| The AIFS training tables of the 49 live airports; `MLwx-aifs-live-build/` | D140.4, F189 |
 | The range script's code check; the six airports for the combined forecast's test | D129.9, D134.5, F183 |

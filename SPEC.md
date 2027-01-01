@@ -1509,4 +1509,6 @@ hourly curve 12 of 12; daily maximum at least 10; 6-hourly steps at least 7.
 Nothing is expected at the 37 or after v17. No accuracy figure is computed
 before its look. The daily maximum is the read-off plus a running correction
 (weight 0.02), chosen on spent data at the 12 airports of stage E (DECISIONS
-F188); 11.7's claim is about the read-off.
+F188); 11.7's claim is about the read-off. How the monthly refit gets its rows
+and observations, and what happens when some are missing, is in DECISIONS
+D140.4 to D140.7; how the test reads the logged files is in D140.10.

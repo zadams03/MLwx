@@ -1,0 +1,15 @@
+# MLwx-models: what must not enter the history (the store, aifs/, does).
+__pycache__/
+*.pyc
+.DS_Store
+# the MLwx code and the MLwx-live clone are checked out for each run
+mlwx/
+live/
+# the base tables, the month before's models and the run's output are Release assets
+base/
+previous/
+out/
+*.tar
+# partial and temporary files are never committed
+*.partial
+*.tmp

@@ -1,0 +1,18 @@
+# MLwx-models: the exact Python packages the monthly refit installs (DECISIONS D140.5).
+#
+# The same pins as MLwx-live's requirements.txt (Python 3.12): the same versions are why a month refitted on
+# another computer gives equal models.
+numpy==2.5.2
+lightgbm==4.7.0
+scipy==1.18.0
+scikit-learn==1.9.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+narwhals==2.24.0
+eccodes==2.48.0
+eccodeslib==2.48.0.26
+eckitlib==2.1.1.26
+findlibs==0.1.3
+cffi==2.1.1
+pycparser==3.0
+attrs==26.1.0

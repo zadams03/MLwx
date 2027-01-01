@@ -466,10 +466,31 @@ class PassWorking(PassCase):
         self.assertEqual(text.count("Blend max, "), 48)
         self.assertIn("GFS and AIFS blend (under test)", text)
         self.assertIn("ranges belong to the corrected GFS curve, not to the blend", text)
+        self.assertEqual(text.count("The AIFS part uses the models fitted for 2026-10."), 1)
         self.assertEqual(text.count("No blend here this month"), 1)
         for word in ("mae", "skill", "improvement", "better than", "percent"):
             self.assertNotIn(word, text.split("</style>")[1].lower())
         self.assertNotIn("%", text.split("</style>")[1])
+
+
+class PageMonth(Case):
+    """D140.8: the page's note names the month of the AIFS models, and says so plainly if it is not the cycle's own."""
+
+    def page(self, month):
+        models = FakeMonth()
+        models.month = month
+        drive(self.tmp, RUNS[0], latest_only=True, models_for=lambda folder, cycle: models)
+        return (self.tmp / "site" / "index.html").read_text()
+
+    def test_own_month_and_an_older_one(self):
+        own = self.page("2026-10")
+        self.assertIn("The AIFS part uses the models fitted for 2026-10.", own)
+        shutil.rmtree(self.tmp)
+        old = self.page("2026-09")
+        note = "The AIFS part uses the models fitted for 2026-09, not 2026-10, this cycle&#x27;s own month: that month&#x27;s " \
+               "models were not there yet when the blend was made."
+        self.assertEqual(old.count(note), 1)
+        self.assertEqual(old.replace(note, "The AIFS part uses the models fitted for 2026-10."), own)     # nothing else changes
 
 
 class PassFailing(PassCase):

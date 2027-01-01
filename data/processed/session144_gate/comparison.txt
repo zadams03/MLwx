@@ -1,0 +1,70 @@
+Session 144's gate of scripts/session144_blend_score.py (DECISIONS D139.11, D140.10).
+CODE CHECK ON SPENT DATA (2025-26), NEVER A RESULT: every figure here is already on record.
+run 2027-01-01T11:51Z; script SHA-256 de5f31f9390fcd976a187bceff44ce5029fe471af23df8c5c1ec74166042f91b; python 3.12.2; numpy 2.5.2; lightgbm 4.7.0
+imported scripts/session129_live_score.py sha256 0c12c621e8f48d2e218c444967030becec1d0136a377fad5ee306eb7aa30bf80
+imported scripts/session139_range_score.py sha256 e87392b0bcadb6de1ad04d396aae248289f352c5e1ed1624a268181eaffeacc3
+input ../MLwx-stagee/screen_pred_EGLC.csv.gz sha256 436e4591059c5e62146327e61d39e799cededd0d0a229bd8e94a0b3f182ff77e
+input ../MLwx-stagee/screen_pred_LFPG.csv.gz sha256 1776a17e89f63e0408be9fff27102391e232483607ed4a309c109eca4d3d633e
+input ../MLwx-stagee/screen_pred_KDSM.csv.gz sha256 60e6aafde64190c4fde52ca12ff3ed59f4d17b76ed00ff73537131120d74d57a
+input ../MLwx-stagee/screen_pred_YSDU.csv.gz sha256 8e039e7895f50ed88333336a2eacba0ab3926b6dd6d5f51d0c843f6fadfea053
+input ../MLwx-stagee/screen_pred_KRNO.csv.gz sha256 2b380331d0df759173437860b5b6b84cec0942ba4bf1523cc816a3bbf5b37c1a
+input ../MLwx-stagee/screen_pred_KSFO.csv.gz sha256 df12a0aed13f7cd4e6118a64a7c1c4010c738a3c1f2aaabb230e09a56c686c78
+input ../MLwx-stagee/look_pred_EHAM.csv.gz sha256 f29da548532c1e36ba49e692d785d23f55772f6d53474194fa11b388e897b45c
+input ../MLwx-stagee/look_pred_KMIA.csv.gz sha256 22e0e6dacecab232d48e2afd9c1d90369796bb0242e288630aee30251868839a
+input ../MLwx-stagee/look_pred_KSEA.csv.gz sha256 af75c28e53b3086f7d70eb931226a51c19568401f9590c373e7ec99ddc600c00
+input ../MLwx-stagee/look_pred_OEJN.csv.gz sha256 60d1d8442a50bf72bdbcf9181779fd5985560df76aba97b0d82d4a449209d6e7
+input ../MLwx-stagee/look_pred_WSSS.csv.gz sha256 265d0937e1f5ffefa4ba58917e319b5392047fcd57fc10981e162d314c7b0b64
+input ../MLwx-stagee/look_pred_SAEZ.csv.gz sha256 201cef8689227cf53c8109368077ac4979bae6748888fb5e5dc4e3c445c3b913
+
+GATE (a), development: PASS: data/processed/session140_stage_e/gate_bar.csv: rows 42 recorded, 42 recomputed; cells compared 378, equal 378; whole file byte-equal: True
+GATE (a), claim: PASS: data/processed/session141_stage_e/look_bar.csv: rows 42 recorded, 42 recomputed; cells compared 378, equal 378; whole file byte-equal: True
+GATE (b): PASS: with session 143's b, the blend's daily n and MAE equal its mae_corrected at 12 of 12 airports
+
+development, b_max_0: made-up files: {'GFS log files': 1460, 'GFS log rows': 401904, 'blend files': 1459, 'blend rows': 401886, 'daily maxima': 8284}
+  paths under blend/ in the history: 2918; cycles with a blend file: 1459; first 2025-08-01T00:00Z
+  write-once (every path under blend/ added once, never changed or deleted): PASS (0 paths fail)
+  pairs, GFS values and sums (D140.10(b), (c)): PASS (0 problems)
+  files under aifs/ changed after they were added (reported, not scored): 0
+  rows of airports not in this test: 0; unreadable versions of the blend's state file: 0
+  cycles 2025-08-01T00:00Z to 2026-07-31T18:00Z: with a GFS log file 1460, with a blend 1459, without 1
+    no blend, reason: 1 x no reason in the blend's state file
+  blend issue lag in hours: median 8.00, maximum 8.00
+  cycles that used an older month's AIFS models: 0; a later month's: 0
+  BLEND INVENTORY: PASS
+development, b_max_session143: made-up files: {'GFS log files': 1460, 'GFS log rows': 401904, 'blend files': 1459, 'blend rows': 401886, 'daily maxima': 8284}
+  paths under blend/ in the history: 2918; cycles with a blend file: 1459; first 2025-08-01T00:00Z
+  write-once (every path under blend/ added once, never changed or deleted): PASS (0 paths fail)
+  pairs, GFS values and sums (D140.10(b), (c)): PASS (0 problems)
+  files under aifs/ changed after they were added (reported, not scored): 0
+  rows of airports not in this test: 0; unreadable versions of the blend's state file: 0
+  cycles 2025-08-01T00:00Z to 2026-07-31T18:00Z: with a GFS log file 1460, with a blend 1459, without 1
+    no blend, reason: 1 x no reason in the blend's state file
+  blend issue lag in hours: median 8.00, maximum 8.00
+  cycles that used an older month's AIFS models: 0; a later month's: 0
+  BLEND INVENTORY: PASS
+claim, b_max_0: made-up files: {'GFS log files': 1460, 'GFS log rows': 401904, 'blend files': 1459, 'blend rows': 401886, 'daily maxima': 8592}
+  paths under blend/ in the history: 2918; cycles with a blend file: 1459; first 2025-08-01T00:00Z
+  write-once (every path under blend/ added once, never changed or deleted): PASS (0 paths fail)
+  pairs, GFS values and sums (D140.10(b), (c)): PASS (0 problems)
+  files under aifs/ changed after they were added (reported, not scored): 0
+  rows of airports not in this test: 0; unreadable versions of the blend's state file: 0
+  cycles 2025-08-01T00:00Z to 2026-07-31T18:00Z: with a GFS log file 1460, with a blend 1459, without 1
+    no blend, reason: 1 x no reason in the blend's state file
+  blend issue lag in hours: median 8.00, maximum 8.00
+  cycles that used an older month's AIFS models: 0; a later month's: 0
+  BLEND INVENTORY: PASS
+claim, b_max_session143: made-up files: {'GFS log files': 1460, 'GFS log rows': 401904, 'blend files': 1459, 'blend rows': 401886, 'daily maxima': 8592}
+  paths under blend/ in the history: 2918; cycles with a blend file: 1459; first 2025-08-01T00:00Z
+  write-once (every path under blend/ added once, never changed or deleted): PASS (0 paths fail)
+  pairs, GFS values and sums (D140.10(b), (c)): PASS (0 problems)
+  files under aifs/ changed after they were added (reported, not scored): 0
+  rows of airports not in this test: 0; unreadable versions of the blend's state file: 0
+  cycles 2025-08-01T00:00Z to 2026-07-31T18:00Z: with a GFS log file 1460, with a blend 1459, without 1
+    no blend, reason: 1 x no reason in the blend's state file
+  blend issue lag in hours: median 8.00, maximum 8.00
+  cycles that used an older month's AIFS models: 0; a later month's: 0
+  BLEND INVENTORY: PASS
+files:
+  bar.csv sha256 ce270b1862908fa0aff26283c0ed3dd030aee52dea33031fef6dbaccf53419cc
+  verdicts.csv sha256 0e01777f6ae92d2d48504f64a78df5b6c7c373852c75ec3d7e643e7c9b18670a
+  daily_corrected.csv sha256 aaa1c6cf269ce082157132329e43c88022f41a2ce115ccc3bf765df1c9e5187c

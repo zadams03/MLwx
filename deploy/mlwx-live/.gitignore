@@ -6,6 +6,9 @@ __pycache__/
 mlwx/
 # the frozen models come from a Release asset
 models/
+# the newest two months' AIFS models, from Release assets (D140.8)
+aifs-models/
+aifs-new/
 # the page is built by each run and published to GitHub Pages
 site/
 # partial and temporary files are never committed: a log or snapshot file is written under a

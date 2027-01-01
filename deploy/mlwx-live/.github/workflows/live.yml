@@ -1,24 +1,30 @@
 # MLwx-live: issue every new GFS cycle (DECISIONS D103.7 to D103.9).
 #
+# After today's curve, each run also makes the GFS and AIFS blend, a second output that is under test (D139).
+#
 # Every hour at 15 and 40 minutes past (UTC), and by hand (D112.6). A run whose only change is the time in
-# the state file's last_run.at commits nothing and does not republish the page (D117.5(c)).
+# last_run.at, in either state file, commits nothing and does not republish the page (D117.5(c), D140.8).
 # Each run:
 #   1. checks out the latest commit of this repo's main (the log and the tracker state), even if the run
 #      waited in the queue, and the MLwx code at ONE pinned commit;
 #   2. installs the pinned requirements;
 #   3. gets the frozen models (one Release asset, D103.5) from the private repo MODELS_REPO, read with the
 #      read-only token in the secret MODELS_TOKEN (D126.3; the job stops at once if the secret is empty),
-#      checked against the manifest SHA-256 held in the code;
+#      checked against the manifest SHA-256 held in the code; and the newest two months' AIFS models (Releases
+#      aifs-models-YYYY-MM of the same repo), which are refitted every month. Nothing about the AIFS models can
+#      stop the run or change today's curve: if they cannot be fetched, the newest ones in the cache are used;
+#      with none at all there is no blend and the job ends red (D140.8);
 #   4. runs the runner: every cycle of the past 48 hours that has arrived and is not yet logged, in time order;
-#   5. if anything besides last_run.at changed (a log or snapshot file, a stop, last_run.status), commits
-#      the log files, the observation snapshots (obs/, D105.7) and the tracker state (each log and
-#      snapshot file is written once and never edited), and pushes them; if the push did not land on main
-#      (a failed rebase is aborted), the job fails here and the page is not published;
+#      then the blend of each of them, when AIFS's files are there (D139.4);
+#   5. if anything besides last_run.at changed (a log or snapshot file, a blend, a stop, last_run.status),
+#      commits the log files, the observation snapshots (obs/, D105.7), the blend's files (blend/, aifs/) and
+#      the tracker state (each file but the state is written once and never edited), and pushes them; if the
+#      push did not land on main (a failed rebase is aborted), the job fails here and the page is not published;
 #   6. publishes the static page to GitHub Pages (skipped when only last_run.at changed);
 #   7. fails the job (so the owner is told) on any runner exit code other than 0 and 2 (D125.3): 3 when
-#      a cycle issued nothing, 1 or anything else when the runner itself failed. A cycle still waiting
-#      for its data (exit code 2) is not a failure; every run tries it again until it is 20 hours old
-#      (D125.2).
+#      a cycle issued nothing or has no blend for good, 4 when the blend step failed unexpectedly (today's
+#      curve was issued), 1 or anything else when the runner itself failed. A cycle still waiting for its
+#      data (exit code 2) is not a failure; every run tries it again until it is 20 hours old (D125.2).
 #
 # This is a template: a commit cannot hold its own hash. The two values marked SET-AT-DEPLOY below
 # (MLWX_COMMIT and MODELS_TAG) are set by the owner at each deploy, and the deployed values are recorded
@@ -112,6 +118,82 @@ jobs:
           tar -xf "$MODELS_FILE" -C models
           rm "$MODELS_FILE"
 
+      # D140.8: the newest two months' AIFS models, because a cycle of a month's last day can be issued after the
+      # next month's models are there. No step about them can fail the job or stop the runner (each has a time
+      # limit of its own); aifs-models/ is always made.
+      - name: Find the newest two months of AIFS models
+        id: aifs
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ secrets.MODELS_TOKEN }}
+        run: |
+          mkdir -p aifs-models
+          months=""
+          if tags="$(gh release list --repo "$MODELS_REPO" --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName')"; then
+            months="$(printf '%s\n' "$tags" | sed -nE 's/^aifs-models-([0-9]{4}-(0[1-9]|1[0-2]))$/\1/p' \
+              | awk -v now="$(date -u +%Y-%m)" '$0 <= now' | sort -u | tail -n 2 | paste -sd ' ' -)"
+          else
+            echo "The list of Releases could not be read: the newest AIFS models in the cache are used."
+          fi
+          echo "AIFS models wanted: ${months:-none}"
+          echo "months=$months" >> "$GITHUB_OUTPUT"
+          echo "key=${months// /_}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the AIFS models from the cache
+        id: aifs_cache
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/cache/restore@v5
+        with:
+          path: aifs-models
+          key: aifs-models-${{ steps.aifs.outputs.key }}
+          restore-keys: aifs-models-
+
+      - name: Download the AIFS models that are not there yet
+        id: aifs_download
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ secrets.MODELS_TOKEN }}
+          MONTHS: ${{ steps.aifs.outputs.months }}
+        run: |
+          mkdir -p aifs-models
+          complete=true
+          new=false
+          for m in $MONTHS; do
+            if [ -f "aifs-models/$m/manifest.txt" ]; then continue; fi
+            rm -rf aifs-new
+            mkdir aifs-new
+            if gh release download "aifs-models-$m" --repo "$MODELS_REPO" --pattern aifs-models.tar --dir aifs-new \
+                && tar -xf aifs-new/aifs-models.tar -C aifs-new && [ -f "aifs-new/$m/manifest.txt" ]; then
+              rm -rf "aifs-models/$m"
+              mv "aifs-new/$m" "aifs-models/$m"
+              new=true
+              echo "Downloaded the AIFS models of $m."
+            else
+              echo "The AIFS models of $m could not be fetched: the months already here are used."
+              complete=false
+            fi
+          done
+          rm -rf aifs-new
+          if [ -n "$MONTHS" ] && [ "$complete" = true ]; then
+            for d in aifs-models/*/; do                   # only the months wanted stay, so the cache does not grow
+              case " $MONTHS " in *" $(basename "$d") "*) ;; *) rm -rf "$d" ;; esac
+            done
+            if [ "$new" = true ]; then echo "save=true" >> "$GITHUB_OUTPUT"; fi
+          fi
+          echo "AIFS models here: $(ls aifs-models | paste -sd ' ' -)"
+
+      - name: Save the AIFS models to the cache
+        if: steps.aifs_download.outputs.save == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/cache/save@v5
+        with:
+          path: aifs-models
+          key: aifs-models-${{ steps.aifs.outputs.key }}
+
       - name: Run the runner
         id: runner
         env:
@@ -119,18 +201,19 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
           set +e
-          python -m mlwx.runner --root . --models models --commit "$MLWX_COMMIT"
+          mkdir -p aifs-models
+          python -m mlwx.runner --root . --models models --commit "$MLWX_COMMIT" --aifs-models aifs-models
           echo "code=$?" >> "$GITHUB_OUTPUT"
           exit 0
 
-      # D117.5(c): if the only change is the time in the state file's last_run.at (no code reads it), or
-      # nothing changed, there is nothing to commit and the page is not republished.
+      # D117.5(c), D140.8: if the only change is the time in last_run.at (no code reads it), in one state file or
+      # in both, or nothing changed, there is nothing to commit and the page is not republished.
       - name: Decide whether anything besides last_run.at changed
         id: changes
         run: |
           python - <<'PY'
           import json, os, subprocess
-          STATE = "state/tracker_gfs.json"
+          STATES = ("state/tracker_gfs.json", "state/tracker_blend.json")
 
           def without_at(text):
               d = json.loads(text)
@@ -138,17 +221,19 @@ jobs:
                   d["last_run"].pop("at", None)
               return d
 
+          def only_at(path):
+              head = subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, text=True, check=True).stdout
+              with open(path) as f:
+                  return without_at(head) == without_at(f.read())
+
           status = subprocess.run(["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
                                   capture_output=True, text=True, check=True).stdout
           entries = [e for e in status.split("\0") if e]
           if not entries:
               commit, why = False, "nothing changed"
-          elif entries == [" M " + STATE]:
-              head = subprocess.run(["git", "show", "HEAD:" + STATE], capture_output=True, text=True, check=True).stdout
-              with open(STATE) as f:
-                  now = f.read()
-              same = without_at(head) == without_at(now)
-              commit, why = (not same), ("only last_run.at changed" if same else "the state file changed")
+          elif all(e in [" M " + s for s in STATES] for e in entries):
+              same = all(only_at(e[3:]) for e in entries)
+              commit, why = (not same), ("only last_run.at changed" if same else "a state file changed")
           else:
               commit, why = True, f"{len(entries)} changed path(s)"
           print(f"{why}: {'commit, push and publish' if commit else 'no commit, no push, no page'}")
@@ -162,7 +247,9 @@ jobs:
           git config user.name "mlwx-live"
           git config user.email "mlwx-live@users.noreply.github.com"
           git add log state
-          if [ -d obs ]; then git add obs; fi
+          for d in obs blend aifs; do
+            if [ -d "$d" ]; then git add "$d"; fi
+          done
           if git diff --cached --quiet; then
             echo "nothing new to commit"
           else
@@ -206,6 +293,7 @@ jobs:
         run: |
           case "$CODE" in
             0|2) echo "The runner finished with exit code $CODE: not a failure." ;;
-            3) echo "The runner finished with exit code 3 (a cycle issued nothing); see its output above."; exit 1 ;;
+            3) echo "The runner finished with exit code 3 (a cycle issued nothing, or has no blend for good); see its output above."; exit 1 ;;
+            4) echo "The runner finished with exit code 4 (an unexpected error in the blend; today's curve was issued); see its output above."; exit 1 ;;
             *) echo "The runner finished with exit code '$CODE' (the runner failed); see its output above."; exit 1 ;;
           esac

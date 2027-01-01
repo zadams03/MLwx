@@ -653,8 +653,9 @@ class TestWorkflow(unittest.TestCase):
         except ImportError:
             self.skipTest("no YAML parser installed; the workflow is checked by text above")
         doc = yaml.safe_load(self.t)
-        self.assertEqual(doc["on"]["schedule"][0]["cron"], CRON)
-        self.assertIn("workflow_dispatch", doc["on"])
+        on = doc["on"] if "on" in doc else doc[True]        # PyYAML reads the key `on` as True (YAML 1.1)
+        self.assertEqual(on["schedule"][0]["cron"], CRON)
+        self.assertIn("workflow_dispatch", on)
         self.assertEqual(doc["jobs"]["save"]["permissions"], {"contents": "write"})
 
 

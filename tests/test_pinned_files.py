@@ -3,7 +3,9 @@
 
 `scripts/session129_live_score.py` is frozen (D123.2), but it imports
 `src/mlwx` as it is on the day of the look. Until both looks of D105.5 are
-run, these seven files are held at their bytes at commit 3bf156f. Each
+run, and the looks of D139.11's test (the live blend's) are done too, because
+its script imports session 129's (D140.11), these seven files are held at
+their bytes at commit 3bf156f. Each
 value is held as a constant (D98.2); each was checked equal to
 `git show 3bf156f:<path> | shasum -a 256` in session 131, Step 1.
 

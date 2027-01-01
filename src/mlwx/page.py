@@ -33,6 +33,9 @@ NO_RANGES = "The 8-in-10 ranges are not available in this build, so none is show
 BLEND_LABEL = "GFS and AIFS blend (under test)"      # D139.2, D139.11
 BLEND_NOTE = ("The third line and the \"Blend max\" column average the corrected GFS forecast with a corrected forecast "
               "from ECMWF's AIFS model. They are being tested on this season's forecasts and are not yet verified.")
+BLEND_MONTH_NOTE = "The AIFS part uses the models fitted for {}."                  # D140.8
+BLEND_OLD_MONTH_NOTE = ("The AIFS part uses the models fitted for {}, not {}, this cycle's own month: that month's models "
+                        "were not there yet when the blend was made.")
 BLEND_RANGE_NOTE = "The 8-in-10 ranges belong to the corrected GFS curve, not to the blend."
 BLEND_STYLE = """:root { --blend:#1d4ed8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blend:#7db1ff; } }
@@ -161,6 +164,12 @@ def stop_notes(state, latest_cycle, now):
     return notes
 
 
+def blend_month_note(month, cycle):
+    """Which month's AIFS models the blend used, said plainly if it is not the cycle's own month."""
+    own = f"{cycle:%Y-%m}"
+    return BLEND_MONTH_NOTE.format(month) if month == own else BLEND_OLD_MONTH_NOTE.format(month, own)
+
+
 def build_page(root, model, airports, state, now, ranges_path=None, blend=None):
     """The page's HTML. ranges_path: the ranges file to use (the frozen one when None). blend: None, or
     blend.page_view's dict for the latest cycle."""
@@ -181,7 +190,8 @@ def build_page(root, model, airports, state, now, ranges_path=None, blend=None):
     if table is None:
         body.append(f'<p class="status">{html.escape(NO_RANGES)}</p>')
     if blend is not None and blend["why"] is None:
-        body.append(f'<p class="note">{html.escape(BLEND_LABEL)}: {html.escape(BLEND_NOTE)}'
+        month = f" {html.escape(blend_month_note(blend['month'], latest))}" if blend["month"] else ""
+        body.append(f'<p class="note">{html.escape(BLEND_LABEL)}: {html.escape(BLEND_NOTE)}{month}'
                     + (f" {html.escape(BLEND_RANGE_NOTE)}" if table is not None else "") + "</p>")
     elif blend is not None:
         body.append(f'<p class="status">{html.escape(BLEND_LABEL)}: none for this cycle. {html.escape(blend["why"])}.</p>')

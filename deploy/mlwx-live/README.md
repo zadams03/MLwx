@@ -13,8 +13,13 @@ The correction is a model fitted once on GFS version 16 data up to 31 July 2026 
 retraining), plus a running correction for drifting bias that uses only observations already in when
 a run starts.
 
-**No accuracy figure is computed or shown here.** Version 1 makes no claim. The test of the live
-forecasts is pre-registered in DECISIONS D105.5 in the MLwx repo.
+**A second output, under test: the blend.** For the same runs and airports it also issues the average of the
+corrected GFS curve and a corrected forecast from ECMWF's AIFS model, in files of its own (see below). It
+does not change version 1's forecast in any way.
+
+**No accuracy figure is computed or shown here,** for either output. The tests of the live forecasts were
+written down before any of them was scored: version 1's in DECISIONS D105.5 and the blend's in D139.11, in
+the MLwx repo.
 
 ## The prediction log
 
@@ -63,6 +68,46 @@ run's output.
 
 It holds no forecast and no error.
 
+## The blend (under test)
+
+Made after version 1's files are written, for each GFS run in `log/`, from the AIFS run that starts at the
+same time. The AIFS forecast is corrected by models refitted every month, plus a running correction for
+drifting bias. At the hours AIFS gives (6, 12, ... 48) the blend is the plain average of the two corrected
+forecasts. Between them, the difference from the GFS curve is a straight line; at hours 3 to 5 it is hour
+6's. Three files per run, each written once and **never edited**:
+
+`blend/YYYY/MM/blend_YYYYMMDDHH.csv`, the blend, hour by hour:
+
+| column | meaning |
+|---|---|
+| `airport`, `cycle_utc`, `lead`, `valid_utc` | as in the prediction log |
+| `raw_gfs`, `gfs_curve` | `raw_gfs` and `corrected`, copied from the prediction log |
+| `raw_aifs` | AIFS's 2 m temperature at the airport, adjusted for height; this column and the next three are empty between AIFS's hours |
+| `aifs_baseline` | the month's AIFS model's forecast |
+| `aifs_b` | the running bias correction at that moment |
+| `aifs_curve` | `aifs_baseline` + `aifs_b` |
+| `shift` | the blend minus the GFS curve |
+| `blend` | `gfs_curve` + `shift`: the forecast |
+| `gfs_version`, `aifs_version`, `aifs_process` | the versions of the two weather models, and AIFS's own process number |
+| `models_month`, `models_sha256` | which month's AIFS models were used, and the SHA-256 of their manifest |
+| `code_commit`, `issued_utc` | as in the prediction log |
+
+`blend/YYYY/MM/max_YYYYMMDDHH.csv`, the daily maxima: `airport`, `cycle_utc`, `local_date`, the day's
+`first_lead` and `last_lead`, `read_off` (the highest blend value over the day), `b_max` (a running
+correction), `maximum` (`read_off` + `b_max`: the forecast) and `issued_utc`.
+
+`aifs/YYYY/MM/aifs_YYYYMMDDHH.csv`: the AIFS inputs of that run at all 49 airports, kept for the monthly
+refits. It holds no observation.
+
+**Late or missing AIFS.** Version 1's forecast never waits for AIFS. The blend does: every later run tries it
+again, and later blends wait behind it, until the GFS run is 20 hours old. After that, that run has no blend,
+and `state/tracker_blend.json` says why. Nothing is filled in and no older AIFS run is used. An airport with
+too few past AIFS forecasts to fit its models has no blend that month.
+
+**Which month's models.** The AIFS models are refitted at the start of every month in the private repository.
+A run uses the newest month's models that are there when its blend is made and whose month had begun when the
+run started. If a refit is late, the month before's are used; `models_month` and the page say so.
+
 ## The page
 
 For each airport the page shows the latest run's raw GFS and corrected curves and the daily maxima.
@@ -73,23 +118,30 @@ are being tested on this season's forecasts, by a test written down before any o
 They are worked out when the page is built and are not in the log, so no logged value changes. If
 the ranges file is missing or is not the frozen one, the page shows no range and says so.
 
+The blend is a third line on the chart and a "Blend max" column, labelled as under test. A note names the
+month of the AIFS models used. If the latest run has no blend, one line says why. The ranges belong to the
+corrected GFS curve, not to the blend.
+
 ## The other folders
 
 - `state/tracker_gfs.json`: where each bias tracker had got to (b, the last valid time applied, the
   count), the runs that issued nothing and why, and the last run's time and status. A cache; the log
   is the record. Committed when anything in it changes besides the last run's time.
+- `state/tracker_blend.json`: the same for the blend: its AIFS and daily maximum trackers, the runs that have
+  no blend and why, and the last run's time and status.
 - `.gitignore`: files that are never committed, including the temporary files a log or snapshot
   file is first written as (`*.partial`, `*.tmp`).
 - `site/` is built by each run and published with GitHub Pages; it is not committed.
 - `.github/workflows/live.yml`: the schedule (every hour at 15 and 40 minutes past, UTC; GitHub
   starts scheduled runs late or skips some; a GFS run is used from about 4 hours 10 minutes after it
   starts), plus a manual trigger. Each run checks out the latest `main`. If anything changed besides
-  the last run's time in `state/`, the run commits `log/`, `obs/` and `state/`, pushes, and publishes
-  the page; otherwise it commits nothing and leaves the page as it was, so the page's build time
+  the last run's time in `state/`, the run commits `log/`, `obs/`, `blend/`, `aifs/` and `state/`,
+  pushes, and publishes the page; otherwise it commits nothing and leaves the page as it was, so the page's build time
   shows the last run that changed something. The job fails if the push did not land on `main` (the
   page is then not published), or if the runner's exit code is anything other than 0 or 2: code 3
-  when a GFS run should have issued and did not, and code 1 or any other when the runner itself
-  failed. Code 0 means a run was issued or nothing was due; code 2 means a GFS run is still waiting
+  when a GFS run should have issued and did not, or has no blend for good; code 4 when the blend step
+  failed unexpectedly (version 1's forecast was issued); and code 1 or any other when the runner itself
+  failed. Code 0 means a run was issued or nothing was due; code 2 means a GFS run, or its blend, is still waiting
   for its data and is tried again at the next run. Each run's output also says how many observation
   lookups found no report. The Python packages are cached between runs; the versions are the same.
 - `requirements.txt`: the exact Python packages.
@@ -99,7 +151,7 @@ the ranges file is missing or is not the frozen one, the page shows no range and
 The code is not in this repo. Each run checks out
 [MLwx](https://github.com/zadams03/MLwx) (`src/mlwx/`) at one **pinned commit**, named in the workflow
 and written in every log row. The reasons for every design choice are in that repo's `DECISIONS.md`
-(entry D103) and `SPEC.md` (section 9).
+(entries D103 and D139) and `SPEC.md` (sections 9 and 11).
 
 ## The models
 
@@ -114,6 +166,11 @@ run stops at once with a message saying so. The download is cached between runs,
 when the cache is empty. After the download the code checks the models against the fingerprint
 (SHA-256) of their manifest held in the code; if they do not match, the run fails and issues nothing.
 Every log row names that fingerprint in `model_sha256`.
+
+The blend's AIFS models are in the same private repository, one Release per month (`aifs-models-YYYY-MM`).
+Each run keeps the newest two months, read with the same token and cached. Nothing about them can stop a run
+or change version 1's forecast: if they cannot be fetched, the newest ones in the cache are used. If there are
+none at all, there is no blend, and the job is marked as failed after version 1's forecast is published.
 
 Runs started by a pull request from someone outside need the owner's approval, so no outside
 workflow can read the cache.

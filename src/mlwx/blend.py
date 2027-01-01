@@ -364,15 +364,17 @@ def _run_pass(result, root, models_root, model_name, now, commit, replies, catch
 
 def page_view(root, model_name, result):
     """What the page shows for the newest cycle in the GFS log: {"rows": {icao: {valid: blend}}, "max": {icao: {local
-    date: maximum}}, "why": None, or why there is no blend}. None if no cycle is logged."""
+    date: maximum}}, "why": None, or why there is no blend, "month": the month of the AIFS models used ("YYYY-MM"), or
+    None}. None if no cycle is logged."""
     logged = prediction_log.logged_cycles(root, model_name)
     if not logged:
         return None
-    latest, view = max(logged), {"rows": {}, "max": {}, "why": None}
+    latest, view = max(logged), {"rows": {}, "max": {}, "why": None, "month": None}
     path = blend_cycles(root).get(latest)
     if path is not None:
         for r in read_blend(path):
             view["rows"].setdefault(r["airport"], {})[prediction_log.parse_time(r["valid_utc"])] = float(r["blend"])
+            view["month"] = r["models_month"]                    # one month per cycle
         for r in read_max(max_path(root, latest)):
             view["max"].setdefault(r["airport"], {})[dt.date.fromisoformat(r["local_date"])] = float(r["maximum"])
         return view

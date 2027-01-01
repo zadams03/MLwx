@@ -1,0 +1,13 @@
+Session 144: the live blend made ready to deploy: base tables, monthly refit, template, dry run, and its test's scoring script frozen (D140, F189)
+
+Nothing is deployed by this commit, and no value valid on or after 2026-08-01 was scored.
+
+D140 accepts F188, records the redeploy of 2026-12-31 (MLwx-live 4786c95, MLWX_COMMIT 546b11b, 48-hour catch-up) and the owner's AIFS pull, and fixes the monthly refit's rules: where rows and observations come from, that the live models are made on GitHub, and what happens when something is missing. It also fixes how D139.11's test reads the logged files, before its script was written.
+
+The AIFS pull is finished to 2026-12-31. The base tables hold 1,056,832 rows at 49 airports, none missing, and equal the saved tables at the 12 airports of stage E in all 199,632 rows. src/mlwx/aifs_monthly.py runs the monthly refit, checks a fetched cycle against the base, and repeats a published month. deploy/mlwx-models/ is the workflow for the private repo. MLwx-live's template finds and caches two months of AIFS models, calls the blend pass, and cannot be stopped by it. In a dry run of seven cycles with real data, every blend row was there and raw GFS and the baseline equalled the public log's at 13,524 of 13,524 rows.
+
+scripts/session144_blend_score.py is the blend test's scoring script. On spent data it gives all 84 recorded bar rows exactly, and an independent script agrees on 84 rows and 36 verdicts. Both are frozen (seventeen frozen scripts). --score was not run.
+
+Planning-chat review, in a fresh clone on Linux. 775 of 776 tests pass or skip. The one that does not (test_record's EGLC gate, an older test) compares season values stored on a Mac with ones computed on Linux, which differ in the last digit on 59 of the base's 676 days. January 2027 refitted there from the saved inputs: 196 of 196 files equal. The same last digit means that --check-cycle can say FAIL on GitHub for a cycle whose valid days are among those 59. The default, 2026-12-31 00z, has none of them. No published model is affected, since a refit reads stored values.
+
+One ground rule was broken and is recorded in F189.9: three tracker b values of December 2026 were printed while the dry run was set up. No error was computed and nothing was chosen from them. Accepted at the review.
